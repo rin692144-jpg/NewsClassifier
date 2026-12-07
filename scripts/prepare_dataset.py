@@ -342,9 +342,13 @@ def main() -> int:
                 if name == "transfer":
                     path = out_path("data", "transfer", "transfer_texts.jsonl")
                     # label deliberately stripped: only M3c may read the labels
+                    # NOTE: category_en was originally kept here and leaked the
+                    # label through the back door (an English class name is
+                    # still a class name).  Only text + provenship identifiers
+                    # may live in the unlabeled transfer file.
                     slim = [{k: r[k] for k in
-                             ("sample_id", "category_en", "zip_read_key",
-                              "zip_entry", "title", "lead", "body_clean")}
+                             ("sample_id", "zip_read_key", "zip_entry",
+                              "title", "lead", "body_clean")}
                             for r in rows]
                     write_jsonl(path, slim)
                     lab = out_path("data", "transfer", "transfer_labels.json")

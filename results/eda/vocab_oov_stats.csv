@@ -1,41 +1,41 @@
 representation,subset,view,n_docs,n_tokens,oov_tokens,oov_rate_pct,docs_fully_oov_pct,token_len_p50,token_len_p90,token_len_max,vocab_size,used_for_fitting,kind
-char,train,title,250,4959,0,0.0,0.0,21,24,28,4385,True,character
-char,train,title_lead,250,20433,0,0.0,0.0,76,133,146,4385,True,character
-char,train,title_head128,250,37092,0,0.0,0.0,150,153,157,4385,True,character
-char,train,full,250,236766,0,0.0,0.0,512,512,512,4385,True,character
-char,valid,title,500,10023,4,0.04,0.0,21,24,29,4385,False,character
-char,valid,title_lead,500,39494,16,0.041,0.0,74,126,150,4385,False,character
-char,valid,title_head128,500,73359,28,0.038,0.0,150,153,158,4385,False,character
-char,valid,full,500,513078,204,0.04,0.0,512,512,512,4385,False,character
-char,extra_real,title,1000,20013,0,0.0,0.0,21,24,29,4385,True,character
-char,extra_real,title_lead,1000,77967,0,0.0,0.0,72,125,149,4385,True,character
-char,extra_real,title_head128,1000,147182,0,0.0,0.0,150,153,158,4385,True,character
-char,extra_real,full,1000,1062817,0,0.0,0.0,512,512,512,4385,True,character
-char,transfer,title,1000,20010,0,0.0,0.0,21,25,30,4385,True,character
-char,transfer,title_lead,1000,78025,0,0.0,0.0,73,124,148,4385,True,character
-char,transfer,title_head128,1000,146681,0,0.0,0.0,150,154,159,4385,True,character
-char,transfer,full,1000,986341,0,0.0,0.0,512,512,512,4385,True,character
-char,test,title,2500,49797,25,0.05,0.0,21,24,32,4385,False,character
-char,test,title_lead,2500,197627,84,0.043,0.0,74,127,151,4385,False,character
-char,test,title_head128,2500,366293,153,0.042,0.0,150,153,159,4385,False,character
-char,test,full,2500,2513704,891,0.035,0.0,512,512,512,4385,False,character
-word,train,title,250,2664,125,4.692,0.0,11,14,17,30000,True,jieba token
-word,train,title_lead,250,11572,444,3.837,0.0,44,72,97,30000,True,jieba token
-word,train,title_head128,250,21304,760,3.567,0.0,86,94,103,30000,True,jieba token
-word,train,full,250,138601,4609,3.325,0.0,431,512,512,30000,True,jieba token
-word,valid,title,500,5359,687,12.82,0.0,11,14,19,30000,False,jieba token
-word,valid,title_lead,500,22114,1972,8.917,0.0,42,69,91,30000,False,jieba token
-word,valid,title_head128,500,41736,3454,8.276,0.0,85,93,104,30000,False,jieba token
-word,valid,full,500,296755,21507,7.247,0.0,446,512,512,30000,False,jieba token
-word,extra_real,title,1000,10689,713,6.67,0.0,11,14,18,30000,True,jieba token
-word,extra_real,title_lead,1000,43783,2151,4.913,0.0,41,69,103,30000,True,jieba token
-word,extra_real,title_head128,1000,83838,3897,4.648,0.0,85,93,105,30000,True,jieba token
-word,extra_real,full,1000,616793,26153,4.24,0.0,464,512,512,30000,True,jieba token
-word,transfer,title,1000,10637,679,6.383,0.0,11,14,18,30000,True,jieba token
-word,transfer,title_lead,1000,43669,2087,4.779,0.0,41,68,94,30000,True,jieba token
-word,transfer,title_head128,1000,83392,3882,4.655,0.0,84,93,105,30000,True,jieba token
-word,transfer,full,1000,576322,24053,4.174,0.0,446,512,512,30000,True,jieba token
-word,test,title,2500,26559,3507,13.205,0.0,11,14,22,30000,False,jieba token
-word,test,title_lead,2500,110531,9919,8.974,0.0,42,69,96,30000,False,jieba token
-word,test,title_head128,2500,208202,17311,8.315,0.0,85,93,114,30000,False,jieba token
-word,test,full,2500,1461864,106221,7.266,0.0,463,512,512,30000,False,jieba token
+char,train,title,250,4951,0,0.0,0.0,21,24,27,4342,True,character
+char,train,title_lead,250,19724,0,0.0,0.0,74,128,144,4342,True,character
+char,train,title_head128,250,36500,0,0.0,0.0,150,153,156,4342,True,character
+char,train,full,250,240956,0,0.0,0.0,512,512,512,4342,True,character
+char,valid,title,500,10032,1,0.01,0.0,21,24,29,4342,False,character
+char,valid,title_lead,500,40602,15,0.037,0.0,76,133,146,4342,False,character
+char,valid,title_head128,500,74030,23,0.031,0.0,150,153,158,4342,False,character
+char,valid,full,500,524550,226,0.043,0.0,512,512,512,4342,False,character
+char,extra_real,title,1000,19943,0,0.0,0.0,21,24,31,4342,True,character
+char,extra_real,title_lead,1000,78433,0,0.0,0.0,74,125,150,4342,True,character
+char,extra_real,title_head128,1000,147150,0,0.0,0.0,150,153,160,4342,True,character
+char,extra_real,full,1000,1016904,0,0.0,0.0,512,512,512,4342,True,character
+char,transfer,title,1000,19901,0,0.0,0.0,21,24,29,4342,True,character
+char,transfer,title_lead,1000,79306,0,0.0,0.0,75,125,148,4342,True,character
+char,transfer,title_head128,1000,146420,0,0.0,0.0,150,153,158,4342,True,character
+char,transfer,full,1000,1052686,0,0.0,0.0,512,512,512,4342,True,character
+char,test,title,2500,49935,29,0.058,0.0,21,24,32,4342,False,character
+char,test,title_lead,2500,194114,86,0.044,0.0,73,123,151,4342,False,character
+char,test,title_head128,2500,367657,148,0.04,0.0,150,153,159,4342,False,character
+char,test,full,2500,2604984,1115,0.043,0.0,512,512,512,4342,False,character
+word,train,title,250,2639,123,4.661,0.0,11,14,18,30000,True,jieba token
+word,train,title_lead,250,11024,381,3.456,0.0,41,71,88,30000,True,jieba token
+word,train,title_head128,250,20716,708,3.418,0.0,84,92,102,30000,True,jieba token
+word,train,full,250,141261,4344,3.075,0.0,446,512,512,30000,True,jieba token
+word,valid,title,500,5367,706,13.154,0.0,11,14,19,30000,False,jieba token
+word,valid,title_lead,500,22765,2009,8.825,0.0,43,73,93,30000,False,jieba token
+word,valid,title_head128,500,42073,3502,8.324,0.0,85,94,102,30000,False,jieba token
+word,valid,full,500,304618,22522,7.394,0.0,469,512,512,30000,False,jieba token
+word,extra_real,title,1000,10699,672,6.281,0.0,11,14,18,30000,True,jieba token
+word,extra_real,title_lead,1000,43744,2160,4.938,0.0,42,69,92,30000,True,jieba token
+word,extra_real,title_head128,1000,83482,3931,4.709,0.0,85,93,102,30000,True,jieba token
+word,extra_real,full,1000,593611,25277,4.258,0.0,457,512,512,30000,True,jieba token
+word,transfer,title,1000,10675,693,6.492,0.0,11,14,18,30000,True,jieba token
+word,transfer,title_lead,1000,44513,2196,4.933,0.0,43,69,97,30000,True,jieba token
+word,transfer,title_head128,1000,83334,3869,4.643,0.0,85,93,103,30000,True,jieba token
+word,transfer,full,1000,610982,25114,4.11,0.0,455,512,512,30000,True,jieba token
+word,test,title,2500,26726,3527,13.197,0.0,11,14,21,30000,False,jieba token
+word,test,title_lead,2500,108659,9631,8.864,0.0,41,68,104,30000,False,jieba token
+word,test,title_head128,2500,209236,17229,8.234,0.0,85,93,110,30000,False,jieba token
+word,test,full,2500,1511241,112847,7.467,0.0,457,512,512,30000,False,jieba token

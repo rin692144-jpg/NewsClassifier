@@ -100,3 +100,34 @@ pilot:
     batch_size: 32
     max_epochs: 200
     patience: 20
+
+llm:
+  # NO key material lives here.  Credentials come from .env (git-ignored):
+  #   QWEN_API_KEY / QWEN_BASE_URL / QWEN_MODEL_TEACHER / QWEN_MODEL_STRONG
+  cache_dir: data/llm_cache
+  cost_log: results/llm/cost_log.jsonl
+  timeout_sec: 60
+  max_retries: 4
+  backoff_base_sec: 1.5
+  backoff_cap_sec: 40
+  min_interval_ms: 220
+  max_concurrency: 4
+  daily_token_budget: 2000000
+  json_repair_attempts: 2
+  # USD per 1M tokens; used only for bookkeeping, override if the price changes.
+  price_per_mtok:
+    qwen3.8-flash: {input: 0.15, output: 0.60}
+    qwen3.8-plus:  {input: 0.80, output: 2.40}
+    mock:          {input: 0.0,  output: 0.0}
+  test_isolation:
+    # Prompts must not contain any frozen test-set content.
+    # Detection is alignment-free: shingles are enumerated at EVERY offset
+    # (step=1).  A stepped grid was tried first and a 7-character prompt prefix
+    # shifted every window off the build-time grid, giving a 0% hit rate on
+    # verbatim test text - i.e. the guard silently did nothing.
+    ngram: 12
+    step: 1
+    min_matched_shingles: 40
+    min_overlap: 0.35
+    min_ratio_shingles: 8
+    check_cap: 3000

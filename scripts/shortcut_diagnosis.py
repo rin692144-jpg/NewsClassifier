@@ -40,7 +40,6 @@ from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
-from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.svm import LinearSVC
 from sklearn.metrics import accuracy_score, f1_score
 
@@ -52,6 +51,8 @@ from utils.config import CFG, SEED, out_path, p                 # noqa: E402
 from utils.plotstyle import base_style                          # noqa: E402
 from utils.runlog import logged_run, note                       # noqa: E402
 from utils.textclean import SOURCE_MARKERS                      # noqa: E402
+from utils.tfidf import (assert_ngrams_active, make_vectorizer,  # noqa: E402
+                         tokenise)
 
 base_style()
 import matplotlib.pyplot as plt                                 # noqa: E402
@@ -121,6 +122,7 @@ def main() -> int:
         t0 = time.time()
         train, ev = load_dev()
         rows = []
+        guard_done = False
         print(f"[1/2] {len(recipes)} recipes x {len(CATSETS)} catsets "
               f"x {TRAIN_PER_CLASS}/class ...", flush=True)
         for catset, classes in CATSETS.items():
@@ -134,14 +136,23 @@ def main() -> int:
                     for r in ev[c]:
                         te_x.append(recipe_text(r, name))
                         te_y.append(li)
-                if name == "src_only":
-                    vec = TfidfVectorizer(analyzer=lambda s: s.split(),
-                                          binary=True)
+                # NOTE: a *callable* analyzer makes sklearn ignore ngram_range,
+                # and one that returns a str degenerates to per-character
+                # features.  Tokenise explicitly, then use the shared factory.
+                if name != "src_only":
+                    tr_x = [tokenise(t) for t in tr_x]
+                    te_x = [tokenise(t) for t in te_x]
+                    vec = make_vectorizer(max_features=50000,
+                                          ngram_min=1, ngram_max=2)
                 else:
-                    vec = TfidfVectorizer(
-                        analyzer=lambda s: " ".join(jieba.cut(s)),
-                        sublinear_tf=True, max_features=50000,
-                        ngram_range=(1, 2))
+                    vec = make_vectorizer(max_features=None, ngram_min=1,
+                                          ngram_max=1, binary=True)
+                if not guard_done:
+                    info = assert_ngrams_active(
+                        vec, tr_x,
+                        expect_order=1 if name == "src_only" else 2)
+                    print(f"      ngram guard ({name}): {info}", flush=True)
+                    guard_done = True
                 Xtr = vec.fit_transform(tr_x)
                 Xte = vec.transform(te_x)
                 clf = LinearSVC(C=1.0, max_iter=20000).fit(Xtr, tr_y)

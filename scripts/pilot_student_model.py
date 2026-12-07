@@ -36,7 +36,6 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 from sklearn.svm import LinearSVC
 
@@ -49,6 +48,8 @@ from utils.dataio import load_subset, read_doc                      # noqa: E402
 from utils.plotstyle import base_style                              # noqa: E402
 from utils.runlog import logged_run, note                           # noqa: E402
 from utils.textclean import build_input, parse_document             # noqa: E402
+from utils.tfidf import (assert_ngrams_active, make_vectorizer,      # noqa: E402
+                         tokenise)
 
 base_style()
 import matplotlib.pyplot as plt                                     # noqa: E402
@@ -136,12 +137,12 @@ def build_pilot_eval(classes: list[str], per_class: int) -> list[dict]:
 
 
 def run_svm(classes, train, valid, ev, seed):
-    tr = [view(r) for r in train]
-    vec = TfidfVectorizer(analyzer=lambda s: s.split(), sublinear_tf=True,
-                          max_features=50000, ngram_range=(1, 2))
-    import jieba
-    tr_t = [" ".join(jieba.cut(t)) for t in tr]
-    ev_t = [" ".join(jieba.cut(view(r))) for r in ev]
+    # same representation contract as task_calibration.py: jieba tokens joined
+    # by spaces, then utils.tfidf.make_vectorizer (word 1-2gram, lowercase=False)
+    tr_t = [tokenise(view(r)) for r in train]
+    ev_t = [tokenise(view(r)) for r in ev]
+    vec = make_vectorizer(max_features=50000, ngram_min=1, ngram_max=2)
+    assert_ngrams_active(vec, tr_t, expect_order=2)
     Xtr = vec.fit_transform(tr_t)
     Xev = vec.transform(ev_t)
     ytr = np.array([r["label_index"] for r in train])
@@ -292,6 +293,20 @@ def main() -> int:
                             round(r.get("val_macro_f1", 0.0), 4),
                             r.get("best_epoch", ""), r["train_sec"],
                             len(ev), PL["input_form"], PL["max_len"], "easy5"])
+        best_char = max([r for r in results if r["representation"] == "char"],
+                        key=lambda r: r["macro_f1"])
+        cm_out = out_path("results", "pilot", "confusion_matrix.csv")
+        with open(cm_out, "w", encoding="utf-8", newline="") as fh:
+            w = csv.writer(fh)
+            w.writerow([""] + [LABEL_EN.get(c, c) for c in classes] + ["total"])
+            cmx = confusion_matrix(best_char["y"], best_char["pred"])
+            for i, c in enumerate(classes):
+                w.writerow([LABEL_EN.get(c, c)] + list(cmx[i])
+                           + [int(cmx[i].sum())])
+            w.writerow([""] * (len(classes) + 2))
+            w.writerow([f"model=char TextCNN seed={best_char['seed']} "
+                        f"macro_f1={best_char['macro_f1']:.4f} "
+                        f"eval_n={len(best_char['y'])} (reserve dev set)"])
         with open(out_path("results", "pilot", "pilot_summary.json"), "w",
                   encoding="utf-8") as fh:
             json.dump({"seeds": args.seeds, "smoke": args.smoke,

@@ -179,8 +179,13 @@ def first_sentence(body: str, max_chars: int) -> str:
         return ""
     parts = re.split(r"(?<=[。！？!?；;])", body, maxsplit=1)
     sent = parts[0].strip() if parts else body.strip()
-    if len(sent) < 8 and len(parts) > 1:      # degenerate split, take more
-        sent = body[:max_chars].strip()
+    # Only merge when the first fragment is a genuine fragment (e.g.
+    # "第1名。北京队……"), not whenever the sentence happens to be short:
+    # the old threshold of 8 chars silently turned every <=7-char lead sentence
+    # into the whole 120-char window, so `title_lead` was not "title + first
+    # sentence" for those documents.
+    if len(sent) < 4 and len(parts) > 1:
+        sent = (parts[0] + parts[1]).strip()
     return sent[:max_chars]
 
 

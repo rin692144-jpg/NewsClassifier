@@ -1,7 +1,7 @@
 {
  "script": "scripts/task_calibration.py",
  "seed": 42,
- "model": "TF-IDF(word 1-2gram, sublinear_tf) + LinearSVC",
+ "model": "TF-IDF(word 1-2gram, sublinear_tf, lowercase=False) + LinearSVC; built by utils.tfidf.make_vectorizer, ngram_range verified by assert_ngrams_active",
  "tfidf": {
   "max_features": 50000,
   "ngram": [
@@ -26,5 +26,5 @@
   250
  ],
  "n_cells": 24,
- "total_elapsed_sec": 18.6
+ "total_elapsed_sec": 79.3
 }

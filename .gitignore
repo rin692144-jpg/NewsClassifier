@@ -24,6 +24,7 @@ data/dev/
 data/manifests/full_index.csv
 data/augmented/
 data/transfer/
+data/llm_cache/
 data/processed/
 
 # --- model artefacts ---

@@ -35,7 +35,6 @@ from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
-from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.svm import LinearSVC
 from sklearn.metrics import accuracy_score, f1_score
 
@@ -47,6 +46,8 @@ from utils.config import CFG, SEED, out_path, p                 # noqa: E402
 from utils.plotstyle import base_style                          # noqa: E402
 from utils.runlog import logged_run, note                       # noqa: E402
 from utils.textclean import build_input                         # noqa: E402
+from utils.tfidf import (assert_ngrams_active, make_vectorizer,  # noqa: E402
+                         tokenise)
 
 base_style()
 import matplotlib.pyplot as plt                                 # noqa: E402
@@ -87,8 +88,7 @@ def ci95(acc: float, n: int) -> float:
 
 
 def tokenize(text: str) -> str:
-    import jieba
-    return " ".join(jieba.cut(text))
+    return tokenise(text)
 
 
 def _main() -> int:
@@ -124,6 +124,7 @@ def _main() -> int:
           flush=True)
 
     rows = []
+    guard_done = False
     print("[2/3] running calibration cells ...", flush=True)
     for catset, classes in CATSETS.items():
         missing = [c for c in classes if c not in train or c not in ev]
@@ -144,18 +145,16 @@ def _main() -> int:
                     for r in ev[c]:
                         te_x.append(cache[(form, r["sample_id"])])
                         te_y.append(li)
-                vec = TfidfVectorizer(
-    analyzer="word",
-    tokenizer=str.split,
-    token_pattern=None,
-    lowercase=False,
-    sublinear_tf=True,
-    max_features=int(CAL["tfidf_max_features"]),
-    ngram_range=(
-        int(CAL["tfidf_ngram_min"]),
-        int(CAL["tfidf_ngram_max"])
-    )
-)
+                vec = make_vectorizer(
+                    max_features=int(CAL["tfidf_max_features"]),
+                    ngram_min=int(CAL["tfidf_ngram_min"]),
+                    ngram_max=int(CAL["tfidf_ngram_max"]))
+                if not guard_done:
+                    # fail loudly instead of silently reporting unigram numbers
+                    info = assert_ngrams_active(
+                        vec, tr_x, expect_order=int(CAL["tfidf_ngram_max"]))
+                    print(f"      ngram guard: {info}", flush=True)
+                    guard_done = True
                 Xtr = vec.fit_transform(tr_x)
                 Xte = vec.transform(te_x)
                 clf = LinearSVC(C=float(CAL["svm_C"]),
@@ -197,7 +196,9 @@ def _main() -> int:
         json.dump({
             "script": SCRIPT,
             "seed": SEED,
-            "model": "TF-IDF(word 1-2gram, sublinear_tf) + LinearSVC",
+            "model": "TF-IDF(word 1-2gram, sublinear_tf, lowercase=False) + "
+                     "LinearSVC; built by utils.tfidf.make_vectorizer, "
+                     "ngram_range verified by assert_ngrams_active",
             "tfidf": {"max_features": int(CAL["tfidf_max_features"]),
                       "ngram": [int(CAL["tfidf_ngram_min"]),
                                 int(CAL["tfidf_ngram_max"])],
