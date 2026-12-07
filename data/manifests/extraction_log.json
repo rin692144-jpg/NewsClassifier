@@ -1,0 +1,60 @@
+{
+ "source": "data/raw/THUCNews.zip",
+ "source_kind": "zip",
+ "seed": 42,
+ "smoke": false,
+ "per_target_class": 800,
+ "per_other_class": 200,
+ "corpus": {
+  "valid_documents": 836075,
+  "categories": {
+   "科技": 162929,
+   "股票": 154398,
+   "体育": 131604,
+   "娱乐": 92632,
+   "时政": 63086,
+   "社会": 50849,
+   "教育": 41936,
+   "财经": 37098,
+   "家居": 32586,
+   "游戏": 24373,
+   "房产": 20050,
+   "时尚": 13368,
+   "彩票": 7588,
+   "星座": 3578
+  },
+  "skipped": {},
+  "invalid_filters": [
+   "__MACOSX",
+   "._* (AppleDouble)",
+   "non-.txt",
+   "directories"
+  ],
+  "filename_repair": "cp437 -> utf-8 when ZIP UTF-8 flag unset"
+ },
+ "dev_pool": {
+  "path": "data\\dev\\dev_pool.jsonl",
+  "written": 7600,
+  "read_failures": 0,
+  "splits": {
+   "dev_train": 2000,
+   "dev_eval": 2400,
+   "dev_diag": 2000,
+   "dev_eda": 1200
+  },
+  "split_rule": "dev_train=[0,250) dev_eval=[250,550) dev_diag=rest (target classes only); dev_eda = non-target classes. Order within a class is a seeded random permutation (NOT sample_id order: file numbers follow crawl/temporal order)."
+ },
+ "pilot_ids": {
+  "path": "data\\manifests\\pilot_ids.json",
+  "n_total": 18133,
+  "n_v1_probe_archive": 10700,
+  "n_overlap": 167
+ },
+ "parsing": {
+  "strip_source": true,
+  "unicode_normalization": "NFKC (fullwidth -> halfwidth punctuation/latin)",
+  "title_cleaned": false,
+  "title_clean_note": "titles are kept verbatim; source markers in titles are only counted, never removed"
+ },
+ "full_index": "data\\manifests\\full_index.csv"
+}

@@ -1,0 +1,30 @@
+{
+ "script": "scripts/task_calibration.py",
+ "seed": 42,
+ "model": "TF-IDF(word 1-2gram, sublinear_tf) + LinearSVC",
+ "tfidf": {
+  "max_features": 50000,
+  "ngram": [
+   1,
+   2
+  ],
+  "C": 1.0
+ },
+ "eval_set": "dev_eval (300 docs/class), fixed across all cells",
+ "train_nesting": "train[size] = dev_train[:size] ordered by dev_index",
+ "vocab_scope": "fitted on each cell's own training texts only",
+ "determinism": "LinearSVC/liblinear is deterministic; the only randomness is the dev sampling (seed above)",
+ "forms": [
+  "title",
+  "title_lead",
+  "title_head128",
+  "full"
+ ],
+ "sizes": [
+  50,
+  100,
+  250
+ ],
+ "n_cells": 24,
+ "total_elapsed_sec": 18.6
+}

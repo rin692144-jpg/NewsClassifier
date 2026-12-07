@@ -1,0 +1,36 @@
+{"event": "start", "ts": "2026-12-03T14:57:34", "script": "scripts/extract_dataset.py", "argv": ["scripts\\extract_dataset.py", "--smoke"], "python": "3.12.10", "platform": "Windows-11-10.0.26200-SP0"}
+{"event": "note", "ts": "2026-12-03T14:57:51", "script": "scripts/extract_dataset.py", "message": "recovered probe ids", "n": 10700, "source": ".\\data\\dev\\probe_archive\\_probe\\sample.jsonl"}
+{"event": "end", "ts": "2026-12-03T14:58:00", "script": "scripts/extract_dataset.py", "elapsed_sec": 26.62, "status": "ok", "extra": {"source": ".\\data\\raw\\THUCNews.zip", "seed": 42, "per_target": 30, "per_other": 10, "smoke": true}}
+{"event": "start", "ts": "2026-12-03T14:59:24", "script": "scripts/extract_dataset.py", "argv": ["scripts\\extract_dataset.py"], "python": "3.12.10", "platform": "Windows-11-10.0.26200-SP0"}
+{"event": "note", "ts": "2026-12-03T14:59:47", "script": "scripts/extract_dataset.py", "message": "recovered probe ids", "n": 10700, "source": ".\\data\\dev\\probe_archive\\_probe\\sample.jsonl"}
+{"event": "end", "ts": "2026-12-03T14:59:51", "script": "scripts/extract_dataset.py", "elapsed_sec": 27.33, "status": "ok", "extra": {"source": ".\\data\\raw\\THUCNews.zip", "seed": 42, "per_target": 800, "per_other": 200, "smoke": false}}
+{"event": "start", "ts": "2026-12-03T15:03:28", "script": "scripts/explore_dataset.py", "argv": ["scripts\\explore_dataset.py"], "python": "3.12.10", "platform": "Windows-11-10.0.26200-SP0"}
+{"event": "note", "ts": "2026-12-03T15:03:43", "script": "scripts/explore_dataset.py", "message": "eda complete", "summary_rows": 166, "elapsed_sec": 15.7}
+{"event": "end", "ts": "2026-12-03T15:03:43", "script": "scripts/explore_dataset.py", "elapsed_sec": 15.87, "status": "ok", "extra": {"word_sample": 2000, "dup_sample": 2000}}
+{"event": "start", "ts": "2026-12-03T15:04:29", "script": "scripts/explore_dataset.py", "argv": ["scripts\\explore_dataset.py"], "python": "3.12.10", "platform": "Windows-11-10.0.26200-SP0"}
+{"event": "note", "ts": "2026-12-03T15:04:45", "script": "scripts/explore_dataset.py", "message": "eda complete", "summary_rows": 166, "elapsed_sec": 15.4}
+{"event": "end", "ts": "2026-12-03T15:04:45", "script": "scripts/explore_dataset.py", "elapsed_sec": 15.56, "status": "ok", "extra": {"word_sample": 2000, "dup_sample": 2000}}
+{"event": "start", "ts": "2026-12-03T15:08:36", "script": "scripts/explore_dataset.py", "argv": ["scripts\\explore_dataset.py"], "python": "3.12.10", "platform": "Windows-11-10.0.26200-SP0"}
+{"event": "note", "ts": "2026-12-03T15:08:52", "script": "scripts/explore_dataset.py", "message": "eda complete", "summary_rows": 166, "elapsed_sec": 15.6}
+{"event": "end", "ts": "2026-12-03T15:08:52", "script": "scripts/explore_dataset.py", "elapsed_sec": 15.77, "status": "ok", "extra": {"word_sample": 2000, "dup_sample": 2000}}
+{"event": "note", "ts": "2026-12-03T15:13:13", "script": "scripts/task_calibration.py", "message": "calibration complete", "n_cells": 2, "forms": ["title_lead"], "sizes": [50]}
+{"event": "note", "ts": "2026-12-03T15:13:48", "script": "scripts/task_calibration.py", "message": "calibration complete", "n_cells": 24, "forms": ["title", "title_lead", "title_head128", "full"], "sizes": [50, 100, 250]}
+{"event": "start", "ts": "2026-12-03T15:14:51", "script": "scripts/extract_dataset.py", "argv": ["scripts\\extract_dataset.py"], "python": "3.12.10", "platform": "Windows-11-10.0.26200-SP0"}
+{"event": "note", "ts": "2026-12-03T15:15:09", "script": "scripts/extract_dataset.py", "message": "recovered probe ids", "n": 10700, "source": ".\\data\\dev\\probe_archive\\_probe\\sample.jsonl"}
+{"event": "end", "ts": "2026-12-03T15:15:13", "script": "scripts/extract_dataset.py", "elapsed_sec": 21.33, "status": "ok", "extra": {"source": ".\\data\\raw\\THUCNews.zip", "seed": 42, "per_target": 800, "per_other": 200, "smoke": false}}
+{"event": "start", "ts": "2026-12-03T15:15:15", "script": "scripts/explore_dataset.py", "argv": ["scripts\\explore_dataset.py"], "python": "3.12.10", "platform": "Windows-11-10.0.26200-SP0"}
+{"event": "note", "ts": "2026-12-03T15:15:32", "script": "scripts/explore_dataset.py", "message": "eda complete", "summary_rows": 166, "elapsed_sec": 16.7}
+{"event": "end", "ts": "2026-12-03T15:15:32", "script": "scripts/explore_dataset.py", "elapsed_sec": 16.81, "status": "ok", "extra": {"word_sample": 2000, "dup_sample": 2000}}
+{"event": "note", "ts": "2026-12-03T15:16:03", "script": "scripts/task_calibration.py", "message": "calibration complete", "n_cells": 24, "forms": ["title", "title_lead", "title_head128", "full"], "sizes": [50, 100, 250]}
+{"event": "start", "ts": "2026-12-03T15:17:38", "script": "scripts/shortcut_diagnosis.py", "argv": ["scripts\\shortcut_diagnosis.py"], "python": "3.12.10", "platform": "Windows-11-10.0.26200-SP0"}
+{"event": "note", "ts": "2026-12-03T15:18:12", "script": "scripts/shortcut_diagnosis.py", "message": "shortcut diagnosis complete", "n_cells": 14, "elapsed_sec": 33.6}
+{"event": "end", "ts": "2026-12-03T15:18:12", "script": "scripts/shortcut_diagnosis.py", "elapsed_sec": 33.69, "status": "ok", "extra": {"recipes": ["src_only", "raw_head40", "clean_head40", "title_only", "raw_full", "clean_full", "clean_full_nomark"], "train_per_class": 50}}
+{"event": "start", "ts": "2026-12-03T15:22:46", "script": "scripts/task_calibration.py", "argv": ["scripts\\task_calibration.py"], "python": "3.12.10", "platform": "Windows-11-10.0.26200-SP0"}
+{"event": "note", "ts": "2026-12-03T15:23:06", "script": "scripts/task_calibration.py", "message": "calibration complete", "n_cells": 24, "forms": ["title", "title_lead", "title_head128", "full"], "sizes": [50, 100, 250]}
+{"event": "end", "ts": "2026-12-03T15:23:06", "script": "scripts/task_calibration.py", "elapsed_sec": 20.13, "status": "ok", "extra": {"argv": []}}
+{"event": "start", "ts": "2026-12-07T10:32:35", "script": "scripts/extract_dataset.py", "argv": ["scripts\\extract_dataset.py"], "python": "3.12.10", "platform": "Windows-11-10.0.26200-SP0"}
+{"event": "note", "ts": "2026-12-07T10:32:53", "script": "scripts/extract_dataset.py", "message": "recovered probe ids", "n": 10700, "source": ".\\data\\dev\\probe_archive\\_probe\\sample.jsonl"}
+{"event": "end", "ts": "2026-12-07T10:32:56", "script": "scripts/extract_dataset.py", "elapsed_sec": 21.54, "status": "ok", "extra": {"source": ".\\data\\raw\\THUCNews.zip", "seed": 42, "per_target": 800, "per_other": 200, "smoke": false}}
+{"event": "start", "ts": "2026-12-07T10:33:37", "script": "scripts/extract_dataset.py", "argv": ["scripts\\extract_dataset.py"], "python": "3.12.10", "platform": "Windows-11-10.0.26200-SP0"}
+{"event": "note", "ts": "2026-12-07T10:33:56", "script": "scripts/extract_dataset.py", "message": "recovered probe ids", "n": 10700, "source": ".\\data\\dev\\probe_archive\\_probe\\sample.jsonl"}
+{"event": "end", "ts": "2026-12-07T10:33:59", "script": "scripts/extract_dataset.py", "elapsed_sec": 22.27, "status": "ok", "extra": {"source": "data/raw/THUCNews.zip", "seed": 42, "per_target": 800, "per_other": 200, "smoke": false}}

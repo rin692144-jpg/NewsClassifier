@@ -1,0 +1,167 @@
+scope,metric,value,unit,n,seed,note
+full_corpus,valid_documents,836075,count,836075,-,ZIP central directory; __MACOSX/._* filtered
+full_corpus,categories,14,count,836075,-,
+full_corpus,file_size_mean,2619.96,bytes,836075,-,UTF-8 Chinese ~= 3 bytes/char
+full_corpus,file_size_median,1916,bytes,836075,-,
+full_corpus,approx_chars_mean,873,chars,836075,-,"file_size/3, rough"
+full_corpus,count[Tech:科技],162929,docs,162929,-,median_file_size=1681B
+full_corpus,count[Stock:股票],154398,docs,154398,-,median_file_size=1688B
+full_corpus,count[Sports:体育],131604,docs,131604,-,median_file_size=2637B
+full_corpus,count[Entertainment:娱乐],92632,docs,92632,-,median_file_size=1674B
+full_corpus,count[Politics:时政],63086,docs,63086,-,median_file_size=1313B
+full_corpus,count[Society:社会],50849,docs,50849,-,median_file_size=2557B
+full_corpus,count[Education:教育],41936,docs,41936,-,median_file_size=2608B
+full_corpus,count[Finance:财经],37098,docs,37098,-,median_file_size=2832B
+full_corpus,count[Home:家居],32586,docs,32586,-,median_file_size=1138B
+full_corpus,count[Game:游戏],24373,docs,24373,-,median_file_size=1940B
+full_corpus,count[Realty:房产],20050,docs,20050,-,median_file_size=1650B
+full_corpus,count[Fashion:时尚],13368,docs,13368,-,median_file_size=1353B
+full_corpus,count[Lottery:彩票],7588,docs,7588,-,median_file_size=2614B
+full_corpus,count[Constellation:星座],3578,docs,3578,-,median_file_size=811B
+dev_sample,records,7600,docs,7600,42,data/dev/dev_pool.jsonl
+dev_sample,split[dev_diag],2000,docs,7600,42,
+dev_sample,split[dev_eda],1200,docs,7600,42,
+dev_sample,split[dev_eval],2400,docs,7600,42,
+dev_sample,split[dev_train],2000,docs,7600,42,
+dev_sample,title_chars_n,6400,chars,6400,42,
+dev_sample,title_chars_mean,19.44,chars,6400,42,
+dev_sample,title_chars_std,4.04,chars,6400,42,
+dev_sample,title_chars_min,4,chars,6400,42,
+dev_sample,title_chars_p25,17,chars,6400,42,
+dev_sample,title_chars_median,20,chars,6400,42,
+dev_sample,title_chars_p75,23,chars,6400,42,
+dev_sample,title_chars_p90,24,chars,6400,42,
+dev_sample,title_chars_p99,27,chars,6400,42,
+dev_sample,title_chars_max,36,chars,6400,42,
+dev_sample,body_chars_raw_n,6400,chars,6400,42,
+dev_sample,body_chars_raw_mean,988.9,chars,6400,42,
+dev_sample,body_chars_raw_std,1236.01,chars,6400,42,
+dev_sample,body_chars_raw_min,0,chars,6400,42,
+dev_sample,body_chars_raw_p25,411,chars,6400,42,
+dev_sample,body_chars_raw_median,717,chars,6400,42,
+dev_sample,body_chars_raw_p75,1202,chars,6400,42,
+dev_sample,body_chars_raw_p90,1949,chars,6400,42,
+dev_sample,body_chars_raw_p99,4801,chars,6400,42,
+dev_sample,body_chars_raw_max,41756,chars,6400,42,
+dev_sample,body_chars_clean_n,6400,chars,6400,42,
+dev_sample,body_chars_clean_mean,982.96,chars,6400,42,
+dev_sample,body_chars_clean_std,1236.63,chars,6400,42,
+dev_sample,body_chars_clean_min,0,chars,6400,42,
+dev_sample,body_chars_clean_p25,403,chars,6400,42,
+dev_sample,body_chars_clean_median,713,chars,6400,42,
+dev_sample,body_chars_clean_p75,1197,chars,6400,42,
+dev_sample,body_chars_clean_p90,1946,chars,6400,42,
+dev_sample,body_chars_clean_p99,4801,chars,6400,42,
+dev_sample,body_chars_clean_max,41756,chars,6400,42,
+dev_sample,docs_any_clean_rule_fired,2685,docs,6400,42,42.0%
+dev_sample,clean_rule[lead_source],1740,docs,6400,42,27.2% of target-class docs
+dev_sample,clean_rule[byline_line],613,docs,6400,42,9.6% of target-class docs
+dev_sample,clean_rule[date_prefix],530,docs,6400,42,8.3% of target-class docs
+dev_sample,clean_rule[place_date],183,docs,6400,42,2.9% of target-class docs
+dev_sample,clean_rule[reporter_by],164,docs,6400,42,2.6% of target-class docs
+dev_sample,clean_rule[title_repeat],13,docs,6400,42,0.2% of target-class docs
+dev_sample,chars_stripped_mean,5.95,chars,6400,42,body_raw -> body_clean
+dev_sample,chars_stripped_median,0,chars,6400,42,
+dev_sample,docs_with_source_marker_head600,1882,docs,6400,42,29.4%  (marker lexicon n=79)
+dev_sample,docs_with_source_marker_in_TITLE,23,docs,6400,42,0.4%  titles are NOT cleaned by design
+dev_sample,docs_empty_body_after_clean,6,docs,6400,42,0.1%  single-line documents (title only)
+dev_sample,docs_fully_empty,0,docs,6400,42,
+dev_sample,era_old_hits[基金],648,docs,6400,42,10.1% of target-class docs
+dev_sample,era_old_hits[金融危机],200,docs,6400,42,3.1% of target-class docs
+dev_sample,era_old_hits[奥运会],108,docs,6400,42,1.7% of target-class docs
+dev_sample,era_old_hits[3G],101,docs,6400,42,1.6% of target-class docs
+dev_sample,era_old_hits[姚明],48,docs,6400,42,0.8% of target-class docs
+dev_sample,era_old_hits[刘翔],21,docs,6400,42,0.3% of target-class docs
+dev_sample,era_old_hits[诺基亚],35,docs,6400,42,0.5% of target-class docs
+dev_sample,era_old_hits[摩托罗拉],24,docs,6400,42,0.4% of target-class docs
+dev_sample,era_old_hits[黑莓],9,docs,6400,42,0.1% of target-class docs
+dev_sample,era_old_hits[塞班],6,docs,6400,42,0.1% of target-class docs
+dev_sample,era_old_hits[彩铃],2,docs,6400,42,0.0% of target-class docs
+dev_sample,era_old_hits[开心网],9,docs,6400,42,0.1% of target-class docs
+dev_sample,era_old_hits[校内网],2,docs,6400,42,0.0% of target-class docs
+dev_sample,era_old_hits[开心农场],2,docs,6400,42,0.0% of target-class docs
+dev_sample,era_old_hits[MP4],9,docs,6400,42,0.1% of target-class docs
+dev_sample,era_old_hits[U盘],9,docs,6400,42,0.1% of target-class docs
+dev_sample,era_old_hits[淘宝],34,docs,6400,42,0.5% of target-class docs
+dev_sample,era_old_hits[次贷],21,docs,6400,42,0.3% of target-class docs
+dev_sample,era_old_hits[甲流],4,docs,6400,42,0.1% of target-class docs
+dev_sample,era_old_hits[世博],30,docs,6400,42,0.5% of target-class docs
+dev_sample,era_old_hits[炒股],25,docs,6400,42,0.4% of target-class docs
+dev_sample,era_old_hits[GDP],80,docs,6400,42,1.2% of target-class docs
+dev_sample,era_old_hits[Windows 7],16,docs,6400,42,0.2% of target-class docs
+dev_sample,era_old_hits[iPhone 4],11,docs,6400,42,0.2% of target-class docs
+dev_sample,era_old_hits[股票],453,docs,6400,42,7.1% of target-class docs
+dev_sample,era_old_hits[楼市],245,docs,6400,42,3.8% of target-class docs
+dev_sample,era_old_hits[央行],171,docs,6400,42,2.7% of target-class docs
+dev_sample,era_old_hits[房价],169,docs,6400,42,2.6% of target-class docs
+dev_sample,era_new_hits[大模型],0,docs,6400,42,0.0% of target-class docs
+dev_sample,era_new_hits[ChatGPT],0,docs,6400,42,0.0% of target-class docs
+dev_sample,era_new_hits[AIGC],0,docs,6400,42,0.0% of target-class docs
+dev_sample,era_new_hits[人工智能],7,docs,6400,42,0.1% of target-class docs
+dev_sample,era_new_hits[5G],10,docs,6400,42,0.2% of target-class docs
+dev_sample,era_new_hits[6G],15,docs,6400,42,0.2% of target-class docs
+dev_sample,era_new_hits[新能源],56,docs,6400,42,0.9% of target-class docs
+dev_sample,era_new_hits[电动车],6,docs,6400,42,0.1% of target-class docs
+dev_sample,era_new_hits[特斯拉],0,docs,6400,42,0.0% of target-class docs
+dev_sample,era_new_hits[比亚迪],9,docs,6400,42,0.1% of target-class docs
+dev_sample,era_new_hits[短视频],0,docs,6400,42,0.0% of target-class docs
+dev_sample,era_new_hits[直播],81,docs,6400,42,1.3% of target-class docs
+dev_sample,era_new_hits[抖音],0,docs,6400,42,0.0% of target-class docs
+dev_sample,era_new_hits[快手],1,docs,6400,42,0.0% of target-class docs
+dev_sample,era_new_hits[微信],1,docs,6400,42,0.0% of target-class docs
+dev_sample,era_new_hits[支付宝],10,docs,6400,42,0.2% of target-class docs
+dev_sample,era_new_hits[芯片],65,docs,6400,42,1.0% of target-class docs
+dev_sample,era_new_hits[算力],0,docs,6400,42,0.0% of target-class docs
+dev_sample,era_new_hits[自动驾驶],0,docs,6400,42,0.0% of target-class docs
+dev_sample,era_new_hits[元宇宙],0,docs,6400,42,0.0% of target-class docs
+dev_sample,era_new_hits[碳中和],0,docs,6400,42,0.0% of target-class docs
+dev_sample,era_new_hits[疫情],7,docs,6400,42,0.1% of target-class docs
+dev_sample,era_new_hits[云计算],10,docs,6400,42,0.2% of target-class docs
+dev_sample,era_new_hits[机器人],14,docs,6400,42,0.2% of target-class docs
+dev_sample,era_new_hits[算法推荐],0,docs,6400,42,0.0% of target-class docs
+dev_sample,era_new_hits[网红],0,docs,6400,42,0.0% of target-class docs
+dev_sample,era_new_hits[带货],0,docs,6400,42,0.0% of target-class docs
+dev_sample,era_new_hits[私域流量],0,docs,6400,42,0.0% of target-class docs
+dev_sample,era_old_total_hits,2492,hits,6400,42,
+dev_sample,era_new_total_hits,292,hits,6400,42,
+dev_sample,era_old_to_new_ratio,8.53,ratio,6400,42,temporal mismatch indicator: corpus is 2005-2012 news
+dev_sample,exact_dup_title_groups,3,groups,6400,42,identical title strings
+dev_sample,exact_dup_title_docs,7,docs,6400,42,0.11% of target-class docs
+dev_sample,exact_dup_body_groups,7,groups,6400,42,identical first 2000 chars of cleaned body
+dev_sample,exact_dup_body_docs,19,docs,6400,42,0.30%
+dev_sample,near_dup_pairs_examined,77220,pairs,2000,42,"8-char shingle Jaccard, sliding window=40"
+dev_sample,near_dup_pairs_over_0.7,0,pairs,2000,42,
+dev_sample,near_dup_pair_rate,0.0,rate,77220,42,"0 means THUCNews has no internal near-duplicates in this sample, so any generated text close to a test doc is memory leakage, not corpus dup"
+dev_sample,near_dup_cross_category_pairs,0,pairs,77220,42,cross-category near-dups = label-noise evidence
+dev_sample,body_clean_words_n,2000,jieba tokens,2000,42,jieba default dictionary
+dev_sample,body_clean_words_mean,584.91,jieba tokens,2000,42,jieba default dictionary
+dev_sample,body_clean_words_std,1024.08,jieba tokens,2000,42,jieba default dictionary
+dev_sample,body_clean_words_min,2,jieba tokens,2000,42,jieba default dictionary
+dev_sample,body_clean_words_p25,228,jieba tokens,2000,42,jieba default dictionary
+dev_sample,body_clean_words_median,408,jieba tokens,2000,42,jieba default dictionary
+dev_sample,body_clean_words_p75,678,jieba tokens,2000,42,jieba default dictionary
+dev_sample,body_clean_words_p90,1114,jieba tokens,2000,42,jieba default dictionary
+dev_sample,body_clean_words_p99,2742,jieba tokens,2000,42,jieba default dictionary
+dev_sample,body_clean_words_max,24380,jieba tokens,2000,42,jieba default dictionary
+dev_sample,lead_words_n,2000,jieba tokens,2000,42,jieba default dictionary
+dev_sample,lead_words_mean,33.54,jieba tokens,2000,42,jieba default dictionary
+dev_sample,lead_words_std,17.05,jieba tokens,2000,42,jieba default dictionary
+dev_sample,lead_words_min,2,jieba tokens,2000,42,jieba default dictionary
+dev_sample,lead_words_p25,20,jieba tokens,2000,42,jieba default dictionary
+dev_sample,lead_words_median,31,jieba tokens,2000,42,jieba default dictionary
+dev_sample,lead_words_p75,44,jieba tokens,2000,42,jieba default dictionary
+dev_sample,lead_words_p90,59,jieba tokens,2000,42,jieba default dictionary
+dev_sample,lead_words_p99,74,jieba tokens,2000,42,jieba default dictionary
+dev_sample,lead_words_max,86,jieba tokens,2000,42,jieba default dictionary
+dev_sample,title_plus_lead_words_n,2000,jieba tokens,2000,42,jieba default dictionary
+dev_sample,title_plus_lead_words_mean,44.95,jieba tokens,2000,42,jieba default dictionary
+dev_sample,title_plus_lead_words_std,17.47,jieba tokens,2000,42,jieba default dictionary
+dev_sample,title_plus_lead_words_min,12,jieba tokens,2000,42,jieba default dictionary
+dev_sample,title_plus_lead_words_p25,32,jieba tokens,2000,42,jieba default dictionary
+dev_sample,title_plus_lead_words_median,42,jieba tokens,2000,42,jieba default dictionary
+dev_sample,title_plus_lead_words_p75,56,jieba tokens,2000,42,jieba default dictionary
+dev_sample,title_plus_lead_words_p90,71,jieba tokens,2000,42,jieba default dictionary
+dev_sample,title_plus_lead_words_p99,87,jieba tokens,2000,42,jieba default dictionary
+dev_sample,title_plus_lead_words_max,97,jieba tokens,2000,42,jieba default dictionary
+dev_sample,distinct_han_chars,4168,chars,2000,42,over title+body_clean[:3000]
+dev_sample,docs_over_128_words,1802,docs,2000,42,90.1%  relevant for max_len=128 truncation

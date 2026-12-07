@@ -1,0 +1,18 @@
+# NewsClassifier - phase 1 (data exploration / calibration) dependencies.
+# Verified on Windows 11, Python 3.12.10, CPU only.
+numpy>=2.0
+pandas>=2.2
+scipy>=1.13
+scikit-learn>=1.5
+jieba>=0.42.1
+matplotlib>=3.8
+PyYAML>=6.0
+python-dotenv>=1.0
+requests>=2.31
+
+# --- phase 2+ (student model / distillation) ---
+torch>=2.2            # CPU wheel is sufficient: https://download.pytorch.org/whl/cpu
+
+# --- phase 4+ (deployment, optional) ---
+# onnxruntime>=1.18   # only needed for the ONNX/INT8 deployment experiments
+# flask>=3.0          # only needed for the phase-5 web demo

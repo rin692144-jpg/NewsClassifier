@@ -1,0 +1,121 @@
+# NewsClassifier
+
+面向低资源场景的大语言模型辅助中文新闻短文本分类与轻量化部署研究。
+课程《文本分析与挖掘》2026/2027(1) 期末综合实验。
+
+**本仓库只公开代码与实验产物，不公开课程文档。**研究方案（V3.0 定稿）、选题汇报书、
+PPT、实验报告与演示视频属于课程提交材料，统一放在本地 `docs/` 目录并被 `.gitignore`
+拦截，不进入版本库。
+
+本 README 自带足够的研究设计摘要以便复现；所有实验数字以 `results/` 下的实际产物为准。
+
+## 研究设计摘要（公开版）
+
+| 项目 | 内容 |
+| --- | --- |
+| 任务 | 中文新闻短文本五分类（科技 / 财经 / 体育 / 教育 / 娱乐） |
+| 语料 | THUCNews 历史新闻，受控低资源基准（非当代新闻生产系统） |
+| 输入 | 标题 + 清洗后首句导语 |
+| 学生模型 | 字级 TextCNN（参数量 ≤ 5000 万，CPU 离线推理） |
+| 传统基线 | TF-IDF（词 1-2gram）+ LinearSVC |
+| 大模型辅助 | 年代感知数据增强 + 独立真实迁移集的硬伪标签/软标签 |
+| 核心对照 | M1 原始 → M2b 增强 → M2c 等量真实 → M3a 教师标注 → M3b 蒸馏 → M3c 真实标签 Oracle |
+| 研究问题 | RQ1 合成数据能否改善低资源短文本分类，与等量真实标注差多少；RQ2 教师软标签相对硬伪标签与真实标签的增益；RQ3 精度—模型体积—CPU 开销的权衡 |
+
+## 当前进度（2026-12-03，第一阶段首批）
+
+| 阶段 | 状态 |
+| --- | --- |
+| 数据提取 / 开发样本池 / 隔离清单 | 已完成 |
+| 全量 EDA 统计 + 5 张图 | 已完成 |
+| 24 格难度定标（TF-IDF + LinearSVC） | 已完成 |
+| 捷径特征诊断 | 已完成 |
+| 字级/词级学生模型预实验 | 未开始 |
+| 教师 API / 生成试验 / Domain Gap | 未开始（需 `.env`） |
+| 七组正式实验 / 蒸馏 / 量化 / 网页 | 未开始 |
+
+## 环境
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+已在 Windows 11 / Python 3.12.10 / CPU 验证。`requirements.txt` 记录了实测版本。
+第一阶段**不调用任何外部 API**。
+
+## 第一阶段复现命令（按顺序）
+
+```powershell
+# 1. 建立全量索引 + 开发样本池 + 隔离清单（约 25s，不解压 ZIP）
+python -X utf8 scripts\extract_dataset.py
+
+# 2. 全量/抽样 EDA 统计与 5 张图（约 16s）
+python -X utf8 -W ignore scripts\explore_dataset.py
+
+# 3. 24 格难度定标矩阵（约 30s）
+python -X utf8 -W ignore scripts\task_calibration.py
+
+# 4. 捷径特征诊断（约 30s）
+python -X utf8 -W ignore scripts\shortcut_diagnosis.py
+```
+
+每一步都会向 `results/logs/run_log.jsonl` 追加一条记录（命令、耗时、异常）。
+小样本烟雾测试：`extract_dataset.py --smoke`、`task_calibration.py --smoke`。
+
+## 关键产物
+
+| 文件 | 内容 |
+| --- | --- |
+| `data/manifests/full_index.csv` | 836,075 篇文档的 sample_id / 类别 / ZIP 读取键 / 字节数 |
+| `data/dev/dev_pool.jsonl` | 7,600 篇开发样本（含解析字段与 dev_split） |
+| `data/manifests/pilot_ids.json` | 已被探针/预实验使用的 sample_id；**正式测试集必须与其不相交** |
+| `data/manifests/extraction_log.json` | 抽取口径、种子、过滤规则、解析说明 |
+| `results/eda/dataset_summary.csv` | 全部 EDA 指标（scope / n / seed / 口径） |
+| `results/eda/fig01..fig07_*.png` | 类别、长度、年代词、来源指纹、重复、定标、捷径诊断 |
+| `results/calibration/task_calibration.csv` | 24 格定标矩阵（含 CI、逐类 F1、词表规模） |
+| `results/eda/shortcut_diagnosis.csv` | 7 种特征视图 × 2 类别集合的捷径诊断 |
+
+## 数据与隔离约定（V3.0 s3）
+
+- 原始 ZIP 只读；所有解析在内存中完成，不落盘解压。
+- `__MACOSX/`、`._*`（macOS AppleDouble）、非 `.txt`、目录均被过滤。
+- ZIP 条目未置 UTF-8 标志时按 `cp437 -> utf-8` 还原中文目录名。
+- 开发侧切分顺序为**带种子的随机排列**；THUCNews 文件编号近似爬取时间序，
+  按 sample_id 字典序切分会退化为时间切分（已修复并在日志中记录）。
+- 文本清洗：NFKC 归一 + 署名行剔除 + 首行来源/日期/记者子句剥离；
+  **标题不做清洗**，标题中的来源标记只统计不删除。
+- 正式测试集抽样时必须排除 `pilot_ids.json` 中的全部 id。
+
+## 公开仓库与隐私约定
+
+本仓库为**公开**仓库，遵循以下硬性规则（由 `scripts/pre_push_check.py` 强制校验）：
+
+| 类别 | 处理 |
+| --- | --- |
+| API Key / `.env` | 永不提交；只提交 `.env.example`（值为空） |
+| 姓名 / 学号 / 班级 | 代码与产物中不出现；含这些字样的文件名被 `.gitignore` 拦截 |
+| `docs/` 整个目录 | 忽略——研究方案文档、汇报书、PPT、报告、视频、自评表均不公开 |
+| `*.docx` / `*.pptx` | 由用户级 `core.excludesfile` 全局忽略 |
+| THUCNews ZIP（1.5 GB）与解压文本 | 忽略；索引与统计可由脚本从 ZIP 重建 |
+| `full_index.csv`(76 MB) / `dev_pool.jsonl`(66 MB) / `probe_archive/` | 忽略；均为可再生产物，且接近 GitHub 100 MB 单文件上限 |
+| 运行日志中的机器绝对路径 | `utils/runlog.py` 写入前统一改写为项目相对路径 |
+
+提交产物只保留**可复现的统计结果**（CSV/JSON/PNG）与源码，原始语料一律不入库。
+
+> 注意：本机的 `~/.gitignore_global` 含一条 `.gitignore` 规则，会连带忽略仓库自身的
+> `.gitignore` 文件。因此本仓库的 `.gitignore` 是用 `git add -f .gitignore` 强制纳入版本
+> 控制的；在新机器上克隆后无需额外处理，但若要新增忽略规则请编辑仓库内的 `.gitignore`。
+
+## 目录结构
+
+```
+configs/          base.yaml：路径、种子、类别、采样与定标参数的唯一来源
+scripts/          第一阶段管线（提取 / EDA / 定标 / 捷径诊断 / 推送自检）
+utils/            配置加载、运行日志、文本清洗、绘图字体
+data/{raw,dev,manifests,processed,augmented,transfer}   全部忽略，可重建
+results/{eda,calibration,metrics,deployment,logs}       实际产物，入库
+```
+
+目录按阶段创建，不预建空壳；未开始的阶段对应目录不存在属正常现象。

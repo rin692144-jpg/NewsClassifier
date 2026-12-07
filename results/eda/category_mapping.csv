@@ -1,0 +1,15 @@
+category_zh,category_en,in_target_classes,corpus_docs
+科技,Tech,1,162929
+股票,Stock,1,154398
+体育,Sports,1,131604
+娱乐,Entertainment,1,92632
+时政,Politics,0,63086
+社会,Society,0,50849
+教育,Education,1,41936
+财经,Finance,1,37098
+家居,Home,0,32586
+游戏,Game,1,24373
+房产,Realty,1,20050
+时尚,Fashion,0,13368
+彩票,Lottery,0,7588
+星座,Constellation,0,3578

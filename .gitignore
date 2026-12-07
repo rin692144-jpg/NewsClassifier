@@ -1,0 +1,49 @@
+# ============================================================
+# NewsClassifier .gitignore
+# 规则目标：(1) 私密信息永不入库 (2) 大文件/可再生文件不入库
+# GitHub 单文件硬上限 100 MB —— 下列被忽略的数据文件都超过或接近该量级
+# ============================================================
+
+# --- secrets / local config (NEVER commit) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*_token*
+
+# --- 研究方案 / 汇报书 / PPT / 报告 / 视频 / 自评表：代码公开，文档不公开 ---
+docs/
+**/*学号*
+**/*姓名*
+**/*班级*
+
+# --- large regenerable corpus data (rebuild: python scripts/extract_dataset.py) ---
+data/raw/
+data/dev/dev_pool.jsonl
+data/dev/probe_archive/
+data/manifests/full_index.csv
+data/augmented/
+data/transfer/
+data/processed/
+
+# --- model artefacts ---
+checkpoints/
+*.pt
+*.pth
+*.onnx
+*.quant
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# --- os / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
