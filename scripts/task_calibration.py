@@ -145,11 +145,17 @@ def _main() -> int:
                         te_x.append(cache[(form, r["sample_id"])])
                         te_y.append(li)
                 vec = TfidfVectorizer(
-                    analyzer=lambda doc: doc.split(),   # pre-tokenized input
-                    sublinear_tf=True,
-                    max_features=int(CAL["tfidf_max_features"]),
-                    ngram_range=(int(CAL["tfidf_ngram_min"]),
-                                 int(CAL["tfidf_ngram_max"])))
+    analyzer="word",
+    tokenizer=str.split,
+    token_pattern=None,
+    lowercase=False,
+    sublinear_tf=True,
+    max_features=int(CAL["tfidf_max_features"]),
+    ngram_range=(
+        int(CAL["tfidf_ngram_min"]),
+        int(CAL["tfidf_ngram_max"])
+    )
+)
                 Xtr = vec.fit_transform(tr_x)
                 Xte = vec.transform(te_x)
                 clf = LinearSVC(C=float(CAL["svm_C"]),

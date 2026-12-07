@@ -1,0 +1,1 @@
+"""Model definitions.  char_textcnn / word_textcnn share models.textcnn."""

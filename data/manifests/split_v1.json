@@ -1,0 +1,133 @@
+{
+ "version": "split_v1",
+ "created": "2026-12-07T11:05:47",
+ "task": {
+  "catset": "easy5",
+  "classes": [
+   "科技",
+   "财经",
+   "体育",
+   "教育",
+   "娱乐"
+  ],
+  "input_form_default": "title_lead",
+  "provenance": "scripts/task_calibration.py 24-cell matrix; pending final confirmation after the student-model pilot"
+ },
+ "seed": 42,
+ "split_per_class": {
+  "train": 50,
+  "valid": 100,
+  "extra_real": 200,
+  "transfer": 200,
+  "test": 500
+ },
+ "totals": {
+  "train": 250,
+  "valid": 500,
+  "extra_real": 1000,
+  "transfer": 1000,
+  "test": 2500
+ },
+ "reserve_docs": 4717,
+ "sampling": {
+  "corpus_docs_per_class": {
+   "科技": 162929,
+   "财经": 37098,
+   "体育": 131604,
+   "教育": 41936,
+   "娱乐": 92632
+  },
+  "candidate_pool_per_class": {
+   "科技": 1993,
+   "财经": 1992,
+   "体育": 1998,
+   "教育": 1984,
+   "娱乐": 2000
+  },
+  "pilot_ids_excluded": 18133,
+  "order": "seeded random permutation (NOT sample_id order: file numbers follow crawl/temporal order)",
+  "dedup": {
+   "科技": {
+    "parsed": 2000,
+    "exact_dupes_removed": 0,
+    "after_exact": 2000,
+    "near_dup_groups": 7,
+    "near_dup_docs_removed": 7,
+    "final": 1993,
+    "lsh_candidate_pairs": 229,
+    "bands": 8,
+    "rows": 2,
+    "permutations": 16,
+    "threshold": 0.8
+   },
+   "财经": {
+    "parsed": 2000,
+    "exact_dupes_removed": 7,
+    "after_exact": 1993,
+    "near_dup_groups": 1,
+    "near_dup_docs_removed": 1,
+    "final": 1992,
+    "lsh_candidate_pairs": 64,
+    "bands": 8,
+    "rows": 2,
+    "permutations": 16,
+    "threshold": 0.8
+   },
+   "体育": {
+    "parsed": 2000,
+    "exact_dupes_removed": 2,
+    "after_exact": 1998,
+    "near_dup_groups": 0,
+    "near_dup_docs_removed": 0,
+    "final": 1998,
+    "lsh_candidate_pairs": 7,
+    "bands": 8,
+    "rows": 2,
+    "permutations": 16,
+    "threshold": 0.8
+   },
+   "教育": {
+    "parsed": 2000,
+    "exact_dupes_removed": 8,
+    "after_exact": 1992,
+    "near_dup_groups": 5,
+    "near_dup_docs_removed": 8,
+    "final": 1984,
+    "lsh_candidate_pairs": 13796,
+    "bands": 8,
+    "rows": 2,
+    "permutations": 16,
+    "threshold": 0.8
+   },
+   "娱乐": {
+    "parsed": 2000,
+    "exact_dupes_removed": 0,
+    "after_exact": 2000,
+    "near_dup_groups": 0,
+    "near_dup_docs_removed": 0,
+    "final": 2000,
+    "lsh_candidate_pairs": 2,
+    "bands": 8,
+    "rows": 2,
+    "permutations": 16,
+    "threshold": 0.8
+   }
+  }
+ },
+ "isolation": {
+  "pairwise_disjoint": true,
+  "test_intersect_pilot": 0,
+  "all_subsets_intersect_pilot": 0,
+  "transfer_labels_isolated_in": "data/transfer/transfer_labels.json (M3c only)",
+  "sha256sums": "data/manifests/sha256sums.txt"
+ },
+ "class_prior_note": "All subsets are class-balanced by design; the corpus prior ({'科技': 162929, '财经': 37098, '体育': 131604, '教育': 41936, '娱乐': 92632}) is deliberately not reproduced.",
+ "files": {
+  "train": "data\\processed\\train.jsonl",
+  "valid": "data\\processed\\valid.jsonl",
+  "extra_real": "data\\processed\\extra_real.jsonl",
+  "transfer": "data\\transfer\\transfer_texts.jsonl",
+  "test": "data\\processed\\test.jsonl",
+  "reserve": "data\\processed\\reserve_ids.txt"
+ }
+}

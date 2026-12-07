@@ -20,8 +20,7 @@ docs/
 
 # --- large regenerable corpus data (rebuild: python scripts/extract_dataset.py) ---
 data/raw/
-data/dev/dev_pool.jsonl
-data/dev/probe_archive/
+data/dev/
 data/manifests/full_index.csv
 data/augmented/
 data/transfer/

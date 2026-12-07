@@ -30,7 +30,9 @@ PPT、实验报告与演示视频属于课程提交材料，统一放在本地 `
 | 全量 EDA 统计 + 5 张图 | 已完成 |
 | 24 格难度定标（TF-IDF + LinearSVC） | 已完成 |
 | 捷径特征诊断 | 已完成 |
-| 字级/词级学生模型预实验 | 未开始 |
+| 正式数据划分 + SHA-256 隔离证明 | 已完成 |
+| 共享词表与 OOV 审计 | 已完成（字级 4,385 项，测试集 OOV 0.04%） |
+| 字级/词级学生模型预实验 | 已完成（3 种子：字级 86.15% ≥ SVM 85.75%，门槛通过） |
 | 教师 API / 生成试验 / Domain Gap | 未开始（需 `.env`） |
 | 七组正式实验 / 蒸馏 / 量化 / 网页 | 未开始 |
 
@@ -59,10 +61,25 @@ python -X utf8 -W ignore scripts\task_calibration.py
 
 # 4. 捷径特征诊断（约 30s）
 python -X utf8 -W ignore scripts\shortcut_diagnosis.py
+
+# 5. 冻结正式数据划分：250/500/2500/1000/1000 + SHA-256 + 互斥断言（约 24s）
+python -X utf8 -W ignore scripts\prepare_dataset.py --dry-run      # 先小样本自检
+python -X utf8 -W ignore scripts\prepare_dataset.py --catset easy5
+
+# 6. 共享字符/词词表 + OOV 审计（约 28s，只用训练侧资源）
+python -X utf8 -W ignore scripts\build_vocab.py
+
+# 7. 学生模型预实验：3 种子 x {字级, 词级} TextCNN + SVM 参照（约 265s）
+python -X utf8 -W ignore scripts\pilot_student_model.py --smoke    # 先烟雾测试
+python -X utf8 -W ignore scripts\pilot_student_model.py
+
+# 8. 推送前隐私/体积自检（公开仓库每次 push 前必须通过）
+python -X utf8 scripts\pre_push_check.py
 ```
 
-每一步都会向 `results/logs/run_log.jsonl` 追加一条记录（命令、耗时、异常）。
-小样本烟雾测试：`extract_dataset.py --smoke`、`task_calibration.py --smoke`。
+每一步都会向 `results/logs/run_log.jsonl` 追加记录（命令、耗时、异常），机器绝对路径写入前统一改写为项目相对路径。
+
+第 5-7 步只在开发侧数据上运行，**正式测试集从不参与预实验**：预实验评估集取自 reserve 池，其 id 记录在 `data/manifests/pilot_eval_ids.json`，并被 `prepare_dataset.py` 自动纳入后续划分的排除集合。
 
 ## 关键产物
 
@@ -76,6 +93,12 @@ python -X utf8 -W ignore scripts\shortcut_diagnosis.py
 | `results/eda/fig01..fig07_*.png` | 类别、长度、年代词、来源指纹、重复、定标、捷径诊断 |
 | `results/calibration/task_calibration.csv` | 24 格定标矩阵（含 CI、逐类 F1、词表规模） |
 | `results/eda/shortcut_diagnosis.csv` | 7 种特征视图 × 2 类别集合的捷径诊断 |
+| `data/manifests/split_v1.json` | 正式划分：规模、抽样口径、逐类去重统计、隔离证明 |
+| `data/manifests/sha256sums.txt` | 六个子集的 SHA-256；测试集若被改动可立即检出 |
+| `data/manifests/pilot_eval_ids.json` | 预实验评估集 id，后续划分必须排除 |
+| `results/eda/vocab_oov_stats.csv` | 字级/词级词表在 5 个子集 × 4 种视图上的 OOV 与长度分布 |
+| `results/pilot/pilot_student_model.csv` | 学生模型预实验逐种子结果（参数量、OOV、截断率、最优 epoch） |
+| `results/pilot/fig08_pilot_student.png` | 字级 vs 词级 vs SVM 对比、验证曲线、混淆矩阵 |
 
 ## 数据与隔离约定（V3.0 s3）
 

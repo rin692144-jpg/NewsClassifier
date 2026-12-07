@@ -55,3 +55,48 @@ cleaning:
   strip_source: true
   lead_max_chars: 120
   byline_max_len: 40
+
+vocab:
+  # Training-side sources ONLY.  valid/test are never used to fit a vocabulary.
+  sources: ["train", "extra_real", "transfer"]
+  char_max_size: 8000
+  char_min_freq: 1
+  word_max_size: 30000
+  word_min_freq: 2
+  note: "rebuild once the augmented set exists (V3.0 s3.6); all core groups share it"
+
+formal_split:
+  train: 50
+  valid: 100
+  extra_real: 200
+  transfer: 200
+  test: 500
+
+pilot:
+  # 指标2 (V3.0 s8): 3 seeds x {char, word} TextCNN + SVM reference,
+  # evaluated on a reserve-derived dev evaluation set, NEVER on the formal test set.
+  seeds: [42, 43, 44]
+  eval_per_class: 500
+  input_form: title_lead
+  max_len: 128
+  gate_max_svm_drop_points: 3.0
+  char:
+    embed_dim: 128
+    kernel_sizes: [2, 3, 4, 5]
+    num_filters: 128
+    dropout: 0.3
+    lr: 0.002
+    weight_decay: 0.0
+    batch_size: 32
+    max_epochs: 200
+    patience: 20
+  word:
+    embed_dim: 128
+    kernel_sizes: [2, 3, 4, 5]
+    num_filters: 128
+    dropout: 0.3
+    lr: 0.002
+    weight_decay: 0.0
+    batch_size: 32
+    max_epochs: 200
+    patience: 20

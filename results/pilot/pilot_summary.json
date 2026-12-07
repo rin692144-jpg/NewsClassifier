@@ -1,0 +1,94 @@
+{
+ "seeds": [
+  42,
+  43,
+  44
+ ],
+ "smoke": false,
+ "input_form": "title_lead",
+ "max_len": 128,
+ "eval_n": 2500,
+ "eval_source": "reserve",
+ "classes": [
+  "科技",
+  "财经",
+  "体育",
+  "教育",
+  "娱乐"
+ ],
+ "aggregates": {
+  "svm": {
+   "n_seeds": 3,
+   "acc_mean": 0.8576,
+   "acc_std": 0.0,
+   "f1_mean": 0.8575453374472796,
+   "f1_std": 1.3597399555105182e-16,
+   "params": 0,
+   "oov_pct": 0.0,
+   "truncated_pct": 0.0,
+   "train_sec_mean": 0.0
+  },
+  "char": {
+   "n_seeds": 3,
+   "acc_mean": 0.8613333333333334,
+   "acc_std": 0.0015143755588800723,
+   "f1_mean": 0.8615072024251326,
+   "f1_std": 0.001383741913402787,
+   "params": 793733,
+   "oov_pct": 0.05386448856393277,
+   "truncated_pct": 9.0,
+   "train_sec_mean": 32.3
+  },
+  "word": {
+   "n_seeds": 3,
+   "acc_mean": 0.6289333333333333,
+   "acc_std": 0.01226594200758072,
+   "f1_mean": 0.6229197237703475,
+   "f1_std": 0.008794966754425293,
+   "params": 4072453,
+   "oov_pct": 11.012468973584278,
+   "truncated_pct": 0.0,
+   "train_sec_mean": 47.5
+  }
+ },
+ "gate": {
+  "rule": "char >= SVM - 3.0",
+  "drop_points": -0.4,
+  "pass": true
+ },
+ "hyper": {
+  "char": {
+   "embed_dim": 128,
+   "kernel_sizes": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "num_filters": 128,
+   "dropout": 0.3,
+   "lr": 0.002,
+   "weight_decay": 0.0,
+   "batch_size": 32,
+   "max_epochs": 200,
+   "patience": 20
+  },
+  "word": {
+   "embed_dim": 128,
+   "kernel_sizes": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "num_filters": 128,
+   "dropout": 0.3,
+   "lr": 0.002,
+   "weight_decay": 0.0,
+   "batch_size": 32,
+   "max_epochs": 200,
+   "patience": 20
+  }
+ },
+ "total_sec": 263.3
+}
