@@ -201,15 +201,55 @@ def test_split_manifest_records_the_contract():
 
 
 def test_no_experiment_script_reads_transfer_labels():
-    """transfer_labels.json is M3c-only until the formal matrix runs."""
+    """transfer_labels.json is M3c-only until the formal matrix runs.
+
+    Only CODE is inspected.  Comments and docstrings legitimately explain the
+    contract, so a plain text search would flag them; the AST walk ignores
+    them while still catching open()/read_text()/Path construction.
+    """
+    import ast as _ast
     offenders = []
-    for p in list((ROOT / "scripts").glob("*.py")) + \
-             list((ROOT / "training").glob("*.py")) + \
-             list((ROOT / "models").glob("*.py")):
-        txt = p.read_text(encoding="utf-8", errors="replace")
-        if "transfer_labels" in txt and p.name != "prepare_dataset.py":
-            offenders.append(p.name)
+    targets = list((ROOT / "scripts").glob("*.py")) + \
+        list((ROOT / "training").glob("*.py")) + \
+        list((ROOT / "models").glob("*.py")) + \
+        list((ROOT / "llm").glob("*.py"))
+    for path in targets:
+        if path.name == "prepare_dataset.py":
+            continue                      # the only script allowed to write it
+        src = path.read_text(encoding="utf-8", errors="replace")
+        try:
+            tree = _ast.parse(src)
+        except SyntaxError:
+            offenders.append(f"{path.name}: unparseable")
+            continue
+        doc_nodes = set()
+        for node in _ast.walk(tree):
+            if isinstance(node, (_ast.FunctionDef, _ast.AsyncFunctionDef,
+                                 _ast.ClassDef, _ast.Module)):
+                doc = _ast.get_docstring(node)
+                if doc:
+                    for sub in _ast.walk(node):
+                        if isinstance(sub, _ast.Constant) and sub.value == doc:
+                            doc_nodes.add(id(sub))
+        used = [n for n in _ast.walk(tree)
+                if isinstance(n, _ast.Constant)
+                and isinstance(n.value, str)
+                and "transfer_labels" in n.value
+                and id(n) not in doc_nodes]
+        if used:
+            offenders.append(path.name)
     assert not offenders, offenders
+
+
+def test_transfer_labels_is_not_readable_by_the_generation_pipeline():
+    """llm/ modules must not reach the isolated labels either."""
+    import ast as _ast
+    for path in (ROOT / "llm").glob("*.py"):
+        src = path.read_text(encoding="utf-8", errors="replace")
+        tree = _ast.parse(src)
+        for n in _ast.walk(tree):
+            if isinstance(n, _ast.Constant) and isinstance(n.value, str):
+                assert "transfer_labels" not in n.value, (path.name, n.value)
 
 
 if __name__ == "__main__":

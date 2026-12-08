@@ -352,6 +352,61 @@ def test_url_construction_is_idempotent():
     assert LLMClient._chat_url(u) == u
 
 
+Q = chr(34)  # double quote, avoids nested-escape confusion in these fixtures
+
+
+def _cut_json(label):
+    """A JSON object opened but never closed - what max_tokens truncation looks like."""
+    return "{" + Q + "label" + Q + ": " + Q + label
+
+
+def test_truncated_response_is_not_cached():
+    """A response stopped at max_tokens must be re-requested, not replayed.
+
+    Regression: truncated JSON used to be written to the cache, so every later
+    run returned the same broken answer and the failure looked permanent.
+    """
+    full = json.dumps({"label": "科技", "title": "t", "lead": "l"},
+                      ensure_ascii=False)
+    state = {"n": 0}
+
+    def responder(msgs):
+        state["n"] += 1
+        if state["n"] == 1:
+            return 200, {"choices": [{"message": {"content": _cut_json("财经")},
+                                      "finish_reason": "length"}],
+                         "usage": {"prompt_tokens": 5,
+                                   "completion_tokens": 5}}
+        return 200, {"choices": [{"message": {"content": full},
+                                  "finish_reason": "stop"}],
+                     "usage": {"prompt_tokens": 5, "completion_tokens": 20}}
+
+    cli = make_client(responder)
+    data, comp = cli.chat_json([{"role": "user", "content": "x"}],
+                               required_keys=["label", "title", "lead"])
+    assert state["n"] >= 2, "truncated response must not be served from cache"
+    assert data["label"] == "科技"
+
+
+def test_truncation_is_reported_as_its_own_error_class():
+    cli = make_client(lambda m: (200, {
+        "choices": [{"message": {"content": _cut_json("财经")},
+                     "finish_reason": "length"}],
+        "usage": {"prompt_tokens": 5, "completion_tokens": 5}}),
+        json_repair_attempts=0)
+    try:
+        cli.chat_json([{"role": "user", "content": "x"}],
+                      required_keys=["label"])
+        raise AssertionError("should have raised")
+    except LLMError as exc:
+        assert "truncated" in str(exc) and "max_tokens" in str(exc), str(exc)
+
+
+def test_completion_exposes_finish_reason():
+    cli = make_client()
+    c = cli.chat([{"role": "user", "content": "x"}])
+    assert c.finish_reason == "" and c.truncated is False
+
 def cleanup():
     shutil.rmtree(TMP, ignore_errors=True)
 

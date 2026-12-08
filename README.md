@@ -33,7 +33,7 @@ PPT、实验报告与演示视频属于课程提交材料，统一放在本地 `
 | 正式数据划分 + SHA-256 隔离证明 | 已完成 |
 | 共享词表与 OOV 审计 | 已完成（字级 4,385 项，测试集 OOV 0.04%） |
 | 字级/词级学生模型预实验 | 已完成（3 种子：字级 86.15% ≥ SVM 85.75%，门槛通过） |
-| 教师 API / 生成试验 / Domain Gap | 未开始（需 `.env`） |
+| 教师试生成 / Domain Gap / 教师选型正式评估 | 未开始（代码与测试就绪，安排 12/10–12/13） |
 | 七组正式实验 / 蒸馏 / 量化 / 网页 | 未开始 |
 
 ## 环境
@@ -45,7 +45,12 @@ pip install -r requirements.txt
 ```
 
 已在 Windows 11 / Python 3.12.10 / CPU 验证。`requirements.txt` 记录了实测版本。
-第一阶段**不调用任何外部 API**。
+第一阶段的基础设施与单元测试**不调用任何外部 API**：`llm/client.py` 只有在同时满足
+「`.env` 中存在密钥」与「环境变量 `LLM_ALLOW_PAID=1`」时才会构造真实 HTTP 传输，
+否则一律回落到确定性的离线 MockTransport。真实连通性探测见
+`scripts/check_llm_connection.py`（最多 8 次调用，不产出可引用实验值）。
+
+模型 id 可用免费元数据接口校验：`python -X utf8 scripts/probe_models.py --check qwen3.8-flash qwen3.8-max`。
 
 ## 第一阶段复现命令（按顺序）
 
@@ -73,8 +78,24 @@ python -X utf8 -W ignore scripts\build_vocab.py
 python -X utf8 -W ignore scripts\pilot_student_model.py --smoke    # 先烟雾测试
 python -X utf8 -W ignore scripts\pilot_student_model.py
 
-# 8. 推送前隐私/体积自检（公开仓库每次 push 前必须通过）
+# 8. 逐字段落重叠审计（整篇 Jaccard 抓不到模板段落泄漏）
+python -X utf8 -W ignore scripts\audit_split_overlap.py
+
+# 9. 年代边界与三级现代词表（由语料自身导出，非手拍）
+python -X utf8 -W ignore scripts\build_era_lexicon.py
+
+# 10. 类别线索词表（对数几率显著性，只用有标签训练侧）
+python -X utf8 -W ignore scripts\build_category_cues.py
+
+# 11. 推送前隐私/体积自检（公开仓库每次 push 前必须通过）
 python -X utf8 scripts\pre_push_check.py
+
+# 12. 自动化测试（78 项）
+python -X utf8 -W ignore tests\test_tfidf_ngrams.py
+python -X utf8 -W ignore tests\test_textclean.py
+python -X utf8 -W ignore tests\test_data_isolation.py
+python -X utf8 -W ignore tests\test_llm_client.py
+python -X utf8 -W ignore tests\test_llm_pipeline.py
 ```
 
 每一步都会向 `results/logs/run_log.jsonl` 追加记录（命令、耗时、异常），机器绝对路径写入前统一改写为项目相对路径。
@@ -130,6 +151,24 @@ python -X utf8 scripts\pre_push_check.py
 > 注意：本机的 `~/.gitignore_global` 含一条 `.gitignore` 规则，会连带忽略仓库自身的
 > `.gitignore` 文件。因此本仓库的 `.gitignore` 是用 `git add -f .gitignore` 强制纳入版本
 > 控制的；在新机器上克隆后无需额外处理，但若要新增忽略规则请编辑仓库内的 `.gitignore`。
+
+## 表示层与数据完整性约定
+
+- **TF-IDF 表示只能经 `utils/tfidf.py` 构造。**`TfidfVectorizer(analyzer=<callable>)`
+  会静默忽略 `ngram_range`（只发一条 UserWarning）并退化为 unigram；若 callable 返回
+  字符串，特征会进一步退化成逐字符。`make_vectorizer()` 固定使用
+  `analyzer="word", token_pattern=r"\S+"`，并由 `assert_ngrams_active()` 在运行时校验
+  词表确实含 2-gram；`tests/test_tfidf_ngrams.py` 含"错误写法必须被抓到"的回归用例。
+- **切分顺序必须是带种子的随机排列。**THUCNews 文件编号近似爬取（时间）顺序，按
+  sample_id 字典序切分会退化为时间切分，实测把全文基线从 93.87% 压低到 76.87%。
+- **整篇相似度去重不足以防止泄漏。**模板公告之间整体 Jaccard 约 0.6 即可双双通过，
+  却共享 60–80 字符原文。`utils/overlap.py` 以定长窗口哈希直接度量"两篇至少共享 N 个
+  连续字符"，`prepare_dataset.py` 据此从**非测试侧**剔除并从 reserve 补齐，
+  `audit_split_overlap.py` 复核残留为 0；线上提示词守卫与离线审计共用同一实现。
+- **迁移集文本文件不含任何标签字段**，真值仅存于 `data/transfer/transfer_labels.json`，
+  只允许实验 M3c 读取；`tests/test_data_isolation.py` 以 AST 检查各脚本不得引用该文件。
+- **截断响应不得入缓存。**`finish_reason == "length"` 的响应一律跳过缓存，
+  否则每次重试都会重放同一个坏 JSON，故障被永久化。
 
 ## 目录结构
 

@@ -1,0 +1,11 @@
+pair,n_b,docs_with_overlap,share_pct,max_shared_chars
+train~valid,500,0,0.0,0
+train~extra_real,1000,0,0.0,0
+train~transfer,1000,0,0.0,0
+train~test,2500,0,0.0,0
+valid~extra_real,1000,0,0.0,0
+valid~transfer,1000,2,0.2,60
+valid~test,2500,0,0.0,0
+extra_real~transfer,1000,8,0.8,220
+extra_real~test,2500,0,0.0,0
+transfer~test,2500,0,0.0,0

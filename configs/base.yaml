@@ -131,3 +131,30 @@ llm:
     min_overlap: 0.35
     min_ratio_shingles: 8
     check_cap: 3000
+
+augmentation:
+  # Phase-1 trial size; formal generation is phase 2 (V3.0 s9 forbids it now).
+  trial_per_class: 10          # 5 classes -> 50 samples per mode
+  formal_per_class: 200        # 1000 samples total
+  modes: ["normal", "era"]
+  temperature: 0.9
+  max_tokens: 520
+  n_examples: 4                # few-shot examples, drawn from TRAIN side only
+  title_len: [6, 40]           # accepted character range
+  lead_len: [10, 170]
+  near_dup_threshold: 0.8
+  fingerprint_action: reject   # generated text must not fake a byline
+  label: era_lexicon.json
+
+teacher:
+  # Teacher capability / cost comparison on a fixed validation subset.
+  eval_per_class: 50           # 250 docs, taken from `valid` (never `test`)
+  models: ["qwen3.8-flash", "qwen3.8-max"]
+  temperature: 0.0
+  # A label plus five probabilities is ~60-120 tokens.  32 truncated every
+  # response mid-JSON and the truncation was then CACHED, so every retry
+  # replayed the same broken answer - discovered by the live probe.
+  max_tokens: 300
+  concurrency: 4
+  entropy_warn_bits: 0.30      # near-one-hot soft labels => KD adds no information
+  ece_warn: 0.05

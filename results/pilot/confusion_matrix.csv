@@ -1,0 +1,8 @@
+,Tech,Finance,Sports,Education,Entertainment,total
+Tech,411,29,19,12,29,500
+Finance,32,444,5,5,14,500
+Sports,15,4,448,11,22,500
+Education,12,7,6,453,22,500
+Entertainment,21,8,16,10,445,500
+,,,,,,
+model=char TextCNN seed=42 macro_f1=0.8805 eval_n=2500 (reserve dev set)

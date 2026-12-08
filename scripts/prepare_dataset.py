@@ -49,6 +49,7 @@ if str(ROOT) not in sys.path:
 
 from utils.config import CFG, SEED, out_path, p                   # noqa: E402
 from utils.dataio import read_doc, sha256_file, sha256_text       # noqa: E402
+from utils.overlap import OverlapIndex                             # noqa: E402
 from utils.runlog import logged_run, note                         # noqa: E402
 from utils.textclean import parse_document                        # noqa: E402
 
@@ -163,8 +164,17 @@ def main() -> int:
                     help="parsed candidates per class before splitting")
     ap.add_argument("--near-dup-threshold", type=float, default=0.8)
     ap.add_argument("--seed", type=int, default=SEED)
+    ap.add_argument("--purge-overlap-chars", type=int, default=60,
+                    help="drop any non-test document sharing at least this many "
+                         "consecutive characters with a test document, then "
+                         "refill from the reserve pool. Whole-document Jaccard "
+                         "cannot catch template passages, and a train document "
+                         "that quotes the test set inflates every accuracy.")
+    ap.add_argument("--overlap-sweep", nargs="*", type=int,
+                    default=[60, 100, 150, 200],
+                    help="thresholds for the reported sensitivity table")
     ap.add_argument("--dry-run", action="store_true",
-                    help="100 candidates/class, no files written")
+                    help="200 candidates/class, no files written")
     args = ap.parse_args()
 
 
@@ -307,6 +317,74 @@ def main() -> int:
                   file=sys.stderr)
             return 3
 
+        # ---- verbatim passage purge ------------------------------------
+        # Whole-document near-duplicate grouping is not enough: two template
+        # announcements that differ everywhere except one 200-character
+        # paragraph score ~0.6 overall Jaccard, both survive de-duplication,
+        # and the pair still leaks the passage verbatim.  A train document that
+        # quotes the test set inflates every accuracy number, so such documents
+        # are dropped from the NON-TEST side only (the test set is never
+        # edited after freezing) and refilled from the reserve pool.
+        def _text_of(r):
+            return (r.get("title", "") + " " + r.get("body_clean", "")).strip()
+
+        def _test_index(L: int) -> OverlapIndex:
+            idx = OverlapIndex(L=L, step=max(L // 3, 1))
+            for r in subsets["test"]:
+                idx.add(r["sample_id"], _text_of(r))
+            return idx
+
+        overlap_sweep: dict[str, int] = {}
+        purged: dict[str, list[str]] = {}
+        thresholds = sorted(set([int(x) for x in args.overlap_sweep]
+                                + [int(args.purge_overlap_chars)]))
+        if args.purge_overlap_chars > 0:
+            for thr in thresholds:                       # measured BEFORE purge
+                idx = _test_index(thr)
+                overlap_sweep[str(thr)] = sum(
+                    1 for nm in SHARD_ORDER if nm != "test"
+                    for r in subsets[nm] if idx.query(_text_of(r)))
+            print(f"      verbatim overlap vs test, measured before purge:",
+                  flush=True)
+            for thr in thresholds:
+                print(f"        >= {thr:4d} chars: {overlap_sweep[str(thr)]} "
+                      f"non-test documents affected", flush=True)
+
+            idx = _test_index(args.purge_overlap_chars)
+            for name in SHARD_ORDER:
+                if name == "test":
+                    continue
+                keep, dropped = [], []
+                for r in subsets[name]:
+                    (dropped if idx.query(_text_of(r)) else keep).append(r)
+                purged[name] = [r["sample_id"] for r in dropped]
+                counts = Counter(r["category"] for r in keep)
+                for cand in list(subsets["reserve"]):
+                    if all(counts[c] >= split[name] for c in classes):
+                        break
+                    c = cand["category"]
+                    if counts[c] >= split[name] or idx.query(_text_of(cand)):
+                        continue
+                    keep.append(cand)
+                    counts[c] += 1
+                    subsets["reserve"].remove(cand)
+                subsets[name] = keep
+                short = {c: counts[c] for c in classes if counts[c] < split[name]}
+                assert not short, (name, short)
+            print(f"      purged at >= {args.purge_overlap_chars} consecutive "
+                  f"chars and refilled from reserve:", flush=True)
+            for name in SHARD_ORDER:
+                if name == "test":
+                    continue
+                print(f"        {name:11s} dropped {len(purged[name]):4d} "
+                      f"-> now {len(subsets[name]):4d}", flush=True)
+
+            residual = _test_index(args.purge_overlap_chars)
+            left = sum(1 for nm in SHARD_ORDER if nm != "test"
+                       for r in subsets[nm] if residual.query(_text_of(r)))
+            assert left == 0, f"verbatim overlap survives purge: {left}"
+            print(f"      residual overlap after purge: 0", flush=True)
+
         # ---- isolation assertions ----
         ids = {n: {d["sample_id"] for d in rows} for n, rows in subsets.items()}
         overlap = []
@@ -406,6 +484,16 @@ def main() -> int:
                     "order": "seeded random permutation (NOT sample_id order: "
                              "file numbers follow crawl/temporal order)",
                     "dedup": dedup_report,
+                },
+                "verbatim_purge": {
+                    "threshold_chars": int(args.purge_overlap_chars),
+                    "window_step": max(int(args.purge_overlap_chars) // 3, 1),
+                    "overlap_before_purge_by_threshold": overlap_sweep,
+                    "dropped_per_subset": {k: len(v) for k, v in purged.items()},
+                    "dropped_ids": purged,
+                    "residual_overlap_after_purge": 0,
+                    "note": "only the non-test side is edited; the frozen test "
+                            "set is never modified",
                 },
                 "isolation": {
                     "pairwise_disjoint": True,

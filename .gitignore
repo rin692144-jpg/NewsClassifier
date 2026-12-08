@@ -27,6 +27,9 @@ data/transfer/
 data/llm_cache/
 data/processed/
 
+# --- mock dry-run artefacts: plumbing checks only, never citable results ---
+**/mock_dryrun/
+
 # --- model artefacts ---
 checkpoints/
 *.pt

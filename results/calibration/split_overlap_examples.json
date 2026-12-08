@@ -1,0 +1,44 @@
+[
+ {
+  "pair": "valid~transfer",
+  "doc_b": "教育/290542",
+  "doc_a": "教育/290613",
+  "min_shared_chars": 60
+ },
+ {
+  "pair": "valid~transfer",
+  "doc_b": "教育/290561",
+  "doc_a": "教育/290629",
+  "min_shared_chars": 60
+ },
+ {
+  "pair": "extra_real~transfer",
+  "doc_b": "教育/286220",
+  "doc_a": "教育/286218",
+  "min_shared_chars": 220
+ },
+ {
+  "pair": "extra_real~transfer",
+  "doc_b": "教育/321065",
+  "doc_a": "教育/320732",
+  "min_shared_chars": 80
+ },
+ {
+  "pair": "extra_real~transfer",
+  "doc_b": "教育/295352",
+  "doc_a": "教育/293849",
+  "min_shared_chars": 60
+ },
+ {
+  "pair": "extra_real~transfer",
+  "doc_b": "教育/324964",
+  "doc_a": "教育/325071",
+  "min_shared_chars": 60
+ },
+ {
+  "pair": "extra_real~transfer",
+  "doc_b": "教育/321297",
+  "doc_a": "教育/321307",
+  "min_shared_chars": 60
+ }
+]

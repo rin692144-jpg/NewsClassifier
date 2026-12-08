@@ -113,6 +113,16 @@ class Completion:
     cost_usd: float
     attempts: int
     raw: dict = field(default_factory=dict)
+    finish_reason: str = ""
+
+    @property
+    def truncated(self) -> bool:
+        """True when the provider stopped at max_tokens.
+
+        A truncated JSON body is not a malformed model answer; treating the
+        two as one error class hid a configuration bug during phase 1.
+        """
+        return self.finish_reason == "length"
 
 
 # ------------------------------------------------------------------ transports
@@ -489,7 +499,8 @@ class LLMClient:
                               model=cached.get("model", use_model),
                               from_cache=True,
                               cost_usd=float(cached.get("cost_usd", 0.0)),
-                              attempts=0, raw=cached.get("raw", {}))
+                              attempts=0, raw=cached.get("raw", {}),
+                              finish_reason=cached.get("finish_reason", ""))
 
         budget = int(self.cfg["daily_token_budget"])
         # reserve-based: estimate this request (prompt chars/4 + max_tokens)
@@ -520,7 +531,9 @@ class LLMClient:
                     status, body, last_error = None, {}, str(exc)
             if status == 200:
                 try:
-                    content = body["choices"][0]["message"]["content"]
+                    choice = body["choices"][0]
+                    content = choice["message"]["content"]
+                    finish = choice.get("finish_reason", "") or ""
                     usage = Usage(int(body.get("usage", {}).get(
                         "prompt_tokens", len(text_for_guard) // 4)),
                         int(body.get("usage", {}).get(
@@ -529,13 +542,18 @@ class LLMClient:
                     raise LLMError(f"malformed success payload: {exc!r} "
                                    f"in {str(body)[:300]}") from exc
                 cost = self._cost(usage)
-                self._write_cache(key, {
-                    "request_id": key, "model": use_model, "content": content,
-                    "usage": usage.as_dict(), "cost_usd": cost,
-                    "created": time.strftime("%Y-%m-%dT%H:%M:%S"),
-                    "transport": self.transport.name,
-                    "messages_sha": hashlib.sha256(
-                        text_for_guard.encode()).hexdigest()[:16]})
+                # Never cache a truncated response: doing so replayed the same
+                # broken JSON on every retry and made the failure permanent.
+                if finish != "length":
+                    self._write_cache(key, {
+                        "request_id": key, "model": use_model,
+                        "content": content,
+                        "usage": usage.as_dict(), "cost_usd": cost,
+                        "created": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                        "transport": self.transport.name,
+                        "finish_reason": finish,
+                        "messages_sha": hashlib.sha256(
+                            text_for_guard.encode()).hexdigest()[:16]})
                 self._log_cost(key, usage, cost, attempt, False)
                 with self._lock:
                     self.totals["calls"] += 1
@@ -545,7 +563,8 @@ class LLMClient:
                         self.totals["cost_usd"] + cost, 8)
                 return Completion(content=content, usage=usage, model=use_model,
                                   from_cache=False, cost_usd=cost,
-                                  attempts=attempt, raw=body)
+                                  attempts=attempt, raw=body,
+                                  finish_reason=finish)
 
             if status is not None and status not in RETRY_STATUS:
                 with self._lock:
@@ -594,6 +613,13 @@ class LLMClient:
                 {"role": "user", "content":
                  f"输出无效。请只输出一个 JSON 对象，必须包含键 "
                  f"{list(required_keys)}，不要任何解释或代码块标记。"}]
+        if last_completion is not None and last_completion.truncated:
+            raise LLMError(
+                "response truncated before the JSON closed "
+                f"(finish_reason=length, max_tokens={max_tokens}); raise "
+                "max_tokens rather than retrying - retrying reproduces the "
+                f"same cut-off. last content="
+                f"{last_completion.content[:200]!r}")
         raise LLMError(f"response is not valid JSON with keys "
                        f"{list(required_keys)} after "
                        f"{self.cfg['json_repair_attempts']} repair attempts; "
