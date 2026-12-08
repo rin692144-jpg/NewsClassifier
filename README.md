@@ -152,6 +152,24 @@ python -X utf8 -W ignore tests\test_llm_pipeline.py
 > `.gitignore` 文件。因此本仓库的 `.gitignore` 是用 `git add -f .gitignore` 强制纳入版本
 > 控制的；在新机器上克隆后无需额外处理，但若要新增忽略规则请编辑仓库内的 `.gitignore`。
 
+## 网络与推送
+
+本仓库的 git 远端为 `https://github.com/rin692144-jpg/NewsClassifier`。
+推送失败（`Failed to connect to github.com:443`）通常是本机代理状态与 git 配置不匹配：
+
+```powershell
+# 情况 A：本机代理在跑，但 git 连不上 -> 走代理
+git config --local http.proxy  http://127.0.0.1:7890
+git config --local https.proxy http://127.0.0.1:7890
+
+# 情况 B：代理已关闭，仍报连接失败 -> 取消代理直连
+git config --local --unset http.proxy
+git config --local --unset https.proxy
+```
+
+判断方法：`Test-NetConnection 127.0.0.1 -Port 7890 -InformationLevel Quiet`。
+两种情况都出现过，因此 README 记录在此；当前配置为**直连**。
+
 ## 表示层与数据完整性约定
 
 - **TF-IDF 表示只能经 `utils/tfidf.py` 构造。**`TfidfVectorizer(analyzer=<callable>)`
