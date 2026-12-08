@@ -1,0 +1,490 @@
+{
+ "run_mode": "live",
+ "publishable": true,
+ "notice": "LIVE run against the configured teacher models.",
+ "per_class_trial": 10,
+ "skipped": {
+  "teacher": false,
+  "generation": false
+ },
+ "classes": [
+  "科技",
+  "财经",
+  "体育",
+  "教育",
+  "娱乐"
+ ],
+ "era_boundary_year": 2012,
+ "generation": {
+  "normal": {
+   "provenance": {
+    "mode": "normal",
+    "model": "qwen3.8-flash",
+    "prompt_file": "llm/prompts/augmentation_normal.txt",
+    "prompt_sha256": "41e622a3554af4695f7620bac11e618c7eac642eb70b4828fefeb44d4ac8fc1e",
+    "temperature": 0.9,
+    "max_tokens": 520,
+    "n_examples_per_prompt": 4,
+    "requested": 50,
+    "returned": 48,
+    "transport_errors": 2,
+    "era_boundary_year": 2012,
+    "elapsed_sec": 76.2,
+    "client_stats": {
+     "calls": 46,
+     "cache_hits": 2,
+     "retries": 0,
+     "prompt_tokens": 21703,
+     "completion_tokens": 23871,
+     "cost_usd": 0.01757805,
+     "errors": 0,
+     "model": "qwen3.8-flash",
+     "transport": "requests",
+     "mock_mode": false,
+     "guard_active": true,
+     "cache_dir": "data\\llm_cache"
+    }
+   },
+   "n_requested": 50,
+   "n_returned": 48,
+   "n_accepted": 42,
+   "acceptance_rate": 0.875,
+   "reason_histogram": {
+    "anachronic": 5,
+    "future_year": 1
+   },
+   "flag_histogram_on_accepted": {
+    "no_cue_for_declared_category": 11
+   },
+   "per_class_accepted": {
+    "科技": 4,
+    "财经": 10,
+    "体育": 9,
+    "教育": 9,
+    "娱乐": 10
+   }
+  },
+  "era": {
+   "provenance": {
+    "mode": "era",
+    "model": "qwen3.8-flash",
+    "prompt_file": "llm/prompts/augmentation_era.txt",
+    "prompt_sha256": "2e7f7a3e1acd87c6b234a6b90f966bca0f7e6e4d0eed477a0716f3bb9a7076cf",
+    "temperature": 0.9,
+    "max_tokens": 520,
+    "n_examples_per_prompt": 4,
+    "requested": 50,
+    "returned": 48,
+    "transport_errors": 2,
+    "era_boundary_year": 2012,
+    "elapsed_sec": 165.0,
+    "client_stats": {
+     "calls": 46,
+     "cache_hits": 2,
+     "retries": 0,
+     "prompt_tokens": 31547,
+     "completion_tokens": 57263,
+     "cost_usd": 0.03908985,
+     "errors": 0,
+     "model": "qwen3.8-flash",
+     "transport": "requests",
+     "mock_mode": false,
+     "guard_active": true,
+     "cache_dir": "data\\llm_cache"
+    }
+   },
+   "n_requested": 50,
+   "n_returned": 48,
+   "n_accepted": 48,
+   "acceptance_rate": 1.0,
+   "reason_histogram": {},
+   "flag_histogram_on_accepted": {
+    "no_cue_for_declared_category": 5
+   },
+   "per_class_accepted": {
+    "科技": 9,
+    "财经": 10,
+    "体育": 10,
+    "教育": 9,
+    "娱乐": 10
+   }
+  }
+ },
+ "generation_modes_run": [
+  "normal",
+  "era"
+ ],
+ "domain_gap": {
+  "normal": {
+   "auc_original": {
+    "auc_mean": 0.9969,
+    "auc_std": 0.007,
+    "folds": 5,
+    "n": 292,
+    "real_n": 250,
+    "gen_n": 42,
+    "status": "ok"
+   },
+   "auc_length_matched": {
+    "auc_mean": 1.0,
+    "auc_std": 0.0,
+    "folds": 5,
+    "n": 84,
+    "real_n": 42,
+    "gen_n": 42,
+    "status": "ok"
+   },
+   "auc_controlled": {
+    "auc_mean": 0.9917,
+    "auc_std": 0.0186,
+    "folds": 5,
+    "n": 84,
+    "real_n": 42,
+    "gen_n": 42,
+    "status": "ok"
+   },
+   "ablations": {
+    "no_digits": {
+     "auc_mean": 1.0,
+     "auc_std": 0.0,
+     "folds": 5,
+     "n": 84,
+     "real_n": 42,
+     "gen_n": 42,
+     "status": "ok"
+    },
+    "no_latin": {
+     "auc_mean": 1.0,
+     "auc_std": 0.0,
+     "folds": 5,
+     "n": 84,
+     "real_n": 42,
+     "gen_n": 42,
+     "status": "ok"
+    },
+    "no_punct": {
+     "auc_mean": 0.9889,
+     "auc_std": 0.0248,
+     "folds": 5,
+     "n": 84,
+     "real_n": 42,
+     "gen_n": 42,
+     "status": "ok"
+    },
+    "all_three": {
+     "auc_mean": 0.9917,
+     "auc_std": 0.0186,
+     "folds": 5,
+     "n": 84,
+     "real_n": 42,
+     "gen_n": 42,
+     "status": "ok"
+    }
+   },
+   "length_buckets": [
+    [
+     "0-60",
+     74,
+     3,
+     3
+    ],
+    [
+     "60-100",
+     119,
+     35,
+     35
+    ],
+    [
+     "100-140",
+     43,
+     4,
+     4
+    ]
+   ],
+   "n_matched_real": 42,
+   "n_matched_gen": 42,
+   "interpretation": "auc_original is inflated by surface artefacts (no byline, fewer digits, regular punctuation); read auc_controlled as the lexical/semantic gap. AUC near 0.5 only means THIS classifier cannot distinguish the two, not that the distributions are equal.",
+   "comparison_form": "title + lead on BOTH sides",
+   "real_n_full_form_reference": 250,
+   "vocab_overlap": {
+    "real_types": 3672,
+    "gen_types": 707,
+    "jaccard": 0.0688,
+    "gen_coverage_of_real": 0.0768,
+    "gen_only_types": 425,
+    "era_signature_terms": 80,
+    "era_signature_present_in_gen": 14,
+    "era_signature_coverage": 0.175
+   }
+  },
+  "era": {
+   "auc_original": {
+    "auc_mean": 0.997,
+    "auc_std": 0.0037,
+    "folds": 5,
+    "n": 298,
+    "real_n": 250,
+    "gen_n": 48,
+    "status": "ok"
+   },
+   "auc_length_matched": {
+    "auc_mean": 0.9978,
+    "auc_std": 0.005,
+    "folds": 5,
+    "n": 96,
+    "real_n": 48,
+    "gen_n": 48,
+    "status": "ok"
+   },
+   "auc_controlled": {
+    "auc_mean": 0.974,
+    "auc_std": 0.0166,
+    "folds": 5,
+    "n": 96,
+    "real_n": 48,
+    "gen_n": 48,
+    "status": "ok"
+   },
+   "ablations": {
+    "no_digits": {
+     "auc_mean": 1.0,
+     "auc_std": 0.0,
+     "folds": 5,
+     "n": 96,
+     "real_n": 48,
+     "gen_n": 48,
+     "status": "ok"
+    },
+    "no_latin": {
+     "auc_mean": 0.9956,
+     "auc_std": 0.0099,
+     "folds": 5,
+     "n": 96,
+     "real_n": 48,
+     "gen_n": 48,
+     "status": "ok"
+    },
+    "no_punct": {
+     "auc_mean": 0.9911,
+     "auc_std": 0.0145,
+     "folds": 5,
+     "n": 96,
+     "real_n": 48,
+     "gen_n": 48,
+     "status": "ok"
+    },
+    "all_three": {
+     "auc_mean": 0.974,
+     "auc_std": 0.0166,
+     "folds": 5,
+     "n": 96,
+     "real_n": 48,
+     "gen_n": 48,
+     "status": "ok"
+    }
+   },
+   "length_buckets": [
+    [
+     "0-60",
+     74,
+     1,
+     1
+    ],
+    [
+     "60-100",
+     119,
+     43,
+     43
+    ],
+    [
+     "100-140",
+     43,
+     4,
+     4
+    ]
+   ],
+   "n_matched_real": 48,
+   "n_matched_gen": 48,
+   "interpretation": "auc_original is inflated by surface artefacts (no byline, fewer digits, regular punctuation); read auc_controlled as the lexical/semantic gap. AUC near 0.5 only means THIS classifier cannot distinguish the two, not that the distributions are equal.",
+   "comparison_form": "title + lead on BOTH sides",
+   "real_n_full_form_reference": 250,
+   "vocab_overlap": {
+    "real_types": 3672,
+    "gen_types": 845,
+    "jaccard": 0.0895,
+    "gen_coverage_of_real": 0.101,
+    "gen_only_types": 474,
+    "era_signature_terms": 80,
+    "era_signature_present_in_gen": 16,
+    "era_signature_coverage": 0.2
+   }
+  }
+ },
+ "teacher": {
+  "qwen3.8-flash": {
+   "model": "qwen3.8-flash",
+   "prompt_sha256": "810de1b4298326de",
+   "n_requested": 250,
+   "n_effective": 250,
+   "effective_rate": 1.0,
+   "temperature": 0.0,
+   "failure_reasons": {},
+   "accuracy": 0.9,
+   "macro_f1": 0.8974,
+   "per_class_f1": {
+    "科技": 0.7654,
+    "财经": 0.8305,
+    "体育": 0.9703,
+    "教育": 0.9691,
+    "娱乐": 0.9515
+   },
+   "entropy_mean_bits": 0.3208,
+   "entropy_p90_bits": 0.9341,
+   "entropy_near_onehot_threshold_bits": 0.3,
+   "frac_near_onehot": 0.596,
+   "confusion": {
+    "科技": [
+     31,
+     17,
+     1,
+     0,
+     1
+    ],
+    "财经": [
+     0,
+     49,
+     0,
+     0,
+     1
+    ],
+    "体育": [
+     0,
+     0,
+     49,
+     0,
+     1
+    ],
+    "教育": [
+     0,
+     2,
+     0,
+     47,
+     1
+    ],
+    "娱乐": [
+     0,
+     0,
+     1,
+     0,
+     49
+    ]
+   },
+   "ece": 0.0402,
+   "mean_confidence": 0.9326,
+   "hard_only_calls": 0,
+   "renormalised_calls": 0,
+   "tokens": {
+    "calls": 250,
+    "cache_hits": 0,
+    "retries": 0,
+    "prompt_tokens": 93147,
+    "completion_tokens": 66922,
+    "cost_usd": 0.05412525,
+    "errors": 0,
+    "model": "qwen3.8-flash",
+    "transport": "requests",
+    "mock_mode": false,
+    "guard_active": true,
+    "cache_dir": "data\\llm_cache"
+   },
+   "elapsed_sec": 222.1,
+   "warnings": [
+    "over half of the teacher distributions are near one-hot: soft labels carry little dark knowledge, so KL distillation is unlikely to beat hard pseudo-labelling"
+   ]
+  },
+  "qwen3.8-max": {
+   "model": "qwen3.8-max",
+   "prompt_sha256": "810de1b4298326de",
+   "n_requested": 250,
+   "n_effective": 250,
+   "effective_rate": 1.0,
+   "temperature": 0.0,
+   "failure_reasons": {},
+   "accuracy": 0.892,
+   "macro_f1": 0.8886,
+   "per_class_f1": {
+    "科技": 0.75,
+    "财经": 0.8205,
+    "体育": 0.9703,
+    "教育": 0.9691,
+    "娱乐": 0.9333
+   },
+   "entropy_mean_bits": 0.2215,
+   "entropy_p90_bits": 0.7219,
+   "entropy_near_onehot_threshold_bits": 0.3,
+   "frac_near_onehot": 0.792,
+   "confusion": {
+    "科技": [
+     30,
+     17,
+     1,
+     0,
+     2
+    ],
+    "财经": [
+     0,
+     48,
+     0,
+     0,
+     2
+    ],
+    "体育": [
+     0,
+     0,
+     49,
+     0,
+     1
+    ],
+    "教育": [
+     0,
+     2,
+     0,
+     47,
+     1
+    ],
+    "娱乐": [
+     0,
+     0,
+     1,
+     0,
+     49
+    ]
+   },
+   "ece": 0.0667,
+   "mean_confidence": 0.9501,
+   "hard_only_calls": 0,
+   "renormalised_calls": 0,
+   "tokens": {
+    "calls": 250,
+    "cache_hits": 0,
+    "retries": 0,
+    "prompt_tokens": 93147,
+    "completion_tokens": 88790,
+    "cost_usd": 0.0,
+    "errors": 0,
+    "model": "qwen3.8-max",
+    "transport": "requests",
+    "mock_mode": false,
+    "guard_active": true,
+    "cache_dir": "data\\llm_cache"
+   },
+   "elapsed_sec": 601.1,
+   "warnings": [
+    "over half of the teacher distributions are near one-hot: soft labels carry little dark knowledge, so KL distillation is unlikely to beat hard pseudo-labelling",
+    "ECE 0.0667 exceeds 0.05: verbalised probabilities are poorly calibrated"
+   ]
+  }
+ },
+ "eval_n": 250,
+ "elapsed_sec": 1077.6
+}

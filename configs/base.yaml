@@ -117,6 +117,7 @@ llm:
   # USD per 1M tokens; used only for bookkeeping, override if the price changes.
   price_per_mtok:
     qwen3.8-flash: {input: 0.15, output: 0.60}
+    qwen3.8-max:   {input: 1.60, output: 6.40}
     qwen3.8-plus:  {input: 0.80, output: 2.40}
     mock:          {input: 0.0,  output: 0.0}
   test_isolation:
@@ -149,6 +150,13 @@ augmentation:
   lead_len: [10, 170]
   near_dup_threshold: 0.8
   fingerprint_action: reject   # generated text must not fake a byline
+  # Category-cue policy.  ABSENCE of a cue is weak evidence (a 60-character
+  # title+lead legitimately need not contain any of the mined terms), so it is
+  # recorded as a flag, not a rejection.  Only POSITIVE evidence that another
+  # category's cues dominate rejects a sample as label-inconsistent.
+  cue_policy: flag             # flag | reject
+  cue_min_dominance: 2         # competing category needs >= this many hits
+  cue_dominance_ratio: 1.5     # and >= ratio x the declared category's hits
   label: era_lexicon.json
 
 teacher:

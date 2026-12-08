@@ -1,6 +1,6 @@
 {
  "version": "category_cues_v1",
- "built": "2026-12-08T21:05:09",
+ "built": "2026-12-08T22:08:54",
  "sources": [
   "train",
   "extra_real"
@@ -10,7 +10,7 @@
  "seed": 42,
  "method": "log-odds of within-category vs out-of-category document frequency over jieba tokens of length >= 2; no trained model is used so that the label-consistency test does not inherit real-data source-line fingerprints",
  "min_df": 3,
- "top": 30,
+ "top": 80,
  "cues": {
   "科技": [
    {
@@ -134,13 +134,13 @@
     "df_all": 18
    },
    {
-    "term": "佳能",
+    "term": "单反",
     "score": 5.01,
     "df_in": 17,
     "df_all": 17
    },
    {
-    "term": "单反",
+    "term": "佳能",
     "score": 5.01,
     "df_in": 17,
     "df_all": 17
@@ -192,6 +192,306 @@
     "score": 4.881,
     "df_in": 15,
     "df_all": 15
+   },
+   {
+    "term": "操作系统",
+    "score": 4.881,
+    "df_in": 15,
+    "df_all": 15
+   },
+   {
+    "term": "单反相机",
+    "score": 4.81,
+    "df_in": 14,
+    "df_all": 14
+   },
+   {
+    "term": "尼康",
+    "score": 4.81,
+    "df_in": 14,
+    "df_all": 14
+   },
+   {
+    "term": "广角",
+    "score": 4.81,
+    "df_in": 14,
+    "df_all": 14
+   },
+   {
+    "term": "液晶屏",
+    "score": 4.81,
+    "df_in": 14,
+    "df_all": 14
+   },
+   {
+    "term": "CCD",
+    "score": 4.81,
+    "df_in": 14,
+    "df_all": 14
+   },
+   {
+    "term": "摄像头",
+    "score": 4.81,
+    "df_in": 14,
+    "df_all": 14
+   },
+   {
+    "term": "重量",
+    "score": 4.81,
+    "df_in": 14,
+    "df_all": 14
+   },
+   {
+    "term": "ISO",
+    "score": 4.81,
+    "df_in": 14,
+    "df_all": 14
+   },
+   {
+    "term": "外观设计",
+    "score": 4.81,
+    "df_in": 14,
+    "df_all": 14
+   },
+   {
+    "term": "键盘",
+    "score": 4.81,
+    "df_in": 14,
+    "df_all": 14
+   },
+   {
+    "term": "输出",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "LCD",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "变焦",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "全高清",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "显卡",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "屏幕",
+    "score": 4.665,
+    "df_in": 34,
+    "df_all": 35
+   },
+   {
+    "term": "卖场",
+    "score": 4.653,
+    "df_in": 12,
+    "df_all": 12
+   },
+   {
+    "term": "整机",
+    "score": 4.653,
+    "df_in": 12,
+    "df_all": 12
+   },
+   {
+    "term": "做工",
+    "score": 4.565,
+    "df_in": 11,
+    "df_all": 11
+   },
+   {
+    "term": "套机",
+    "score": 4.565,
+    "df_in": 11,
+    "df_all": 11
+   },
+   {
+    "term": "外形尺寸",
+    "score": 4.565,
+    "df_in": 11,
+    "df_all": 11
+   },
+   {
+    "term": "主频",
+    "score": 4.565,
+    "df_in": 11,
+    "df_all": 11
+   },
+   {
+    "term": "VGA",
+    "score": 4.565,
+    "df_in": 11,
+    "df_all": 11
+   },
+   {
+    "term": "芯片",
+    "score": 4.565,
+    "df_in": 11,
+    "df_all": 11
+   },
+   {
+    "term": "HDMI",
+    "score": 4.565,
+    "df_in": 11,
+    "df_all": 11
+   },
+   {
+    "term": "显示屏",
+    "score": 4.524,
+    "df_in": 30,
+    "df_all": 31
+   },
+   {
+    "term": "画幅",
+    "score": 4.47,
+    "df_in": 10,
+    "df_all": 10
+   },
+   {
+    "term": "评测",
+    "score": 4.47,
+    "df_in": 10,
+    "df_all": 10
+   },
+   {
+    "term": "入门级",
+    "score": 4.47,
+    "df_in": 10,
+    "df_all": 10
+   },
+   {
+    "term": "元件",
+    "score": 4.47,
+    "df_in": 10,
+    "df_all": 10
+   },
+   {
+    "term": "便携",
+    "score": 4.47,
+    "df_in": 10,
+    "df_all": 10
+   },
+   {
+    "term": "网卡",
+    "score": 4.47,
+    "df_in": 10,
+    "df_all": 10
+   },
+   {
+    "term": "型号",
+    "score": 4.47,
+    "df_in": 10,
+    "df_all": 10
+   },
+   {
+    "term": "一款",
+    "score": 4.37,
+    "df_in": 54,
+    "df_all": 57
+   },
+   {
+    "term": "光圈",
+    "score": 4.366,
+    "df_in": 9,
+    "df_all": 9
+   },
+   {
+    "term": "单机",
+    "score": 4.366,
+    "df_in": 9,
+    "df_all": 9
+   },
+   {
+    "term": "感应器",
+    "score": 4.366,
+    "df_in": 9,
+    "df_all": 9
+   },
+   {
+    "term": "读卡器",
+    "score": 4.366,
+    "df_in": 9,
+    "df_all": 9
+   },
+   {
+    "term": "焦距",
+    "score": 4.366,
+    "df_in": 9,
+    "df_all": 9
+   },
+   {
+    "term": "变焦镜头",
+    "score": 4.366,
+    "df_in": 9,
+    "df_all": 9
+   },
+   {
+    "term": "平板",
+    "score": 4.366,
+    "df_in": 9,
+    "df_all": 9
+   },
+   {
+    "term": "轻薄",
+    "score": 4.366,
+    "df_in": 9,
+    "df_all": 9
+   },
+   {
+    "term": "邮件",
+    "score": 4.366,
+    "df_in": 9,
+    "df_all": 9
+   },
+   {
+    "term": "USB2.0",
+    "score": 4.366,
+    "df_in": 9,
+    "df_all": 9
+   },
+   {
+    "term": "兼容",
+    "score": 4.366,
+    "df_in": 9,
+    "df_all": 9
+   },
+   {
+    "term": "快门",
+    "score": 4.366,
+    "df_in": 9,
+    "df_all": 9
+   },
+   {
+    "term": "iPhone",
+    "score": 4.366,
+    "df_in": 9,
+    "df_all": 9
+   },
+   {
+    "term": "1280",
+    "score": 4.366,
+    "df_in": 9,
+    "df_all": 9
+   },
+   {
+    "term": "制造商",
+    "score": 4.366,
+    "df_in": 9,
+    "df_all": 9
    }
   ],
   "财经": [
@@ -374,6 +674,306 @@
     "score": 4.947,
     "df_in": 16,
     "df_all": 16
+   },
+   {
+    "term": "赎回",
+    "score": 4.947,
+    "df_in": 16,
+    "df_all": 16
+   },
+   {
+    "term": "兴业",
+    "score": 4.947,
+    "df_in": 16,
+    "df_all": 16
+   },
+   {
+    "term": "期价",
+    "score": 4.947,
+    "df_in": 16,
+    "df_all": 16
+   },
+   {
+    "term": "三季度",
+    "score": 4.947,
+    "df_in": 16,
+    "df_all": 16
+   },
+   {
+    "term": "股市",
+    "score": 4.911,
+    "df_in": 42,
+    "df_all": 43
+   },
+   {
+    "term": "品种",
+    "score": 4.911,
+    "df_in": 42,
+    "df_all": 43
+   },
+   {
+    "term": "供需",
+    "score": 4.881,
+    "df_in": 15,
+    "df_all": 15
+   },
+   {
+    "term": "红利",
+    "score": 4.881,
+    "df_in": 15,
+    "df_all": 15
+   },
+   {
+    "term": "偏股",
+    "score": 4.881,
+    "df_in": 15,
+    "df_all": 15
+   },
+   {
+    "term": "大豆",
+    "score": 4.81,
+    "df_in": 14,
+    "df_all": 14
+   },
+   {
+    "term": "国债",
+    "score": 4.81,
+    "df_in": 14,
+    "df_all": 14
+   },
+   {
+    "term": "避险",
+    "score": 4.81,
+    "df_in": 14,
+    "df_all": 14
+   },
+   {
+    "term": "推高",
+    "score": 4.81,
+    "df_in": 14,
+    "df_all": 14
+   },
+   {
+    "term": "提振",
+    "score": 4.81,
+    "df_in": 14,
+    "df_all": 14
+   },
+   {
+    "term": "低点",
+    "score": 4.81,
+    "df_in": 14,
+    "df_all": 14
+   },
+   {
+    "term": "华商",
+    "score": 4.81,
+    "df_in": 14,
+    "df_all": 14
+   },
+   {
+    "term": "回落",
+    "score": 4.762,
+    "df_in": 37,
+    "df_all": 38
+   },
+   {
+    "term": "回暖",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "贸易商",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "看涨",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "盘整",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "铜价",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "富国",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "混合型",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "短线",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "套期",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "期货交易",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "广发",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "走强",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "优选",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "万吨",
+    "score": 4.698,
+    "df_in": 35,
+    "df_all": 36
+   },
+   {
+    "term": "仓位",
+    "score": 4.665,
+    "df_in": 34,
+    "df_all": 35
+   },
+   {
+    "term": "周期性",
+    "score": 4.653,
+    "df_in": 12,
+    "df_all": 12
+   },
+   {
+    "term": "暴跌",
+    "score": 4.653,
+    "df_in": 12,
+    "df_all": 12
+   },
+   {
+    "term": "信贷",
+    "score": 4.653,
+    "df_in": 12,
+    "df_all": 12
+   },
+   {
+    "term": "国泰",
+    "score": 4.653,
+    "df_in": 12,
+    "df_all": 12
+   },
+   {
+    "term": "进口量",
+    "score": 4.653,
+    "df_in": 12,
+    "df_all": 12
+   },
+   {
+    "term": "偏紧",
+    "score": 4.653,
+    "df_in": 12,
+    "df_all": 12
+   },
+   {
+    "term": "多单",
+    "score": 4.653,
+    "df_in": 12,
+    "df_all": 12
+   },
+   {
+    "term": "基金业",
+    "score": 4.653,
+    "df_in": 12,
+    "df_all": 12
+   },
+   {
+    "term": "上证",
+    "score": 4.653,
+    "df_in": 12,
+    "df_all": 12
+   },
+   {
+    "term": "重仓股",
+    "score": 4.653,
+    "df_in": 12,
+    "df_all": 12
+   },
+   {
+    "term": "涨势",
+    "score": 4.653,
+    "df_in": 12,
+    "df_all": 12
+   },
+   {
+    "term": "小麦",
+    "score": 4.565,
+    "df_in": 11,
+    "df_all": 11
+   },
+   {
+    "term": "收盘价",
+    "score": 4.565,
+    "df_in": 11,
+    "df_all": 11
+   },
+   {
+    "term": "私募",
+    "score": 4.565,
+    "df_in": 11,
+    "df_all": 11
+   },
+   {
+    "term": "加仓",
+    "score": 4.565,
+    "df_in": 11,
+    "df_all": 11
+   },
+   {
+    "term": "回升",
+    "score": 4.565,
+    "df_in": 11,
+    "df_all": 11
+   },
+   {
+    "term": "欧元区",
+    "score": 4.565,
+    "df_in": 11,
+    "df_all": 11
+   },
+   {
+    "term": "深证",
+    "score": 4.565,
+    "df_in": 11,
+    "df_all": 11
    }
   ],
   "体育": [
@@ -522,13 +1122,13 @@
     "df_all": 23
    },
    {
-    "term": "曼联",
+    "term": "对阵",
     "score": 5.283,
     "df_in": 22,
     "df_all": 22
    },
    {
-    "term": "对阵",
+    "term": "曼联",
     "score": 5.283,
     "df_in": 22,
     "df_all": 22
@@ -556,6 +1156,306 @@
     "score": 5.234,
     "df_in": 21,
     "df_all": 21
+   },
+   {
+    "term": "禁区",
+    "score": 5.234,
+    "df_in": 21,
+    "df_all": 21
+   },
+   {
+    "term": "出战",
+    "score": 5.234,
+    "df_in": 21,
+    "df_all": 21
+   },
+   {
+    "term": "教练",
+    "score": 5.219,
+    "df_in": 54,
+    "df_all": 55
+   },
+   {
+    "term": "球迷",
+    "score": 5.196,
+    "df_in": 53,
+    "df_all": 54
+   },
+   {
+    "term": "米兰",
+    "score": 5.127,
+    "df_in": 19,
+    "df_all": 19
+   },
+   {
+    "term": "主帅",
+    "score": 5.073,
+    "df_in": 48,
+    "df_all": 49
+   },
+   {
+    "term": "投篮",
+    "score": 5.07,
+    "df_in": 18,
+    "df_all": 18
+   },
+   {
+    "term": "率领",
+    "score": 5.07,
+    "df_in": 18,
+    "df_all": 18
+   },
+   {
+    "term": "巴萨",
+    "score": 5.07,
+    "df_in": 18,
+    "df_all": 18
+   },
+   {
+    "term": "足协",
+    "score": 5.07,
+    "df_in": 18,
+    "df_all": 18
+   },
+   {
+    "term": "中超",
+    "score": 5.01,
+    "df_in": 17,
+    "df_all": 17
+   },
+   {
+    "term": "上半场",
+    "score": 5.01,
+    "df_in": 17,
+    "df_all": 17
+   },
+   {
+    "term": "小将",
+    "score": 4.947,
+    "df_in": 16,
+    "df_all": 16
+   },
+   {
+    "term": "利物浦",
+    "score": 4.947,
+    "df_in": 16,
+    "df_all": 16
+   },
+   {
+    "term": "半决赛",
+    "score": 4.947,
+    "df_in": 16,
+    "df_all": 16
+   },
+   {
+    "term": "连胜",
+    "score": 4.947,
+    "df_in": 16,
+    "df_all": 16
+   },
+   {
+    "term": "赢球",
+    "score": 4.947,
+    "df_in": 16,
+    "df_all": 16
+   },
+   {
+    "term": "比赛",
+    "score": 4.932,
+    "df_in": 181,
+    "df_all": 199
+   },
+   {
+    "term": "进攻",
+    "score": 4.911,
+    "df_in": 42,
+    "df_all": 43
+   },
+   {
+    "term": "防守",
+    "score": 4.883,
+    "df_in": 41,
+    "df_all": 42
+   },
+   {
+    "term": "罚球",
+    "score": 4.881,
+    "df_in": 15,
+    "df_all": 15
+   },
+   {
+    "term": "场均",
+    "score": 4.881,
+    "df_in": 15,
+    "df_all": 15
+   },
+   {
+    "term": "内线",
+    "score": 4.881,
+    "df_in": 15,
+    "df_all": 15
+   },
+   {
+    "term": "皮球",
+    "score": 4.881,
+    "df_in": 15,
+    "df_all": 15
+   },
+   {
+    "term": "切尔西",
+    "score": 4.881,
+    "df_in": 15,
+    "df_all": 15
+   },
+   {
+    "term": "皇马",
+    "score": 4.881,
+    "df_in": 15,
+    "df_all": 15
+   },
+   {
+    "term": "效力",
+    "score": 4.81,
+    "df_in": 14,
+    "df_all": 14
+   },
+   {
+    "term": "反超",
+    "score": 4.81,
+    "df_in": 14,
+    "df_all": 14
+   },
+   {
+    "term": "队长",
+    "score": 4.81,
+    "df_in": 14,
+    "df_all": 14
+   },
+   {
+    "term": "三分球",
+    "score": 4.81,
+    "df_in": 14,
+    "df_all": 14
+   },
+   {
+    "term": "抢断",
+    "score": 4.81,
+    "df_in": 14,
+    "df_all": 14
+   },
+   {
+    "term": "欧冠",
+    "score": 4.81,
+    "df_in": 14,
+    "df_all": 14
+   },
+   {
+    "term": "国米",
+    "score": 4.81,
+    "df_in": 14,
+    "df_all": 14
+   },
+   {
+    "term": "小组赛",
+    "score": 4.81,
+    "df_in": 14,
+    "df_all": 14
+   },
+   {
+    "term": "征战",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "打进",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "日本队",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "战平",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "半场",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "AC",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "点球",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "外援",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "国际米兰",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "前场",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "替补",
+    "score": 4.698,
+    "df_in": 35,
+    "df_all": 36
+   },
+   {
+    "term": "将球",
+    "score": 4.653,
+    "df_in": 12,
+    "df_all": 12
+   },
+   {
+    "term": "打得",
+    "score": 4.653,
+    "df_in": 12,
+    "df_all": 12
+   },
+   {
+    "term": "阿森纳",
+    "score": 4.653,
+    "df_in": 12,
+    "df_all": 12
+   },
+   {
+    "term": "国脚",
+    "score": 4.653,
+    "df_in": 12,
+    "df_all": 12
+   },
+   {
+    "term": "后场",
+    "score": 4.653,
+    "df_in": 12,
+    "df_all": 12
    }
   ],
   "教育": [
@@ -738,6 +1638,306 @@
     "score": 4.947,
     "df_in": 16,
     "df_all": 16
+   },
+   {
+    "term": "准考证",
+    "score": 4.947,
+    "df_in": 16,
+    "df_all": 16
+   },
+   {
+    "term": "考试成绩",
+    "score": 4.947,
+    "df_in": 16,
+    "df_all": 16
+   },
+   {
+    "term": "备考",
+    "score": 4.947,
+    "df_in": 16,
+    "df_all": 16
+   },
+   {
+    "term": "知识点",
+    "score": 4.881,
+    "df_in": 15,
+    "df_all": 15
+   },
+   {
+    "term": "真题",
+    "score": 4.81,
+    "df_in": 14,
+    "df_all": 14
+   },
+   {
+    "term": "单词",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "解题",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "奖学金",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "高等教育",
+    "score": 4.734,
+    "df_in": 13,
+    "df_all": 13
+   },
+   {
+    "term": "普通高校",
+    "score": 4.653,
+    "df_in": 12,
+    "df_all": 12
+   },
+   {
+    "term": "文理科",
+    "score": 4.653,
+    "df_in": 12,
+    "df_all": 12
+   },
+   {
+    "term": "考题",
+    "score": 4.653,
+    "df_in": 12,
+    "df_all": 12
+   },
+   {
+    "term": "招考",
+    "score": 4.653,
+    "df_in": 12,
+    "df_all": 12
+   },
+   {
+    "term": "教育局",
+    "score": 4.653,
+    "df_in": 12,
+    "df_all": 12
+   },
+   {
+    "term": "自考",
+    "score": 4.653,
+    "df_in": 12,
+    "df_all": 12
+   },
+   {
+    "term": "初试",
+    "score": 4.653,
+    "df_in": 12,
+    "df_all": 12
+   },
+   {
+    "term": "艺术类",
+    "score": 4.653,
+    "df_in": 12,
+    "df_all": 12
+   },
+   {
+    "term": "本科生",
+    "score": 4.565,
+    "df_in": 11,
+    "df_all": 11
+   },
+   {
+    "term": "报讯",
+    "score": 4.565,
+    "df_in": 11,
+    "df_all": 11
+   },
+   {
+    "term": "投档",
+    "score": 4.565,
+    "df_in": 11,
+    "df_all": 11
+   },
+   {
+    "term": "题型",
+    "score": 4.565,
+    "df_in": 11,
+    "df_all": 11
+   },
+   {
+    "term": "年级",
+    "score": 4.565,
+    "df_in": 11,
+    "df_all": 11
+   },
+   {
+    "term": "开考",
+    "score": 4.565,
+    "df_in": 11,
+    "df_all": 11
+   },
+   {
+    "term": "统考",
+    "score": 4.565,
+    "df_in": 11,
+    "df_all": 11
+   },
+   {
+    "term": "自学",
+    "score": 4.565,
+    "df_in": 11,
+    "df_all": 11
+   },
+   {
+    "term": "句子",
+    "score": 4.565,
+    "df_in": 11,
+    "df_all": 11
+   },
+   {
+    "term": "复试",
+    "score": 4.565,
+    "df_in": 11,
+    "df_all": 11
+   },
+   {
+    "term": "该校",
+    "score": 4.56,
+    "df_in": 31,
+    "df_all": 32
+   },
+   {
+    "term": "办学",
+    "score": 4.47,
+    "df_in": 10,
+    "df_all": 10
+   },
+   {
+    "term": "高招办",
+    "score": 4.47,
+    "df_in": 10,
+    "df_all": 10
+   },
+   {
+    "term": "高职",
+    "score": 4.47,
+    "df_in": 10,
+    "df_all": 10
+   },
+   {
+    "term": "学习成绩",
+    "score": 4.47,
+    "df_in": 10,
+    "df_all": 10
+   },
+   {
+    "term": "北京大学",
+    "score": 4.47,
+    "df_in": 10,
+    "df_all": 10
+   },
+   {
+    "term": "雅思",
+    "score": 4.47,
+    "df_in": 10,
+    "df_all": 10
+   },
+   {
+    "term": "edu",
+    "score": 4.47,
+    "df_in": 10,
+    "df_all": 10
+   },
+   {
+    "term": "入学考试",
+    "score": 4.47,
+    "df_in": 10,
+    "df_all": 10
+   },
+   {
+    "term": "复习",
+    "score": 4.407,
+    "df_in": 27,
+    "df_all": 28
+   },
+   {
+    "term": "校区",
+    "score": 4.366,
+    "df_in": 9,
+    "df_all": 9
+   },
+   {
+    "term": "化学",
+    "score": 4.366,
+    "df_in": 9,
+    "df_all": 9
+   },
+   {
+    "term": "深造",
+    "score": 4.366,
+    "df_in": 9,
+    "df_all": 9
+   },
+   {
+    "term": "缺额",
+    "score": 4.366,
+    "df_in": 9,
+    "df_all": 9
+   },
+   {
+    "term": "选择题",
+    "score": 4.366,
+    "df_in": 9,
+    "df_all": 9
+   },
+   {
+    "term": "高等学校",
+    "score": 4.366,
+    "df_in": 9,
+    "df_all": 9
+   },
+   {
+    "term": "我校",
+    "score": 4.366,
+    "df_in": 9,
+    "df_all": 9
+   },
+   {
+    "term": "特长",
+    "score": 4.366,
+    "df_in": 9,
+    "df_all": 9
+   },
+   {
+    "term": "联考",
+    "score": 4.366,
+    "df_in": 9,
+    "df_all": 9
+   },
+   {
+    "term": "应试",
+    "score": 4.366,
+    "df_in": 9,
+    "df_all": 9
+   },
+   {
+    "term": "清华",
+    "score": 4.366,
+    "df_in": 9,
+    "df_all": 9
+   },
+   {
+    "term": "做题",
+    "score": 4.366,
+    "df_in": 9,
+    "df_all": 9
+   },
+   {
+    "term": "初三",
+    "score": 4.366,
+    "df_in": 9,
+    "df_all": 9
    }
   ],
   "娱乐": [
@@ -820,13 +2020,13 @@
     "df_all": 12
    },
    {
-    "term": "鱼鱼",
+    "term": "TVB",
     "score": 4.653,
     "df_in": 12,
     "df_all": 12
    },
    {
-    "term": "TVB",
+    "term": "鱼鱼",
     "score": 4.653,
     "df_in": 12,
     "df_all": 12
@@ -920,6 +2120,306 @@
     "score": 4.25,
     "df_in": 8,
     "df_all": 8
+   },
+   {
+    "term": "大使",
+    "score": 4.25,
+    "df_in": 8,
+    "df_all": 8
+   },
+   {
+    "term": "章子怡",
+    "score": 4.25,
+    "df_in": 8,
+    "df_all": 8
+   },
+   {
+    "term": "婚后",
+    "score": 4.25,
+    "df_in": 8,
+    "df_all": 8
+   },
+   {
+    "term": "公主",
+    "score": 4.25,
+    "df_in": 8,
+    "df_all": 8
+   },
+   {
+    "term": "片子",
+    "score": 4.25,
+    "df_in": 8,
+    "df_all": 8
+   },
+   {
+    "term": "华语",
+    "score": 4.25,
+    "df_in": 8,
+    "df_all": 8
+   },
+   {
+    "term": "新剧",
+    "score": 4.25,
+    "df_in": 8,
+    "df_all": 8
+   },
+   {
+    "term": "导演",
+    "score": 4.198,
+    "df_in": 47,
+    "df_all": 50
+   },
+   {
+    "term": "颖颖",
+    "score": 4.121,
+    "df_in": 7,
+    "df_all": 7
+   },
+   {
+    "term": "节目组",
+    "score": 4.121,
+    "df_in": 7,
+    "df_all": 7
+   },
+   {
+    "term": "伴奏",
+    "score": 4.121,
+    "df_in": 7,
+    "df_all": 7
+   },
+   {
+    "term": "演技",
+    "score": 4.121,
+    "df_in": 7,
+    "df_all": 7
+   },
+   {
+    "term": "赵薇",
+    "score": 4.121,
+    "df_in": 7,
+    "df_all": 7
+   },
+   {
+    "term": "俐俐",
+    "score": 4.121,
+    "df_in": 7,
+    "df_all": 7
+   },
+   {
+    "term": "首映",
+    "score": 4.121,
+    "df_in": 7,
+    "df_all": 7
+   },
+   {
+    "term": "工作室",
+    "score": 4.121,
+    "df_in": 7,
+    "df_all": 7
+   },
+   {
+    "term": "颁奖典礼",
+    "score": 4.121,
+    "df_in": 7,
+    "df_all": 7
+   },
+   {
+    "term": "黄晓明",
+    "score": 4.121,
+    "df_in": 7,
+    "df_all": 7
+   },
+   {
+    "term": "主演",
+    "score": 4.028,
+    "df_in": 19,
+    "df_all": 20
+   },
+   {
+    "term": "演出",
+    "score": 4.012,
+    "df_in": 30,
+    "df_all": 32
+   },
+   {
+    "term": "开拍",
+    "score": 3.974,
+    "df_in": 6,
+    "df_all": 6
+   },
+   {
+    "term": "合唱",
+    "score": 3.974,
+    "df_in": 6,
+    "df_all": 6
+   },
+   {
+    "term": "首张",
+    "score": 3.974,
+    "df_in": 6,
+    "df_all": 6
+   },
+   {
+    "term": "甜美",
+    "score": 3.974,
+    "df_in": 6,
+    "df_all": 6
+   },
+   {
+    "term": "金曲",
+    "score": 3.974,
+    "df_in": 6,
+    "df_all": 6
+   },
+   {
+    "term": "化妆品",
+    "score": 3.974,
+    "df_in": 6,
+    "df_all": 6
+   },
+   {
+    "term": "歌坛",
+    "score": 3.974,
+    "df_in": 6,
+    "df_all": 6
+   },
+   {
+    "term": "实力派",
+    "score": 3.974,
+    "df_in": 6,
+    "df_all": 6
+   },
+   {
+    "term": "歌唱",
+    "score": 3.974,
+    "df_in": 6,
+    "df_all": 6
+   },
+   {
+    "term": "歌声",
+    "score": 3.974,
+    "df_in": 6,
+    "df_all": 6
+   },
+   {
+    "term": "Mydaily",
+    "score": 3.974,
+    "df_in": 6,
+    "df_all": 6
+   },
+   {
+    "term": "吸毒",
+    "score": 3.974,
+    "df_in": 6,
+    "df_all": 6
+   },
+   {
+    "term": "黎耀祥",
+    "score": 3.974,
+    "df_in": 6,
+    "df_all": 6
+   },
+   {
+    "term": "香港媒体",
+    "score": 3.974,
+    "df_in": 6,
+    "df_all": 6
+   },
+   {
+    "term": "感情生活",
+    "score": 3.974,
+    "df_in": 6,
+    "df_all": 6
+   },
+   {
+    "term": "图库",
+    "score": 3.974,
+    "df_in": 6,
+    "df_all": 6
+   },
+   {
+    "term": "TUNGSTAR",
+    "score": 3.974,
+    "df_in": 6,
+    "df_all": 6
+   },
+   {
+    "term": "苗菲",
+    "score": 3.974,
+    "df_in": 6,
+    "df_all": 6
+   },
+   {
+    "term": "首播",
+    "score": 3.974,
+    "df_in": 6,
+    "df_all": 6
+   },
+   {
+    "term": "开庭",
+    "score": 3.974,
+    "df_in": 6,
+    "df_all": 6
+   },
+   {
+    "term": "演唱会",
+    "score": 3.971,
+    "df_in": 18,
+    "df_all": 19
+   },
+   {
+    "term": "男友",
+    "score": 3.971,
+    "df_in": 18,
+    "df_all": 19
+   },
+   {
+    "term": "演员",
+    "score": 3.945,
+    "df_in": 47,
+    "df_all": 51
+   },
+   {
+    "term": "拍戏",
+    "score": 3.911,
+    "df_in": 17,
+    "df_all": 18
+   },
+   {
+    "term": "演戏",
+    "score": 3.803,
+    "df_in": 5,
+    "df_all": 5
+   },
+   {
+    "term": "张艺谋",
+    "score": 3.803,
+    "df_in": 5,
+    "df_all": 5
+   },
+   {
+    "term": "女演员",
+    "score": 3.803,
+    "df_in": 5,
+    "df_all": 5
+   },
+   {
+    "term": "据知",
+    "score": 3.803,
+    "df_in": 5,
+    "df_all": 5
+   },
+   {
+    "term": "个人专辑",
+    "score": 3.803,
+    "df_in": 5,
+    "df_all": 5
+   },
+   {
+    "term": "对手戏",
+    "score": 3.803,
+    "df_in": 5,
+    "df_all": 5
    }
   ]
  },

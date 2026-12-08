@@ -67,6 +67,9 @@ class QualityFilter:
                          else AUG["near_dup_threshold"])
         self.fingerprint_action = (fingerprint_action
                                    or AUG["fingerprint_action"])
+        self.cue_policy = str(AUG.get("cue_policy", "flag")).lower()
+        self.cue_min_dominance = int(AUG.get("cue_min_dominance", 2))
+        self.cue_dominance_ratio = float(AUG.get("cue_dominance_ratio", 1.5))
         cues = json.loads((Path(cues_path) if cues_path
                            else p("configs") / "category_cues.json")
                           .read_text(encoding="utf-8"))
@@ -111,17 +114,31 @@ class QualityFilter:
             reasons = [r for r in reasons]
 
         # ---- category cue consistency ---------------------------------
+        # Absence of a cue is only a FLAG (see configs cue_policy): requiring
+        # one rejected 40-60% of otherwise correct samples during the live
+        # rehearsal, e.g. "国产浏览器升级支持离线阅读" (科技) and
+        # "全国象棋团体赛收官" (体育), simply because the mined top-N term list
+        # for that category did not happen to contain their words.
         hits = {c: sum(1 for t in self.cues[c] if t in blob) for c in self.classes}
         declared = hits.get(label, 0)
         best_cat = max(hits, key=lambda c: hits[c]) if hits else ""
-        stats["cue_hits"] = hits
+        flags: list[str] = []
+        stats["cue_hits"] = {k: v for k, v in hits.items() if v}
         stats["cue_declared"] = declared
-        stats["cue_best_category"] = best_cat
+        stats["cue_best_category"] = best_cat if max(hits.values(), default=0) else ""
         if label in self.classes:
             if declared == 0:
-                reasons.append("no_cue_for_declared_category")
-            elif best_cat != label and hits[best_cat] > declared:
-                reasons.append(f"cue_points_elsewhere:{best_cat}")
+                flags.append("no_cue_for_declared_category")
+            competitor = ""
+            for c, v in hits.items():
+                if c != label and v >= self.cue_min_dominance \
+                        and v > declared * self.cue_dominance_ratio:
+                    competitor = c
+                    break
+            if competitor:
+                reasons.append(f"cue_points_elsewhere:{competitor}")
+                stats["cue_competitor"] = competitor
+        stats["quality_flags"] = flags
 
         # ---- duplication ----------------------------------------------
         n = _norm(blob)
@@ -163,6 +180,17 @@ class QualityFilter:
                 rec["reject_reasons"] = reasons
                 rejected.append(rec)
         return accepted, rejected
+
+    @staticmethod
+    def flag_histogram(accepted: list[dict]) -> dict:
+        """Flags on ACCEPTED samples - reported as a quality metric, not a
+        rejection.  A high no-cue rate means the cue lexicon is too narrow."""
+        from collections import Counter as _C
+        h = _C()
+        for a in accepted:
+            for f in a.get("quality", {}).get("quality_flags", []):
+                h[f.split(":")[0]] += 1
+        return dict(h.most_common())
 
     @staticmethod
     def reason_histogram(rejected: list[dict]) -> dict:

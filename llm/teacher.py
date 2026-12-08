@@ -188,6 +188,12 @@ class Teacher:
                 1 for _, o in ok_rows
                 if any(x.startswith("renormalised") for x in o["notes"]))
         res["tokens"] = self.client.stats()
+        if "WARNING" in res["tokens"]:
+            res["warnings"].append(res["tokens"]["WARNING"])
+        if res["tokens"].get("unpriced_model_ids"):
+            res["cost_reliable"] = False
+        else:
+            res["cost_reliable"] = True
         res["elapsed_sec"] = round(time.time() - t0, 1)
         res["warnings"] = []
         if res["effective_rate"] < 0.95:

@@ -157,6 +157,10 @@ def main() -> int:
     ap.add_argument("--per-class", type=int, default=None,
                     help=f"trial samples per class (default {AUG['trial_per_class']})")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--skip-teacher", action="store_true",
+                    help="generation + Domain Gap only (cheap rehearsal)")
+    ap.add_argument("--skip-generation", action="store_true",
+                    help="teacher evaluation only")
     args = ap.parse_args()
     per_class = args.per_class or AUG["trial_per_class"]
 
@@ -181,7 +185,8 @@ def main() -> int:
         real_short = {c: [r["title"] + " " + r["lead"] for r in train
                           if r["category"] == c] for c in CLASSES}
         gen_all, quality_all, gap_all = {}, {}, {}
-        for mode in AUG["modes"]:
+        modes = [] if args.skip_generation else list(AUG["modes"])
+        for mode in modes:
             client = (build_mock_client() if args.mock
                       else build_live_client(os.environ.get("QWEN_MODEL_TEACHER",
                                                             "qwen3.8-flash")))
@@ -196,11 +201,14 @@ def main() -> int:
             qf = QualityFilter(real_full, CLASSES, era=get_era_filter())
             accepted, rejected = qf.run(res.samples)
             hist = QualityFilter.reason_histogram(rejected)
+            flg = QualityFilter.flag_histogram(accepted)
             print(f"      accepted={len(accepted)} rejected={len(rejected)} "
                   f"acceptance={len(accepted)/max(len(res.samples),1)*100:.1f}%",
                   flush=True)
             for k, v in list(hist.items())[:8]:
                 print(f"        reject reason {k}: {v}", flush=True)
+            for k, v in list(flg.items())[:8]:
+                print(f"        flag on accepted {k}: {v}", flush=True)
             gen_all[mode] = accepted
             quality_all[mode] = {"provenance": res.provenance,
                                  "n_requested": per_class * len(CLASSES),
@@ -209,6 +217,7 @@ def main() -> int:
                                  "acceptance_rate": round(
                                      len(accepted) / max(len(res.samples), 1), 4),
                                  "reason_histogram": hist,
+                                 "flag_histogram_on_accepted": flg,
                                  "per_class_accepted": {
                                      c: sum(1 for s in accepted if s["label"] == c)
                                      for c in CLASSES}}
@@ -253,21 +262,24 @@ def main() -> int:
         for c in CLASSES:
             eval_rows += [r for r in valid if r["category"] == c][:per_cls]
         teacher_all = {}
-        for model in (["mock"] if args.mock else TCH["models"]):
-            client = (build_mock_client() if args.mock
-                      else build_live_client(model))
-            th = Teacher(client, CLASSES)
-            r = th.evaluate(eval_rows, max_workers=args.workers)
-            teacher_all[model] = r
-            print(f"      {model}: n={r['n_effective']}/{r['n_requested']} "
-                  f"acc={r.get('accuracy',0)*100:.2f}% "
-                  f"macroF1={r.get('macro_f1',0)*100:.2f}% "
-                  f"entropy={r.get('entropy_mean_bits',0):.3f}bit "
-                  f"near-onehot={r.get('frac_near_onehot',0)*100:.0f}% "
-                  f"ECE={r.get('ece',0):.3f} "
-                  f"cost=${r['tokens']['cost_usd']:.6f}", flush=True)
-            for w in r["warnings"]:
-                print(f"        [WARN] {w}", flush=True)
+        if args.skip_teacher:
+            print("      SKIPPED (--skip-teacher)", flush=True)
+        else:
+            for model in (["mock"] if args.mock else TCH["models"]):
+                client = (build_mock_client() if args.mock
+                          else build_live_client(model))
+                th = Teacher(client, CLASSES)
+                r = th.evaluate(eval_rows, max_workers=args.workers)
+                teacher_all[model] = r
+                print(f"      {model}: n={r['n_effective']}/{r['n_requested']} "
+                      f"acc={r.get('accuracy',0)*100:.2f}% "
+                      f"macroF1={r.get('macro_f1',0)*100:.2f}% "
+                      f"entropy={r.get('entropy_mean_bits',0):.3f}bit "
+                      f"near-onehot={r.get('frac_near_onehot',0)*100:.0f}% "
+                      f"ECE={r.get('ece',0):.3f} "
+                      f"cost=${r['tokens']['cost_usd']:.6f}", flush=True)
+                for w in r["warnings"]:
+                    print(f"        [WARN] {w}", flush=True)
 
         print("[4/4] writing summary ...", flush=True)
         summary = {
@@ -279,9 +291,12 @@ def main() -> int:
                        if args.mock else "LIVE run against the configured "
                        "teacher models."),
             "per_class_trial": per_class,
+            "skipped": {"teacher": bool(args.skip_teacher),
+                        "generation": bool(args.skip_generation)},
             "classes": CLASSES,
             "era_boundary_year": lex["era_boundary_year"],
             "generation": quality_all,
+            "generation_modes_run": modes,
             "domain_gap": gap_all,
             "teacher": teacher_all,
             "eval_n": len(eval_rows),

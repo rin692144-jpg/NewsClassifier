@@ -452,8 +452,19 @@ class LLMClient:
 
     # ------------------------------------------------------------------ cost
     def _price(self) -> dict:
-        return dict(self.cfg["price_per_mtok"].get(
-            "mock" if self.mock_mode else self.model, {"input": 0, "output": 0}))
+        key = "mock" if self.mock_mode else self.model
+        table = self.cfg["price_per_mtok"] or {}
+        if key not in table:
+            # A missing price row used to return {"input": 0, "output": 0},
+            # which printed "cost=$0.000000" for a model that really cost
+            # money.  Unpriced models are now recorded and flagged instead of
+            # silently reported as free.
+            with self._lock:
+                self.totals["unpriced_models"] =                     self.totals.get("unpriced_models", 0) + 1
+                if key not in self.totals.setdefault("unpriced_model_ids", []):
+                    self.totals["unpriced_model_ids"].append(key)
+            return {"input": 0.0, "output": 0.0, "unpriced": True}
+        return dict(table[key])
 
     def _cost(self, u: Usage) -> float:
         pr = self._price()
@@ -652,6 +663,10 @@ class LLMClient:
     def stats(self) -> dict:
         with self._lock:
             out = dict(self.totals)
+        if self.totals.get("unpriced_model_ids"):
+            out["WARNING"] = (f"cost is UNDER-REPORTED: no price row for "
+                              f"{self.totals['unpriced_model_ids']} - add it to "
+                              f"configs/base.yaml llm.price_per_mtok")
         out.update({"model": self.model, "transport": self.transport.name,
                     "mock_mode": self.mock_mode,
                     "guard_active": self.guard is not None and self.guard.loaded,

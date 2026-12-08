@@ -121,3 +121,15 @@
 {"event": "start", "ts": "2026-12-08T21:26:31", "script": "scripts/pilot_student_model.py", "argv": ["scripts\\pilot_student_model.py"], "python": "3.12.10", "platform": "Windows-11-10.0.26200-SP0"}
 {"event": "note", "ts": "2026-12-08T21:29:38", "script": "scripts/pilot_student_model.py", "message": "pilot complete", "gate_pass": true, "drop_points": -4.01, "smoke": false}
 {"event": "end", "ts": "2026-12-08T21:29:38", "script": "scripts/pilot_student_model.py", "elapsed_sec": 186.5, "status": "ok", "extra": {"seeds": [42, 43, 44], "smoke": false, "input_form": "title_lead", "max_len": 128}}
+{"event": "start", "ts": "2026-12-08T22:06:16", "script": "scripts/pilot_llm_trial.py", "argv": ["scripts\\pilot_llm_trial.py", "--live", "--per-class", "2", "--skip-teacher", "--workers", "4"], "python": "3.12.10", "platform": "Windows-11-10.0.26200-SP0"}
+{"event": "note", "ts": "2026-12-08T22:07:29", "script": "scripts/pilot_llm_trial.py", "message": "trial complete", "mode": "live", "accepted": {"normal": 4, "era": 6}}
+{"event": "end", "ts": "2026-12-08T22:07:29", "script": "scripts/pilot_llm_trial.py", "elapsed_sec": 72.83, "status": "ok", "extra": {"mode": "live", "per_class": 2}}
+{"event": "start", "ts": "2026-12-08T22:08:50", "script": "scripts/build_category_cues.py", "argv": ["scripts\\build_category_cues.py", "--top", "80"], "python": "3.12.10", "platform": "Windows-11-10.0.26200-SP0"}
+{"event": "note", "ts": "2026-12-08T22:08:54", "script": "scripts/build_category_cues.py", "message": "category cues built", "n_docs": 1250, "classes": ["科技", "财经", "体育", "教育", "娱乐"]}
+{"event": "end", "ts": "2026-12-08T22:08:54", "script": "scripts/build_category_cues.py", "elapsed_sec": 4.49, "status": "ok", "extra": {"top": 80, "min_df": 3}}
+{"event": "start", "ts": "2026-12-08T22:09:17", "script": "scripts/pilot_llm_trial.py", "argv": ["scripts\\pilot_llm_trial.py", "--live", "--per-class", "2", "--skip-teacher", "--workers", "4"], "python": "3.12.10", "platform": "Windows-11-10.0.26200-SP0"}
+{"event": "note", "ts": "2026-12-08T22:09:28", "script": "scripts/pilot_llm_trial.py", "message": "trial complete", "mode": "live", "accepted": {"normal": 9, "era": 10}}
+{"event": "end", "ts": "2026-12-08T22:09:28", "script": "scripts/pilot_llm_trial.py", "elapsed_sec": 11.01, "status": "ok", "extra": {"mode": "live", "per_class": 2}}
+{"event": "start", "ts": "2026-12-08T22:09:53", "script": "scripts/pilot_llm_trial.py", "argv": ["scripts\\pilot_llm_trial.py", "--live", "--per-class", "10", "--workers", "4"], "python": "3.12.10", "platform": "Windows-11-10.0.26200-SP0"}
+{"event": "note", "ts": "2026-12-08T22:27:50", "script": "scripts/pilot_llm_trial.py", "message": "trial complete", "mode": "live", "accepted": {"normal": 42, "era": 48}}
+{"event": "end", "ts": "2026-12-08T22:27:50", "script": "scripts/pilot_llm_trial.py", "elapsed_sec": 1077.7, "status": "ok", "extra": {"mode": "live", "per_class": 10}}
