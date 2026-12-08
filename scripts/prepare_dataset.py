@@ -164,7 +164,10 @@ def main() -> int:
                     help="parsed candidates per class before splitting")
     ap.add_argument("--near-dup-threshold", type=float, default=0.8)
     ap.add_argument("--seed", type=int, default=SEED)
-    ap.add_argument("--purge-overlap-chars", type=int, default=60,
+    ap.add_argument("--purge-overlap-chars",
+                    type=int,
+                    default=int(CFG["llm"]["test_isolation"]
+                                ["purge_min_shared_chars"]),
                     help="drop any non-test document sharing at least this many "
                          "consecutive characters with a test document, then "
                          "refill from the reserve pool. Whole-document Jaccard "

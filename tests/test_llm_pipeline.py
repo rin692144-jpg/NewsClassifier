@@ -180,6 +180,43 @@ def test_quality_filter_template_collapse_detection():
                r.startswith("exact_duplicate") for r in reasons), reasons
 
 
+# ------------------------------------------------- guard / purge threshold tie
+def test_guard_and_purge_thresholds_agree():
+    """The online prompt guard and the offline purge must use one threshold.
+
+    If the guard is stricter than the purge, a purged-but-legal train document
+    can still be refused at generation time; if it is looser, the purge gives a
+    false guarantee.  Both numbers now derive from a single config key.
+    """
+    import yaml
+    from utils.config import CFG
+
+    iso = CFG["llm"]["test_isolation"]
+    purge_chars = int(iso["purge_min_shared_chars"])
+    guard_chars = int(iso["min_matched_shingles"]) + int(iso["ngram"]) - 1
+    assert guard_chars == purge_chars, (guard_chars, purge_chars)
+
+    g = get_era_filter()  # era filter loads the same config tree indirectly
+    assert g.boundary == LEX["era_boundary_year"]
+
+
+def test_guard_raises_on_threshold_drift(monkeypatch=None):
+    """A hand-edited min_matched_shingles must be rejected at construction."""
+    import llm.client as C
+    saved = dict(C.LLM["test_isolation"])
+    try:
+        drifted = dict(saved)
+        drifted["min_matched_shingles"] = saved["min_matched_shingles"] - 9
+        C.LLM["test_isolation"] = drifted
+        try:
+            C.TestSetGuard(ROOT / "data" / "processed" / "test.jsonl")
+            raise AssertionError("threshold drift was not detected")
+        except C.TestSetLeakError as exc:
+            assert "drift" in str(exc), str(exc)
+    finally:
+        C.LLM["test_isolation"] = saved
+
+
 # ------------------------------------------------------------------- augmenter
 def test_augmenter_uses_train_only_and_rejects_foreign_ids():
     rows = train_rows()

@@ -127,7 +127,12 @@ llm:
     # verbatim test text - i.e. the guard silently did nothing.
     ngram: 12
     step: 1
-    min_matched_shingles: 40
+    # MUST equal the offline purge threshold, or the two disagree and a purged
+    # train document can still be refused at generation time.  Consecutive
+    # shingles at step 1 with ngram w cover w + (k-1) characters, so
+    # min_matched_shingles = purge_chars - ngram + 1 = 60 - 12 + 1 = 49.
+    purge_min_shared_chars: 60
+    min_matched_shingles: 49
     min_overlap: 0.35
     min_ratio_shingles: 8
     check_cap: 3000

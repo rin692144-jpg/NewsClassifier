@@ -240,6 +240,14 @@ class TestSetGuard:
         self.ngram = int(ngram or iso["ngram"])
         self.step = int(iso.get("step", 1) if step is None else step)
         self.min_matched = int(iso["min_matched_shingles"])
+        # keep the online threshold tied to the offline purge threshold
+        if int(iso.get("purge_min_shared_chars", 0)):
+            expect = int(iso["purge_min_shared_chars"]) - self.ngram + 1
+            if self.min_matched != expect:
+                raise TestSetLeakError(
+                    f"guard/purge threshold drift: min_matched_shingles="
+                    f"{self.min_matched} but purge_min_shared_chars="
+                    f"{iso['purge_min_shared_chars']} implies {expect}")
         self.min_overlap = float(iso["min_overlap"])
         self.check_cap = int(iso.get("check_cap", 3000))
         self.min_ratio_shingles = int(iso.get("min_ratio_shingles", 8))
