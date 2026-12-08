@@ -133,3 +133,6 @@
 {"event": "start", "ts": "2026-12-08T22:09:53", "script": "scripts/pilot_llm_trial.py", "argv": ["scripts\\pilot_llm_trial.py", "--live", "--per-class", "10", "--workers", "4"], "python": "3.12.10", "platform": "Windows-11-10.0.26200-SP0"}
 {"event": "note", "ts": "2026-12-08T22:27:50", "script": "scripts/pilot_llm_trial.py", "message": "trial complete", "mode": "live", "accepted": {"normal": 42, "era": 48}}
 {"event": "end", "ts": "2026-12-08T22:27:50", "script": "scripts/pilot_llm_trial.py", "elapsed_sec": 1077.7, "status": "ok", "extra": {"mode": "live", "per_class": 10}}
+{"event": "start", "ts": "2026-12-08T22:32:22", "script": "scripts/run_formal_augmentation.py", "argv": ["scripts\\run_formal_augmentation.py", "--dry-budget"], "python": "3.12.10", "platform": "Windows-11-10.0.26200-SP0"}
+{"event": "end", "ts": "2026-12-08T22:32:23", "script": "scripts/run_formal_augmentation.py", "elapsed_sec": 0.47, "status": "ok", "extra": {"modes": ["normal", "era"], "target": 200, "workers": 4, "max_rounds": 6, "leak_chars": 60, "dry_budget": true}}
+{"event": "start", "ts": "2026-12-08T22:33:19", "script": "scripts/run_formal_augmentation.py", "argv": ["scripts\\run_formal_augmentation.py", "--workers", "4"], "python": "3.12.10", "platform": "Windows-11-10.0.26200-SP0"}

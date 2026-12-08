@@ -1,0 +1,5 @@
+[1/3] inputs: train=250 test=2500 target=1000/mode model=qwen3.8-flash leak_threshold=60 chars
+      plan normal: 1258 calls in round 1 (measured acceptance 0.875, +10% margin)
+      plan era: 1100 calls in round 1 (measured acceptance 1.000, +10% margin)
+[2/3] generating ...
+      few-shot pool: 250 train ids, disjoint from valid/test/extra_real/pilot (6500 forbidden ids) - verified

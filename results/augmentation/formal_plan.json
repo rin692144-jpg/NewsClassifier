@@ -1,0 +1,12 @@
+{
+ "normal": {
+  "accepted_target": 1000,
+  "measured_acceptance": 0.875,
+  "first_round_requests": 1258
+ },
+ "era": {
+  "accepted_target": 1000,
+  "measured_acceptance": 1.0,
+  "first_round_requests": 1100
+ }
+}
