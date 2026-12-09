@@ -140,3 +140,6 @@
 {"event": "start", "ts": "2026-12-09T14:54:41", "script": "scripts/explore_dataset.py", "argv": ["scripts\\explore_dataset.py"], "python": "3.12.10", "platform": "Windows-11-10.0.26200-SP0"}
 {"event": "note", "ts": "2026-12-09T14:54:59", "script": "scripts/explore_dataset.py", "message": "eda complete", "summary_rows": 172, "elapsed_sec": 17.5}
 {"event": "end", "ts": "2026-12-09T14:54:59", "script": "scripts/explore_dataset.py", "elapsed_sec": 17.68, "status": "ok", "extra": {"word_sample": 2000, "dup_sample": 2000}}
+{"event": "start", "ts": "2026-12-09T15:17:18", "script": "scripts/run_teacher_transfer_labels.py", "argv": ["scripts\\run_teacher_transfer_labels.py", "--limit", "5", "--workers", "2"], "python": "3.12.10", "platform": "Windows-11-10.0.26200-SP0"}
+{"event": "note", "ts": "2026-12-09T15:17:32", "script": "scripts/run_teacher_transfer_labels.py", "message": "transfer labelling complete", "n": 5, "errors": 0, "entropy": 0.8951}
+{"event": "end", "ts": "2026-12-09T15:17:32", "script": "scripts/run_teacher_transfer_labels.py", "elapsed_sec": 14.59, "status": "ok", "extra": {"model": "qwen3.8-flash", "workers": 2, "limit": 5}}
