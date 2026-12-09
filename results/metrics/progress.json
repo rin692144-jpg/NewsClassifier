@@ -1,10 +1,15 @@
 {
- "completed_runs": 8,
- "last_group": "M1",
- "last_seed": 44,
+ "completed_runs": 35,
+ "last_group": "M3c",
+ "last_seed": 46,
  "groups_done": [
   "M0",
-  "M1"
+  "M1",
+  "M2b",
+  "M2c",
+  "M3a",
+  "M3b",
+  "M3c"
  ],
  "lambda_selection": {
   "0.25": 0.8754,

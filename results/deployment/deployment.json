@@ -1,0 +1,127 @@
+{
+ "model": "M2b",
+ "params": 788741,
+ "input_form": "title_lead",
+ "max_len": 128,
+ "environment": {
+  "python": "3.12.10",
+  "torch": "2.14.1+cpu",
+  "os": "windows",
+  "cpu_count_logical": 16,
+  "torch_threads": 1,
+  "device": "cpu",
+  "note": "single-thread torch.set_num_threads(1) is used for the latency rows so the numbers describe one request stream"
+ },
+ "fp32": {
+  "avg_ms": 1.2844,
+  "p50_ms": 1.2383,
+  "p95_ms": 1.6856,
+  "p99_ms": 1.8976,
+  "min_ms": 1.1075,
+  "max_ms": 2.2555,
+  "n": 200,
+  "warmup": 25,
+  "size_mb": 3.079,
+  "memory_mb": 216.8,
+  "runtime": "PyTorch CPU"
+ },
+ "throughput": {
+  "1": {
+   "avg_ms": 1.249,
+   "p50_ms": 1.1623,
+   "p95_ms": 1.6983,
+   "p99_ms": 2.0439,
+   "min_ms": 1.1131,
+   "max_ms": 2.0673,
+   "n": 60,
+   "warmup": 10,
+   "docs_per_sec": 800.6
+  },
+  "4": {
+   "avg_ms": 3.5529,
+   "p50_ms": 3.5327,
+   "p95_ms": 3.8867,
+   "p99_ms": 4.2723,
+   "min_ms": 3.3266,
+   "max_ms": 4.3417,
+   "n": 60,
+   "warmup": 10,
+   "docs_per_sec": 1125.8
+  },
+  "8": {
+   "avg_ms": 6.564,
+   "p50_ms": 6.4144,
+   "p95_ms": 7.4557,
+   "p99_ms": 7.6973,
+   "min_ms": 6.0534,
+   "max_ms": 7.9139,
+   "n": 60,
+   "warmup": 10,
+   "docs_per_sec": 1218.8
+  },
+  "16": {
+   "avg_ms": 12.9976,
+   "p50_ms": 12.7562,
+   "p95_ms": 14.6632,
+   "p99_ms": 15.5029,
+   "min_ms": 11.5133,
+   "max_ms": 15.9741,
+   "n": 60,
+   "warmup": 10,
+   "docs_per_sec": 1231.0
+  },
+  "32": {
+   "avg_ms": 29.0254,
+   "p50_ms": 28.6991,
+   "p95_ms": 33.8249,
+   "p99_ms": 35.3219,
+   "min_ms": 23.9883,
+   "max_ms": 36.1332,
+   "n": 60,
+   "warmup": 10,
+   "docs_per_sec": 1102.5
+  }
+ },
+ "onnx": {
+  "status": "ok",
+  "size_mb": 3.011,
+  "max_prob_abs_diff_vs_torch": 0.0,
+  "agrees": true,
+  "providers": [
+   "CPUExecutionProvider"
+  ],
+  "onnxruntime_version": "1.31.0",
+  "avg_ms": 0.6922,
+  "p50_ms": 0.6549,
+  "p95_ms": 0.8494,
+  "p99_ms": 0.9188,
+  "min_ms": 0.6198,
+  "max_ms": 2.4033,
+  "n": 200,
+  "warmup": 25
+ },
+ "int8": {
+  "status": "ok",
+  "scheme": "onnxruntime quantize_dynamic, QUInt8 weights",
+  "size_mb": 0.761,
+  "compression_vs_fp32": 4.04,
+  "max_prob_abs_diff_vs_torch": 0.005093,
+  "argmax_matches": true,
+  "avg_ms": 0.5637,
+  "p50_ms": 0.5239,
+  "p95_ms": 0.7595,
+  "p99_ms": 0.9787,
+  "min_ms": 0.507,
+  "max_ms": 1.5939,
+  "n": 200,
+  "warmup": 25
+ },
+ "accuracy": {
+  "subset": "first 64 test documents",
+  "accuracy": 0.8125,
+  "macro_f1": 0.2241,
+  "note": "full test-set accuracy is in results/metrics/experiments.csv; this confirms the exported checkpoint reproduces the trained model"
+ },
+ "measured_at": "2026-12-09T19:16:28",
+ "elapsed_sec": 12.7
+}

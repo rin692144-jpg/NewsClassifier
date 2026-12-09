@@ -124,12 +124,56 @@ def test_unmeasured_panels_carry_no_numbers(client):
                 assert all(v is None for v in d[side].values()), (side, d[side])
 
 
-def _json_object_after(raw, decl):
-    """Extract the balanced JSON object assigned to `const <decl> = ...`.
+def test_demo_fixtures_match_the_backend_contract(client):
+    """demo-data.js must never disagree with what the backend reports.
 
-    A regex over closing braces broke when the generator changed indentation,
-    and a silently-unmatched fixture would have made this test vacuous.
+    An earlier revision of this file invented model accuracies, exponential
+    training curves, confusion matrices and McNemar p-values from formulas.  The
+    fixtures are now generated from the same artefacts the API reads, so the
+    invariant to test is agreement, not a particular availability state - the
+    project moves from "not measured" to "measured" and the test must survive
+    that transition.
     """
+    from evaluation.artifacts import Artifacts
+    A = Artifacts(ROOT)
+    raw = client.get("/static/js/demo-data.js").get_data(as_text=True)
+    comp = _json_object_after(raw, "const comparison =")
+    ds = _json_object_after(raw, "const dataset =")
+    dep = _json_object_after(raw, "const deployment =")
+
+    live_comp = A.comparison()
+    assert comp["available"] == live_comp["available"], (
+        "fixture and backend disagree on whether experiments are measured")
+    if not live_comp["available"]:
+        assert all(r["accuracy"] is None for r in comp["results"]), comp
+        assert comp["curves"] == {} and comp["matrices"] == {}
+        assert comp["significance"] == []
+    else:
+        by_id = {r["id"]: r for r in comp["results"]}
+        for row in live_comp["results"]:
+            got = by_id[row["id"]]
+            assert got["accuracy"] == row["accuracy"], (row["id"], got, row)
+            assert got["macro_f1"] == row["macro_f1"], row["id"]
+            assert got["runs"] == row["runs"], row["id"]
+            assert got["params"] == row["params"], row["id"]
+
+    assert ds["total_documents"] == 836075
+    assert ds["dev_pool"] == 7600
+    assert ds["domain_gap"]["era_controlled"] == 0.974
+    assert ds["source"]["before"] == 0.946
+    assert ds["verbatim_overlap"]["after_purge"] == 0
+    assert dep["model"] == A.deployment().get("model")
+    if A.deployment().get("available"):
+        for side in ("fp32", "int8"):
+            assert dep[side]["avg_ms"] == A.deployment()[side]["avg_ms"], side
+
+    # nothing formula-generated may survive anywhere in the fixtures
+    assert "Math.exp" not in raw
+    assert "Math.round(500*" not in raw
+
+
+def _json_object_after(raw, decl):
+    """Extract the balanced JSON object assigned to `const <decl> = ...`."""
     i = raw.index(decl)
     i = raw.index("{", i)
     depth = 0
@@ -154,34 +198,6 @@ def _json_object_after(raw, decl):
             if depth == 0:
                 return json.loads(raw[i:j + 1])
     raise AssertionError(f"unterminated object after {decl!r}")
-
-
-def test_demo_fixtures_match_the_backend_contract(client):
-    """demo-data.js must not contain invented experiment numbers.
-
-    It previously generated accuracies, training curves, confusion matrices
-    and McNemar p-values from formulas; those are exactly the values a
-    screenshot could quote as results.
-    """
-    raw = client.get("/static/js/demo-data.js").get_data(as_text=True)
-    comp = _json_object_after(raw, "const comparison =")
-    assert comp["available"] is False, comp
-    assert all(r["accuracy"] is None for r in comp["results"]), comp["results"]
-    assert comp["curves"] == {} and comp["matrices"] == {}
-    assert comp["significance"] == [] and comp["cases"] == []
-    assert '"p":' not in json.dumps(comp)        # no invented p-values
-    d = _json_object_after(raw, "const dataset =")
-    assert d["total_documents"] == 836075
-    assert d["dev_pool"] == 7600
-    assert d["domain_gap"]["era_controlled"] == 0.974
-    assert d["source"]["before"] == 0.946
-    assert d["verbatim_overlap"]["after_purge"] == 0
-    dep = _json_object_after(raw, "const deployment =")
-    assert all(v is None for side in ("fp32", "int8")
-               for v in dep[side].values()), dep
-    # the old file generated exponential training curves; none may survive
-    assert "Math.exp" not in raw
-
 
 def test_predict_is_refused_not_simulated(client):
     r = client.post("/api/predict", json={"text": "央行下调存款准备金率",

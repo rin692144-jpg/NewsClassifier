@@ -71,9 +71,13 @@ def build_spec(group, seeds_for_group):
     data = {"train": load_subset(ROOT, "train"),
             "valid": load_subset(ROOT, "valid"),
             "test": load_subset(ROOT, "test")}
+    # assemble() reads extra_real for M2c; without it the export crashed on the
+    # third group even though M1 and M2b exported fine
+    er = p("data") / "processed" / "extra_real.jsonl"
+    data["extra_real"] = load_subset(ROOT, "extra_real") if er.exists() else []
     syn, teacher = [], {}
     if group in ("M2b", "M3a", "M3b", "M3c"):
-        syn, _ = load_synthetic()
+        syn = load_synthetic()
     if group.startswith("M3"):
         teacher = load_teacher()
     return assemble(group, data, syn, teacher, seed=seeds_for_group), data

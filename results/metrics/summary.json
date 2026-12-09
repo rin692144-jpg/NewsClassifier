@@ -1,0 +1,549 @@
+{
+ "smoke": false,
+ "publishable": true,
+ "notice": "Formal run on the frozen split.",
+ "input_form": "title_lead",
+ "classes": [
+  "科技",
+  "财经",
+  "体育",
+  "教育",
+  "娱乐"
+ ],
+ "seeds": [
+  42,
+  43,
+  44,
+  45,
+  46
+ ],
+ "hyper": {
+  "embed_dim": 128,
+  "kernel_sizes": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "num_filters": 128,
+  "dropout": 0.3,
+  "lr": 0.002,
+  "weight_decay": 0.0,
+  "batch_size": 32,
+  "max_epochs": 200,
+  "patience": 20,
+  "max_len": 128,
+  "distill_lambda": 0.75,
+  "distill_alpha": 0.5,
+  "distill_temperature": 1.0
+ },
+ "lambda_selection": {
+  "0.25": 0.8754,
+  "0.5": 0.8873,
+  "0.75": 0.8948,
+  "1.0": 0.8825
+ },
+ "test_n": 2500,
+ "groups": {
+  "M0": {
+   "n_seeds": 5,
+   "accuracy": {
+    "mean": 0.8232,
+    "std": 0.0,
+    "min": 0.8232,
+    "max": 0.8232,
+    "n_seeds": 5,
+    "values": [
+     0.8232,
+     0.8232,
+     0.8232,
+     0.8232,
+     0.8232
+    ]
+   },
+   "macro_f1": {
+    "mean": 0.8221,
+    "std": 0.0,
+    "min": 0.8221,
+    "max": 0.8221,
+    "n_seeds": 5,
+    "values": [
+     0.8221,
+     0.8221,
+     0.8221,
+     0.8221,
+     0.8221
+    ]
+   },
+   "params": null,
+   "n_train": 250,
+   "sources": {
+    "real_train": 250
+   },
+   "per_class_f1_mean": {
+    "科技": 0.7649,
+    "财经": 0.8771,
+    "体育": 0.8558,
+    "教育": 0.8096,
+    "娱乐": 0.803
+   }
+  },
+  "M1": {
+   "n_seeds": 5,
+   "accuracy": {
+    "mean": 0.8547,
+    "std": 0.0087,
+    "min": 0.846,
+    "max": 0.8672,
+    "n_seeds": 5,
+    "values": [
+     0.8592,
+     0.8672,
+     0.846,
+     0.8536,
+     0.8476
+    ]
+   },
+   "macro_f1": {
+    "mean": 0.8546,
+    "std": 0.0089,
+    "min": 0.846,
+    "max": 0.8672,
+    "n_seeds": 5,
+    "values": [
+     0.8594,
+     0.8672,
+     0.846,
+     0.8536,
+     0.8468
+    ]
+   },
+   "params": 788741,
+   "n_train": 250,
+   "sources": {
+    "real_train": 250
+   },
+   "per_class_f1_mean": {
+    "科技": 0.8058,
+    "财经": 0.8774,
+    "体育": 0.8866,
+    "教育": 0.8845,
+    "娱乐": 0.8188
+   }
+  },
+  "M2b": {
+   "n_seeds": 5,
+   "accuracy": {
+    "mean": 0.8642,
+    "std": 0.008,
+    "min": 0.856,
+    "max": 0.8736,
+    "n_seeds": 5,
+    "values": [
+     0.8736,
+     0.8648,
+     0.8704,
+     0.856,
+     0.8564
+    ]
+   },
+   "macro_f1": {
+    "mean": 0.8642,
+    "std": 0.008,
+    "min": 0.8559,
+    "max": 0.8735,
+    "n_seeds": 5,
+    "values": [
+     0.8735,
+     0.8647,
+     0.8703,
+     0.8564,
+     0.8559
+    ]
+   },
+   "params": 788741,
+   "n_train": 1250,
+   "sources": {
+    "real_train": 250,
+    "synthetic": 1000
+   },
+   "per_class_f1_mean": {
+    "科技": 0.815,
+    "财经": 0.8858,
+    "体育": 0.886,
+    "教育": 0.8932,
+    "娱乐": 0.8406
+   }
+  },
+  "M2c": {
+   "n_seeds": 5,
+   "accuracy": {
+    "mean": 0.9018,
+    "std": 0.0056,
+    "min": 0.8944,
+    "max": 0.9096,
+    "n_seeds": 5,
+    "values": [
+     0.9096,
+     0.8944,
+     0.8992,
+     0.9016,
+     0.904
+    ]
+   },
+   "macro_f1": {
+    "mean": 0.9018,
+    "std": 0.0059,
+    "min": 0.8939,
+    "max": 0.9098,
+    "n_seeds": 5,
+    "values": [
+     0.9098,
+     0.8939,
+     0.8992,
+     0.9022,
+     0.904
+    ]
+   },
+   "params": 788741,
+   "n_train": 1250,
+   "sources": {
+    "real_train": 250,
+    "real_extra": 1000
+   },
+   "per_class_f1_mean": {
+    "科技": 0.8671,
+    "财经": 0.9146,
+    "体育": 0.9175,
+    "教育": 0.9224,
+    "娱乐": 0.8874
+   }
+  },
+  "M3a": {
+   "n_seeds": 5,
+   "accuracy": {
+    "mean": 0.8898,
+    "std": 0.005,
+    "min": 0.8848,
+    "max": 0.8976,
+    "n_seeds": 5,
+    "values": [
+     0.8864,
+     0.8908,
+     0.8848,
+     0.8896,
+     0.8976
+    ]
+   },
+   "macro_f1": {
+    "mean": 0.8901,
+    "std": 0.005,
+    "min": 0.8841,
+    "max": 0.8978,
+    "n_seeds": 5,
+    "values": [
+     0.8878,
+     0.89,
+     0.8841,
+     0.8906,
+     0.8978
+    ]
+   },
+   "params": 788741,
+   "n_train": 2250,
+   "sources": {
+    "real_train": 250,
+    "synthetic": 1000,
+    "transfer_teacher": 1000
+   },
+   "per_class_f1_mean": {
+    "科技": 0.8237,
+    "财经": 0.8993,
+    "体育": 0.9225,
+    "教育": 0.9224,
+    "娱乐": 0.8824
+   }
+  },
+  "M3b": {
+   "n_seeds": 5,
+   "accuracy": {
+    "mean": 0.8906,
+    "std": 0.0101,
+    "min": 0.8808,
+    "max": 0.9048,
+    "n_seeds": 5,
+    "values": [
+     0.9048,
+     0.89,
+     0.8808,
+     0.8816,
+     0.8956
+    ]
+   },
+   "macro_f1": {
+    "mean": 0.8905,
+    "std": 0.01,
+    "min": 0.8807,
+    "max": 0.9045,
+    "n_seeds": 5,
+    "values": [
+     0.9045,
+     0.8895,
+     0.8817,
+     0.8807,
+     0.8961
+    ]
+   },
+   "params": 788741,
+   "n_train": 2250,
+   "sources": {
+    "real_train": 250,
+    "synthetic": 1000,
+    "transfer_teacher": 1000
+   },
+   "per_class_f1_mean": {
+    "科技": 0.8363,
+    "财经": 0.9031,
+    "体育": 0.9205,
+    "教育": 0.9209,
+    "娱乐": 0.8717
+   }
+  },
+  "M3c": {
+   "n_seeds": 5,
+   "accuracy": {
+    "mean": 0.9058,
+    "std": 0.0079,
+    "min": 0.8984,
+    "max": 0.9188,
+    "n_seeds": 5,
+    "values": [
+     0.9048,
+     0.9064,
+     0.9188,
+     0.8984,
+     0.9008
+    ]
+   },
+   "macro_f1": {
+    "mean": 0.906,
+    "std": 0.008,
+    "min": 0.8981,
+    "max": 0.9189,
+    "n_seeds": 5,
+    "values": [
+     0.9049,
+     0.9073,
+     0.9189,
+     0.8981,
+     0.9009
+    ]
+   },
+   "params": 788741,
+   "n_train": 2250,
+   "sources": {
+    "real_train": 250,
+    "synthetic": 1000,
+    "transfer_oracle": 1000
+   },
+   "per_class_f1_mean": {
+    "科技": 0.8704,
+    "财经": 0.93,
+    "体育": 0.9286,
+    "教育": 0.9217,
+    "娱乐": 0.8794
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "pair": "M1 vs M2b",
+   "mcnemar": {
+    "n": 2500,
+    "b_b_better": 94,
+    "c_a_better": 90,
+    "discordant": 184,
+    "concordant": 2316,
+    "accuracy_a": 0.8744,
+    "accuracy_b": 0.876,
+    "delta_accuracy": 0.0016,
+    "p_value": 0.82504,
+    "test": "exact binomial on discordant pairs (McNemar)",
+    "interpretation_limit": "tests the correctness difference only; it does NOT establish that Macro-F1 differs, which needs the paired bootstrap"
+   },
+   "bootstrap_macro_f1": {
+    "delta_macro_f1": 0.0016,
+    "boot_mean": 0.0017,
+    "ci95_low": -0.0087,
+    "ci95_high": 0.0123,
+    "n_boot": 2000,
+    "seed": 42,
+    "excludes_zero": false,
+    "note": "paired: the same document indices are resampled for both models in every replicate"
+   },
+   "macro_f1_a": 0.8546,
+   "macro_f1_b": 0.8642,
+   "delta_macro_f1_reported": 0.0096,
+   "note": "predictions are the per-group seed consensus (majority vote over the same seeds)"
+  },
+  {
+   "pair": "M2b vs M2c",
+   "mcnemar": {
+    "n": 2500,
+    "b_b_better": 138,
+    "c_a_better": 37,
+    "discordant": 175,
+    "concordant": 2325,
+    "accuracy_a": 0.876,
+    "accuracy_b": 0.9164,
+    "delta_accuracy": 0.0404,
+    "p_value": 0.0,
+    "test": "exact binomial on discordant pairs (McNemar)",
+    "interpretation_limit": "tests the correctness difference only; it does NOT establish that Macro-F1 differs, which needs the paired bootstrap"
+   },
+   "bootstrap_macro_f1": {
+    "delta_macro_f1": 0.0405,
+    "boot_mean": 0.0406,
+    "ci95_low": 0.0309,
+    "ci95_high": 0.0507,
+    "n_boot": 2000,
+    "seed": 42,
+    "excludes_zero": true,
+    "note": "paired: the same document indices are resampled for both models in every replicate"
+   },
+   "macro_f1_a": 0.8642,
+   "macro_f1_b": 0.9018,
+   "delta_macro_f1_reported": 0.0376,
+   "note": "predictions are the per-group seed consensus (majority vote over the same seeds)"
+  },
+  {
+   "pair": "M2b vs M3a",
+   "mcnemar": {
+    "n": 2500,
+    "b_b_better": 132,
+    "c_a_better": 55,
+    "discordant": 187,
+    "concordant": 2313,
+    "accuracy_a": 0.876,
+    "accuracy_b": 0.9068,
+    "delta_accuracy": 0.0308,
+    "p_value": 0.0,
+    "test": "exact binomial on discordant pairs (McNemar)",
+    "interpretation_limit": "tests the correctness difference only; it does NOT establish that Macro-F1 differs, which needs the paired bootstrap"
+   },
+   "bootstrap_macro_f1": {
+    "delta_macro_f1": 0.0309,
+    "boot_mean": 0.031,
+    "ci95_low": 0.0203,
+    "ci95_high": 0.0418,
+    "n_boot": 2000,
+    "seed": 42,
+    "excludes_zero": true,
+    "note": "paired: the same document indices are resampled for both models in every replicate"
+   },
+   "macro_f1_a": 0.8642,
+   "macro_f1_b": 0.8901,
+   "delta_macro_f1_reported": 0.0259,
+   "note": "predictions are the per-group seed consensus (majority vote over the same seeds)"
+  },
+  {
+   "pair": "M3a vs M3b",
+   "mcnemar": {
+    "n": 2500,
+    "b_b_better": 43,
+    "c_a_better": 47,
+    "discordant": 90,
+    "concordant": 2410,
+    "accuracy_a": 0.9068,
+    "accuracy_b": 0.9052,
+    "delta_accuracy": -0.0016,
+    "p_value": 0.752033,
+    "test": "exact binomial on discordant pairs (McNemar)",
+    "interpretation_limit": "tests the correctness difference only; it does NOT establish that Macro-F1 differs, which needs the paired bootstrap"
+   },
+   "bootstrap_macro_f1": {
+    "delta_macro_f1": -0.0021,
+    "boot_mean": -0.0021,
+    "ci95_low": -0.0095,
+    "ci95_high": 0.005,
+    "n_boot": 2000,
+    "seed": 42,
+    "excludes_zero": false,
+    "note": "paired: the same document indices are resampled for both models in every replicate"
+   },
+   "macro_f1_a": 0.8901,
+   "macro_f1_b": 0.8905,
+   "delta_macro_f1_reported": 0.0004,
+   "note": "predictions are the per-group seed consensus (majority vote over the same seeds)"
+  },
+  {
+   "pair": "M2b vs M3c",
+   "mcnemar": {
+    "n": 2500,
+    "b_b_better": 138,
+    "c_a_better": 29,
+    "discordant": 167,
+    "concordant": 2333,
+    "accuracy_a": 0.876,
+    "accuracy_b": 0.9196,
+    "delta_accuracy": 0.0436,
+    "p_value": 0.0,
+    "test": "exact binomial on discordant pairs (McNemar)",
+    "interpretation_limit": "tests the correctness difference only; it does NOT establish that Macro-F1 differs, which needs the paired bootstrap"
+   },
+   "bootstrap_macro_f1": {
+    "delta_macro_f1": 0.0438,
+    "boot_mean": 0.0438,
+    "ci95_low": 0.0339,
+    "ci95_high": 0.0545,
+    "n_boot": 2000,
+    "seed": 42,
+    "excludes_zero": true,
+    "note": "paired: the same document indices are resampled for both models in every replicate"
+   },
+   "macro_f1_a": 0.8642,
+   "macro_f1_b": 0.906,
+   "delta_macro_f1_reported": 0.0418,
+   "note": "predictions are the per-group seed consensus (majority vote over the same seeds)"
+  },
+  {
+   "pair": "M3b vs M3c",
+   "mcnemar": {
+    "n": 2500,
+    "b_b_better": 82,
+    "c_a_better": 46,
+    "discordant": 128,
+    "concordant": 2372,
+    "accuracy_a": 0.9052,
+    "accuracy_b": 0.9196,
+    "delta_accuracy": 0.0144,
+    "p_value": 0.001862,
+    "test": "exact binomial on discordant pairs (McNemar)",
+    "interpretation_limit": "tests the correctness difference only; it does NOT establish that Macro-F1 differs, which needs the paired bootstrap"
+   },
+   "bootstrap_macro_f1": {
+    "delta_macro_f1": 0.015,
+    "boot_mean": 0.0149,
+    "ci95_low": 0.0062,
+    "ci95_high": 0.0236,
+    "n_boot": 2000,
+    "seed": 42,
+    "excludes_zero": true,
+    "note": "paired: the same document indices are resampled for both models in every replicate"
+   },
+   "macro_f1_a": 0.8905,
+   "macro_f1_b": 0.906,
+   "delta_macro_f1_reported": 0.0155,
+   "note": "predictions are the per-group seed consensus (majority vote over the same seeds)"
+  }
+ ],
+ "artefact_hashes": {
+  "train": "03106230b114a8b0",
+  "valid": "ce336467693d79be",
+  "test": "7331cb82592bbd59",
+  "synthetic": "a93b5e5b666f3120",
+  "teacher_labels": "eb3315385843b849",
+  "vocab_char": "1a895777eccb8b5b"
+ },
+ "elapsed_sec": 4644.4
+}

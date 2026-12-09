@@ -102,10 +102,35 @@ def main() -> int:
         for t, pr in zip(y_true, pred):
             if t != pr:
                 pair[f"{CLASSES[t]}->{CLASSES[pr]}"] += 1
-    report["boundary"] = {"top_confusions": [
-        {"pair": k, "count": v,
-         "share_of_test": round(v / len(y_true), 4)}
-        for k, v in pair.most_common(12)]}
+    n_models = len(per_model)
+    support = Counter(int(t) for t in y_true)      # docs per class in the test set
+    per_class_errors = Counter()
+    for key, pred in per_model.items():
+        for t, pr in zip(y_true, pred):
+            if t != pr:
+                per_class_errors[int(t)] += 1
+
+    top = []
+    for k, v in pair.most_common(12):
+        src, dst = k.split("->")
+        si = CLASSES.index(src)
+        mean = v / n_models
+        top.append({
+            "pair": k,
+            "total_count_over_models": v,
+            "mean_count_per_model": round(mean, 1),
+            "pct_of_class_per_model": round(100.0 * mean / max(support[si], 1), 2),
+        })
+    report["boundary"] = {
+        "aggregated_over": n_models,
+        "unit": "mean_count_per_model is the average number of test documents "
+                "(out of 2,500) misclassified in that direction by one model; "
+                "pct_of_class_per_model divides it by that class test support",
+        "top_confusions": top,
+        "errors_by_true_class_per_model": {
+            CLASSES[c]: round(v / n_models, 1)
+            for c, v in sorted(per_class_errors.items())},
+    }
 
     # typical cases: 3 correct and 3 wrong per class
     by_idx = {r["sample_id"]: r for r in test}
@@ -145,7 +170,10 @@ def main() -> int:
     print(f"[done] {out}")
     print(f"  models: {len(report['models'])}  cases: {len(report['cases'])}")
     for b in report["boundary"]["top_confusions"][:6]:
-        print(f"  {b['pair']}: {b['count']} ({b['share_of_test']*100:.2f}% of test)")
+        print(f"  {b['pair']}: {b['mean_count_per_model']} errors/model "
+              f"= {b['pct_of_class_per_model']}% of that class")
+    print("  errors by true class (per model):",
+          report["boundary"]["errors_by_true_class_per_model"])
     return 0
 
 

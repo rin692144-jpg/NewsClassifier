@@ -104,17 +104,17 @@ window.NC_DEMO = (() => {
    "Entertainment"
   ],
   "seed": 42,
-  "config_sha256": "0efcae8b9effdc18",
+  "config_sha256": "32031f5d8ac6f2ad",
   "era_lexicon_version": "era_lexicon_v2",
   "data_sha256": {
-   "data\\processed\\train.jsonl": "03106230b114a8b0",
-   "data\\processed\\valid.jsonl": "ce336467693d79be",
-   "data\\processed\\extra_real.jsonl": "c9fc517a148fd5d8",
+   "data/processed/train.jsonl": "03106230b114a8b0",
+   "data/processed/valid.jsonl": "ce336467693d79be",
+   "data/processed/extra_real.jsonl": "c9fc517a148fd5d8",
    "data/transfer/transfer_texts.jsonl": "3830a8f09df0fa6f",
    "data/transfer/transfer_labels.json": "d072b3e14022a913",
-   "data\\processed\\test.jsonl": "7331cb82592bbd59"
+   "data/processed/test.jsonl": "7331cb82592bbd59"
   },
-  "generated_at": "2026-12-09T15:05:15",
+  "generated_at": "2026-12-09T19:17:26",
   "provenance_note": "every number on this endpoint is read from a file under results/ or data/manifests/; absent artefacts are reported as null, never filled in"
  },
  "total_documents": 836075,
@@ -517,7 +517,7 @@ window.NC_DEMO = (() => {
  ]
 };
   const comparison = {
- "available": false,
+ "available": true,
  "meta": {
   "split_version": "split_v1",
   "task": "easy5",
@@ -529,92 +529,488 @@ window.NC_DEMO = (() => {
    "Entertainment"
   ],
   "seed": 42,
-  "config_sha256": "0efcae8b9effdc18",
+  "config_sha256": "32031f5d8ac6f2ad",
   "era_lexicon_version": "era_lexicon_v2",
   "data_sha256": {
-   "data\\processed\\train.jsonl": "03106230b114a8b0",
-   "data\\processed\\valid.jsonl": "ce336467693d79be",
-   "data\\processed\\extra_real.jsonl": "c9fc517a148fd5d8",
+   "data/processed/train.jsonl": "03106230b114a8b0",
+   "data/processed/valid.jsonl": "ce336467693d79be",
+   "data/processed/extra_real.jsonl": "c9fc517a148fd5d8",
    "data/transfer/transfer_texts.jsonl": "3830a8f09df0fa6f",
    "data/transfer/transfer_labels.json": "d072b3e14022a913",
-   "data\\processed\\test.jsonl": "7331cb82592bbd59"
+   "data/processed/test.jsonl": "7331cb82592bbd59"
   },
-  "generated_at": "2026-12-09T15:05:15",
+  "generated_at": "2026-12-09T19:17:26",
   "provenance_note": "every number on this endpoint is read from a file under results/ or data/manifests/; absent artefacts are reported as null, never filled in"
  },
  "results": [
   {
    "id": "M0",
    "n": 250,
-   "accuracy": null,
-   "macro_f1": null,
-   "std": null,
+   "accuracy": 0.8232,
+   "macro_f1": 0.8221,
+   "std": 0.0,
    "params": null,
-   "runs": 0
+   "runs": 5,
+   "per_class_f1": {
+    "Technology": null,
+    "Finance": null,
+    "Sports": null,
+    "Education": null,
+    "Entertainment": null
+   }
   },
   {
    "id": "M1",
    "n": 250,
-   "accuracy": null,
-   "macro_f1": null,
-   "std": null,
-   "params": null,
-   "runs": 0
+   "accuracy": 0.8547,
+   "macro_f1": 0.8546,
+   "std": 0.0089,
+   "params": 788741,
+   "runs": 5,
+   "per_class_f1": {
+    "Technology": null,
+    "Finance": null,
+    "Sports": null,
+    "Education": null,
+    "Entertainment": null
+   }
   },
   {
    "id": "M2b",
    "n": 1250,
-   "accuracy": null,
-   "macro_f1": null,
-   "std": null,
-   "params": null,
-   "runs": 0
+   "accuracy": 0.8642,
+   "macro_f1": 0.8642,
+   "std": 0.008,
+   "params": 788741,
+   "runs": 5,
+   "per_class_f1": {
+    "Technology": null,
+    "Finance": null,
+    "Sports": null,
+    "Education": null,
+    "Entertainment": null
+   }
   },
   {
    "id": "M2c",
    "n": 1250,
-   "accuracy": null,
-   "macro_f1": null,
-   "std": null,
-   "params": null,
-   "runs": 0
+   "accuracy": 0.9018,
+   "macro_f1": 0.9018,
+   "std": 0.0059,
+   "params": 788741,
+   "runs": 5,
+   "per_class_f1": {
+    "Technology": null,
+    "Finance": null,
+    "Sports": null,
+    "Education": null,
+    "Entertainment": null
+   }
   },
   {
    "id": "M3a",
    "n": 2250,
-   "accuracy": null,
-   "macro_f1": null,
-   "std": null,
-   "params": null,
-   "runs": 0
+   "accuracy": 0.8898,
+   "macro_f1": 0.8901,
+   "std": 0.005,
+   "params": 788741,
+   "runs": 5,
+   "per_class_f1": {
+    "Technology": null,
+    "Finance": null,
+    "Sports": null,
+    "Education": null,
+    "Entertainment": null
+   }
   },
   {
    "id": "M3b",
    "n": 2250,
-   "accuracy": null,
-   "macro_f1": null,
-   "std": null,
-   "params": null,
-   "runs": 0
+   "accuracy": 0.8906,
+   "macro_f1": 0.8905,
+   "std": 0.01,
+   "params": 788741,
+   "runs": 5,
+   "per_class_f1": {
+    "Technology": null,
+    "Finance": null,
+    "Sports": null,
+    "Education": null,
+    "Entertainment": null
+   }
   },
   {
    "id": "M3c",
    "n": 2250,
-   "accuracy": null,
-   "macro_f1": null,
-   "std": null,
-   "params": null,
-   "runs": 0
+   "accuracy": 0.9058,
+   "macro_f1": 0.906,
+   "std": 0.008,
+   "params": 788741,
+   "runs": 5,
+   "per_class_f1": {
+    "Technology": null,
+    "Finance": null,
+    "Sports": null,
+    "Education": null,
+    "Entertainment": null
+   }
+  }
+ ],
+ "seeds": [
+  42,
+  43,
+  44,
+  45,
+  46
+ ],
+ "hyper": {
+  "embed_dim": 128,
+  "kernel_sizes": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "num_filters": 128,
+  "dropout": 0.3,
+  "lr": 0.002,
+  "weight_decay": 0.0,
+  "batch_size": 32,
+  "max_epochs": 200,
+  "patience": 20,
+  "max_len": 128,
+  "distill_lambda": 0.75,
+  "distill_alpha": 0.5,
+  "distill_temperature": 1.0
+ },
+ "lambda_selection": {
+  "0.25": 0.8754,
+  "0.5": 0.8873,
+  "0.75": 0.8948,
+  "1.0": 0.8825
+ },
+ "test_n": 2500,
+ "artefact_hashes": {
+  "train": "03106230b114a8b0",
+  "valid": "ce336467693d79be",
+  "test": "7331cb82592bbd59",
+  "synthetic": "a93b5e5b666f3120",
+  "teacher_labels": "eb3315385843b849",
+  "vocab_char": "1a895777eccb8b5b"
+ },
+ "comparisons": [
+  {
+   "pair": "M1 vs M2b",
+   "mcnemar": {
+    "n": 2500,
+    "b_b_better": 94,
+    "c_a_better": 90,
+    "discordant": 184,
+    "concordant": 2316,
+    "accuracy_a": 0.8744,
+    "accuracy_b": 0.876,
+    "delta_accuracy": 0.0016,
+    "p_value": 0.82504,
+    "test": "exact binomial on discordant pairs (McNemar)",
+    "interpretation_limit": "tests the correctness difference only; it does NOT establish that Macro-F1 differs, which needs the paired bootstrap"
+   },
+   "bootstrap_macro_f1": {
+    "delta_macro_f1": 0.0016,
+    "boot_mean": 0.0017,
+    "ci95_low": -0.0087,
+    "ci95_high": 0.0123,
+    "n_boot": 2000,
+    "seed": 42,
+    "excludes_zero": false,
+    "note": "paired: the same document indices are resampled for both models in every replicate"
+   },
+   "macro_f1_a": 0.8546,
+   "macro_f1_b": 0.8642,
+   "delta_macro_f1_reported": 0.0096,
+   "note": "predictions are the per-group seed consensus (majority vote over the same seeds)"
+  },
+  {
+   "pair": "M2b vs M2c",
+   "mcnemar": {
+    "n": 2500,
+    "b_b_better": 138,
+    "c_a_better": 37,
+    "discordant": 175,
+    "concordant": 2325,
+    "accuracy_a": 0.876,
+    "accuracy_b": 0.9164,
+    "delta_accuracy": 0.0404,
+    "p_value": 0.0,
+    "test": "exact binomial on discordant pairs (McNemar)",
+    "interpretation_limit": "tests the correctness difference only; it does NOT establish that Macro-F1 differs, which needs the paired bootstrap"
+   },
+   "bootstrap_macro_f1": {
+    "delta_macro_f1": 0.0405,
+    "boot_mean": 0.0406,
+    "ci95_low": 0.0309,
+    "ci95_high": 0.0507,
+    "n_boot": 2000,
+    "seed": 42,
+    "excludes_zero": true,
+    "note": "paired: the same document indices are resampled for both models in every replicate"
+   },
+   "macro_f1_a": 0.8642,
+   "macro_f1_b": 0.9018,
+   "delta_macro_f1_reported": 0.0376,
+   "note": "predictions are the per-group seed consensus (majority vote over the same seeds)"
+  },
+  {
+   "pair": "M2b vs M3a",
+   "mcnemar": {
+    "n": 2500,
+    "b_b_better": 132,
+    "c_a_better": 55,
+    "discordant": 187,
+    "concordant": 2313,
+    "accuracy_a": 0.876,
+    "accuracy_b": 0.9068,
+    "delta_accuracy": 0.0308,
+    "p_value": 0.0,
+    "test": "exact binomial on discordant pairs (McNemar)",
+    "interpretation_limit": "tests the correctness difference only; it does NOT establish that Macro-F1 differs, which needs the paired bootstrap"
+   },
+   "bootstrap_macro_f1": {
+    "delta_macro_f1": 0.0309,
+    "boot_mean": 0.031,
+    "ci95_low": 0.0203,
+    "ci95_high": 0.0418,
+    "n_boot": 2000,
+    "seed": 42,
+    "excludes_zero": true,
+    "note": "paired: the same document indices are resampled for both models in every replicate"
+   },
+   "macro_f1_a": 0.8642,
+   "macro_f1_b": 0.8901,
+   "delta_macro_f1_reported": 0.0259,
+   "note": "predictions are the per-group seed consensus (majority vote over the same seeds)"
+  },
+  {
+   "pair": "M3a vs M3b",
+   "mcnemar": {
+    "n": 2500,
+    "b_b_better": 43,
+    "c_a_better": 47,
+    "discordant": 90,
+    "concordant": 2410,
+    "accuracy_a": 0.9068,
+    "accuracy_b": 0.9052,
+    "delta_accuracy": -0.0016,
+    "p_value": 0.752033,
+    "test": "exact binomial on discordant pairs (McNemar)",
+    "interpretation_limit": "tests the correctness difference only; it does NOT establish that Macro-F1 differs, which needs the paired bootstrap"
+   },
+   "bootstrap_macro_f1": {
+    "delta_macro_f1": -0.0021,
+    "boot_mean": -0.0021,
+    "ci95_low": -0.0095,
+    "ci95_high": 0.005,
+    "n_boot": 2000,
+    "seed": 42,
+    "excludes_zero": false,
+    "note": "paired: the same document indices are resampled for both models in every replicate"
+   },
+   "macro_f1_a": 0.8901,
+   "macro_f1_b": 0.8905,
+   "delta_macro_f1_reported": 0.0004,
+   "note": "predictions are the per-group seed consensus (majority vote over the same seeds)"
+  },
+  {
+   "pair": "M2b vs M3c",
+   "mcnemar": {
+    "n": 2500,
+    "b_b_better": 138,
+    "c_a_better": 29,
+    "discordant": 167,
+    "concordant": 2333,
+    "accuracy_a": 0.876,
+    "accuracy_b": 0.9196,
+    "delta_accuracy": 0.0436,
+    "p_value": 0.0,
+    "test": "exact binomial on discordant pairs (McNemar)",
+    "interpretation_limit": "tests the correctness difference only; it does NOT establish that Macro-F1 differs, which needs the paired bootstrap"
+   },
+   "bootstrap_macro_f1": {
+    "delta_macro_f1": 0.0438,
+    "boot_mean": 0.0438,
+    "ci95_low": 0.0339,
+    "ci95_high": 0.0545,
+    "n_boot": 2000,
+    "seed": 42,
+    "excludes_zero": true,
+    "note": "paired: the same document indices are resampled for both models in every replicate"
+   },
+   "macro_f1_a": 0.8642,
+   "macro_f1_b": 0.906,
+   "delta_macro_f1_reported": 0.0418,
+   "note": "predictions are the per-group seed consensus (majority vote over the same seeds)"
+  },
+  {
+   "pair": "M3b vs M3c",
+   "mcnemar": {
+    "n": 2500,
+    "b_b_better": 82,
+    "c_a_better": 46,
+    "discordant": 128,
+    "concordant": 2372,
+    "accuracy_a": 0.9052,
+    "accuracy_b": 0.9196,
+    "delta_accuracy": 0.0144,
+    "p_value": 0.001862,
+    "test": "exact binomial on discordant pairs (McNemar)",
+    "interpretation_limit": "tests the correctness difference only; it does NOT establish that Macro-F1 differs, which needs the paired bootstrap"
+   },
+   "bootstrap_macro_f1": {
+    "delta_macro_f1": 0.015,
+    "boot_mean": 0.0149,
+    "ci95_low": 0.0062,
+    "ci95_high": 0.0236,
+    "n_boot": 2000,
+    "seed": 42,
+    "excludes_zero": true,
+    "note": "paired: the same document indices are resampled for both models in every replicate"
+   },
+   "macro_f1_a": 0.8905,
+   "macro_f1_b": 0.906,
+   "delta_macro_f1_reported": 0.0155,
+   "note": "predictions are the per-group seed consensus (majority vote over the same seeds)"
   }
  ],
  "curves": {},
  "matrices": {},
- "significance": [],
  "cases": [],
- "note": "phase-2 training not run yet; the seven groups and their sample counts are the frozen design, all metrics are null"
+ "note": "accuracy/Macro-F1 averaged over the recorded seeds; paired tests come from summary.json"
 };
   const deployment = {
- "available": false,
+ "model": "M2b",
+ "params": 788741,
+ "input_form": "title_lead",
+ "max_len": 128,
+ "environment": {
+  "python": "3.12.10",
+  "torch": "2.14.1+cpu",
+  "os": "windows",
+  "cpu_count_logical": 16,
+  "torch_threads": 1,
+  "device": "cpu",
+  "note": "single-thread torch.set_num_threads(1) is used for the latency rows so the numbers describe one request stream"
+ },
+ "fp32": {
+  "avg_ms": 1.2844,
+  "p50_ms": 1.2383,
+  "p95_ms": 1.6856,
+  "p99_ms": 1.8976,
+  "min_ms": 1.1075,
+  "max_ms": 2.2555,
+  "n": 200,
+  "warmup": 25,
+  "size_mb": 3.079,
+  "memory_mb": 216.8,
+  "runtime": "PyTorch CPU"
+ },
+ "throughput": {
+  "1": {
+   "avg_ms": 1.249,
+   "p50_ms": 1.1623,
+   "p95_ms": 1.6983,
+   "p99_ms": 2.0439,
+   "min_ms": 1.1131,
+   "max_ms": 2.0673,
+   "n": 60,
+   "warmup": 10,
+   "docs_per_sec": 800.6
+  },
+  "4": {
+   "avg_ms": 3.5529,
+   "p50_ms": 3.5327,
+   "p95_ms": 3.8867,
+   "p99_ms": 4.2723,
+   "min_ms": 3.3266,
+   "max_ms": 4.3417,
+   "n": 60,
+   "warmup": 10,
+   "docs_per_sec": 1125.8
+  },
+  "8": {
+   "avg_ms": 6.564,
+   "p50_ms": 6.4144,
+   "p95_ms": 7.4557,
+   "p99_ms": 7.6973,
+   "min_ms": 6.0534,
+   "max_ms": 7.9139,
+   "n": 60,
+   "warmup": 10,
+   "docs_per_sec": 1218.8
+  },
+  "16": {
+   "avg_ms": 12.9976,
+   "p50_ms": 12.7562,
+   "p95_ms": 14.6632,
+   "p99_ms": 15.5029,
+   "min_ms": 11.5133,
+   "max_ms": 15.9741,
+   "n": 60,
+   "warmup": 10,
+   "docs_per_sec": 1231.0
+  },
+  "32": {
+   "avg_ms": 29.0254,
+   "p50_ms": 28.6991,
+   "p95_ms": 33.8249,
+   "p99_ms": 35.3219,
+   "min_ms": 23.9883,
+   "max_ms": 36.1332,
+   "n": 60,
+   "warmup": 10,
+   "docs_per_sec": 1102.5
+  }
+ },
+ "onnx": {
+  "status": "ok",
+  "size_mb": 3.011,
+  "max_prob_abs_diff_vs_torch": 0.0,
+  "agrees": true,
+  "providers": [
+   "CPUExecutionProvider"
+  ],
+  "onnxruntime_version": "1.31.0",
+  "avg_ms": 0.6922,
+  "p50_ms": 0.6549,
+  "p95_ms": 0.8494,
+  "p99_ms": 0.9188,
+  "min_ms": 0.6198,
+  "max_ms": 2.4033,
+  "n": 200,
+  "warmup": 25
+ },
+ "int8": {
+  "status": "ok",
+  "scheme": "onnxruntime quantize_dynamic, QUInt8 weights",
+  "size_mb": 0.761,
+  "compression_vs_fp32": 4.04,
+  "max_prob_abs_diff_vs_torch": 0.005093,
+  "argmax_matches": true,
+  "avg_ms": 0.5637,
+  "p50_ms": 0.5239,
+  "p95_ms": 0.7595,
+  "p99_ms": 0.9787,
+  "min_ms": 0.507,
+  "max_ms": 1.5939,
+  "n": 200,
+  "warmup": 25
+ },
+ "accuracy": {
+  "subset": "first 64 test documents",
+  "accuracy": 0.8125,
+  "macro_f1": 0.2241,
+  "note": "full test-set accuracy is in results/metrics/experiments.csv; this confirms the exported checkpoint reproduces the trained model"
+ },
+ "measured_at": "2026-12-09T19:16:28",
+ "elapsed_sec": 12.7,
  "meta": {
   "split_version": "split_v1",
   "task": "easy5",
@@ -626,64 +1022,20 @@ window.NC_DEMO = (() => {
    "Entertainment"
   ],
   "seed": 42,
-  "config_sha256": "0efcae8b9effdc18",
+  "config_sha256": "32031f5d8ac6f2ad",
   "era_lexicon_version": "era_lexicon_v2",
   "data_sha256": {
-   "data\\processed\\train.jsonl": "03106230b114a8b0",
-   "data\\processed\\valid.jsonl": "ce336467693d79be",
-   "data\\processed\\extra_real.jsonl": "c9fc517a148fd5d8",
+   "data/processed/train.jsonl": "03106230b114a8b0",
+   "data/processed/valid.jsonl": "ce336467693d79be",
+   "data/processed/extra_real.jsonl": "c9fc517a148fd5d8",
    "data/transfer/transfer_texts.jsonl": "3830a8f09df0fa6f",
    "data/transfer/transfer_labels.json": "d072b3e14022a913",
-   "data\\processed\\test.jsonl": "7331cb82592bbd59"
+   "data/processed/test.jsonl": "7331cb82592bbd59"
   },
-  "generated_at": "2026-12-09T15:05:15",
+  "generated_at": "2026-12-09T19:17:26",
   "provenance_note": "every number on this endpoint is read from a file under results/ or data/manifests/; absent artefacts are reported as null, never filled in"
  },
- "model": null,
- "params": null,
- "fp32": {
-  "accuracy": null,
-  "macro_f1": null,
-  "size_mb": null,
-  "avg_ms": null,
-  "p95_ms": null,
-  "memory_mb": null
- },
- "int8": {
-  "accuracy": null,
-  "macro_f1": null,
-  "size_mb": null,
-  "avg_ms": null,
-  "p95_ms": null,
-  "memory_mb": null
- },
- "latency": {
-  "batches": [
-   1,
-   4,
-   8,
-   16,
-   32
-  ],
-  "fp32": [],
-  "int8": []
- },
- "resources": {
-  "times": [],
-  "fp32_memory": [],
-  "int8_memory": [],
-  "fp32_cpu": [],
-  "int8_cpu": []
- },
- "assets": [
-  {
-   "item": "checkpoint",
-   "file": "model.pt",
-   "size": null,
-   "status": "待测"
-  }
- ],
- "note": "phase-4 deployment measurement not run yet"
+ "available": true
 };
   return { labels, models, examples, dataset, comparison, deployment,
            home: null,
@@ -700,17 +1052,17 @@ window.NC_DEMO = (() => {
    "Entertainment"
   ],
   "seed": 42,
-  "config_sha256": "0efcae8b9effdc18",
+  "config_sha256": "32031f5d8ac6f2ad",
   "era_lexicon_version": "era_lexicon_v2",
   "data_sha256": {
-   "data\\processed\\train.jsonl": "03106230b114a8b0",
-   "data\\processed\\valid.jsonl": "ce336467693d79be",
-   "data\\processed\\extra_real.jsonl": "c9fc517a148fd5d8",
+   "data/processed/train.jsonl": "03106230b114a8b0",
+   "data/processed/valid.jsonl": "ce336467693d79be",
+   "data/processed/extra_real.jsonl": "c9fc517a148fd5d8",
    "data/transfer/transfer_texts.jsonl": "3830a8f09df0fa6f",
    "data/transfer/transfer_labels.json": "d072b3e14022a913",
-   "data\\processed\\test.jsonl": "7331cb82592bbd59"
+   "data/processed/test.jsonl": "7331cb82592bbd59"
   },
-  "generated_at": "2026-12-09T15:05:15",
+  "generated_at": "2026-12-09T19:17:26",
   "provenance_note": "every number on this endpoint is read from a file under results/ or data/manifests/; absent artefacts are reported as null, never filled in"
  },
  "run_mode": "live",
@@ -812,7 +1164,72 @@ window.NC_DEMO = (() => {
    }
   }
  },
- "formal": null,
+ "formal": {
+  "era": {
+   "n_accepted": 1000,
+   "per_class": {
+    "科技": 200,
+    "财经": 200,
+    "体育": 200,
+    "教育": 200,
+    "娱乐": 200
+   },
+   "n_screened_out": 78,
+   "n_leaked_excluded": 0,
+   "leak_threshold_chars": 60,
+   "reason_histogram": {
+    "over_class_quota": 46,
+    "template_collapse": 26,
+    "fingerprint": 5,
+    "anachronic": 1
+   },
+   "flag_histogram": {
+    "no_cue_for_declared_category": 148
+   },
+   "provenance": {
+    "mode": "era",
+    "model": "qwen3.8-flash",
+    "prompt_file": "llm/prompts/augmentation_era.txt",
+    "prompt_sha256": "2e7f7a3e1acd87c6b234a6b90f966bca0f7e6e4d0eed477a0716f3bb9a7076cf",
+    "temperature": 0.9,
+    "max_tokens": 520,
+    "n_examples_per_prompt": 4,
+    "requested": 10,
+    "returned": 10,
+    "transport_errors": 0,
+    "era_boundary_year": 2012,
+    "elapsed_sec": 46.5,
+    "client_stats": {
+     "calls": 89,
+     "cache_hits": 989,
+     "retries": 0,
+     "prompt_tokens": 61000,
+     "completion_tokens": 95391,
+     "cost_usd": 0.0663846,
+     "errors": 0,
+     "model": "qwen3.8-flash",
+     "transport": "requests",
+     "mock_mode": false,
+     "guard_active": true,
+     "cache_dir": "data\\llm_cache"
+    }
+   },
+   "client_stats": {
+    "calls": 89,
+    "cache_hits": 989,
+    "retries": 0,
+    "prompt_tokens": 61000,
+    "completion_tokens": 95391,
+    "cost_usd": 0.0663846,
+    "errors": 0,
+    "model": "qwen3.8-flash",
+    "transport": "requests",
+    "mock_mode": false,
+    "guard_active": true,
+    "cache_dir": "data\\llm_cache"
+   }
+  }
+ },
  "domain_gap": {
   "normal": {
    "auc_original": {
@@ -1021,13 +1438,13 @@ window.NC_DEMO = (() => {
  },
  "cost": {
   "available": true,
-  "calls_logged": 1960,
+  "calls_logged": 3951,
   "by_model": {
-   "qwen3.8-flash": 1710,
+   "qwen3.8-flash": 3701,
    "qwen3.8-max": 250
   },
-  "total_usd": 0.724,
-  "last": "2026-12-09T15:05:14",
+  "total_usd": 1.711,
+  "last": "2026-12-09T16:44:51",
   "note": "cache hits are not billed and are not logged as calls"
  }
 },
@@ -1044,17 +1461,17 @@ window.NC_DEMO = (() => {
    "Entertainment"
   ],
   "seed": 42,
-  "config_sha256": "0efcae8b9effdc18",
+  "config_sha256": "32031f5d8ac6f2ad",
   "era_lexicon_version": "era_lexicon_v2",
   "data_sha256": {
-   "data\\processed\\train.jsonl": "03106230b114a8b0",
-   "data\\processed\\valid.jsonl": "ce336467693d79be",
-   "data\\processed\\extra_real.jsonl": "c9fc517a148fd5d8",
+   "data/processed/train.jsonl": "03106230b114a8b0",
+   "data/processed/valid.jsonl": "ce336467693d79be",
+   "data/processed/extra_real.jsonl": "c9fc517a148fd5d8",
    "data/transfer/transfer_texts.jsonl": "3830a8f09df0fa6f",
    "data/transfer/transfer_labels.json": "d072b3e14022a913",
-   "data\\processed\\test.jsonl": "7331cb82592bbd59"
+   "data/processed/test.jsonl": "7331cb82592bbd59"
   },
-  "generated_at": "2026-12-09T15:05:15",
+  "generated_at": "2026-12-09T19:17:26",
   "provenance_note": "every number on this endpoint is read from a file under results/ or data/manifests/; absent artefacts are reported as null, never filled in"
  },
  "eval_n": 250,
