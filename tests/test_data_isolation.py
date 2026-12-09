@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
+import re
 import sys
 from pathlib import Path
 
@@ -186,6 +188,50 @@ def test_sha256sums_match_the_files_on_disk():
         checked += 1
     assert checked >= 6, checked
 
+
+def test_runlog_scrubs_every_machine_specific_path_form():
+    """Absolute paths have leaked into the public log three separate times.
+
+    Cases covered: the project root, the root as it appears inside a
+    JSON-escaped string, the home directory (which carries the account name),
+    and an arbitrary other drive prefix.
+    """
+    from utils.runlog import _scrub, ROOT as _R
+    root = str(_R)
+    cases = {
+        f"{root}\\results\\metrics\\x.csv": None,
+        f"{root}/results/x.csv": None,
+        f"{root.replace(chr(92), chr(92)*2)}\\\\x": None,
+        "C:\\Users\\someone\\AppData\\x.py": None,
+        "C:/Users/someone/x": None,
+        "D:\\other\\path": None,
+    }
+    for raw in cases:
+        out = _scrub(raw)
+        assert "Users" not in out, (raw, out)
+        assert "someone" not in out, (raw, out)
+        assert not re.match(r"^[A-Za-z]:[\\/]", out), (raw, out)
+        if root in raw:
+            assert root not in out, (raw, out)
+    # nested structures are walked
+    nested = {"a": [f"{root}\\x", {"b": "C:\\Users\\u"}]}
+    txt = json.dumps(_scrub(nested))
+    assert root not in txt and "Users" not in txt, txt
+
+
+def test_runlog_scrub_is_idempotent_and_file_safe():
+    from utils.runlog import LOG_PATH, scrub_file
+    n = scrub_file()
+    assert n > 0
+    blob = LOG_PATH.read_text(encoding="utf-8")
+    assert "cxdownload" not in blob
+    assert "Users" not in blob
+    assert not re.search(r"[A-Za-z]:[\\\\/]{1,2}", blob), \
+        re.search(r"[A-Za-z]:[\\\\/]{1,2}[^,]{0,40}", blob).group(0)
+    # running it twice must not corrupt anything
+    n2 = scrub_file()
+    assert n2 == n
+    assert LOG_PATH.read_text(encoding="utf-8") == blob
 
 def test_split_manifest_records_the_contract():
     sp = json.loads((ROOT / "data" / "manifests" /

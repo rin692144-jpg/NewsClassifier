@@ -3,33 +3,53 @@
 V3.0 s10.4 requires every step to record its command, elapsed time and any
 exception.  Scripts wrap their body in `logged_run(...)` so the record is
 written even when the step crashes.
+
+Everything is scrubbed before it is written.  This log is committed to a PUBLIC
+repository, and a dependency traceback once carried the operator's Windows
+account name out of `C:/Users/<name>/AppData/...`, so scrubbing covers the
+project root, the home directory, and any residual drive prefix.
 """
 from __future__ import annotations
 
 import json
 import platform
+import re
 import sys
 import time
 import traceback
 from datetime import datetime
+from pathlib import Path
 
 from .config import CFG, ROOT, p
 
 LOG_PATH = p(CFG["paths"]["logs"]) / "run_log.jsonl"
 
-
 _ROOT_STR = str(ROOT)
 _ROOT_ALT = _ROOT_STR.replace("\\", "/")
+_HOME = str(Path.home())
+_HOME_ALT = _HOME.replace("\\", "/")
+_HOME_ESC = _HOME.replace("\\", "\\\\")          # as it appears inside JSON
+_ROOT_ESC = _ROOT_STR.replace("\\", "\\\\")
+# one drive letter followed by one or two separators, which also catches the
+# doubled form produced when a path is embedded in an already-escaped string
+_DRIVE = re.compile(r"[A-Za-z]:[\\/]{1,2}")
+# Any account home, not just this machine's: a dependency traceback carried
+# C:/Users/<name>/AppData, and replacing only Path.home() left a colleague's or
+# a generic example's account name exposed as <local>/Users/<name>.
+_USER_HOME = re.compile(
+    r"(?:[A-Za-z]:[\\/]{1,2})?[\\/]{1,2}(?:Users|home)[\\/]{1,2}[^\\/:*?\"<>|]+")
 
 
 def _scrub(value):
-    """Rewrite machine-specific absolute paths as project-relative ones.
-
-    The run log ends up in the public repository, so it must not leak the
-    operator's local directory layout (drive letter, personal folders).
-    """
+    """Replace machine-specific paths with portable placeholders."""
     if isinstance(value, str):
-        return value.replace(_ROOT_STR, ".").replace(_ROOT_ALT, ".")
+        v = value
+        for a, b in ((_ROOT_ESC, "./"), (_ROOT_STR, "."), (_ROOT_ALT, "."),
+                     (_HOME_ESC, "~"), (_HOME, "~"), (_HOME_ALT, "~")):
+            if a:
+                v = v.replace(a, b)
+        v = _USER_HOME.sub("~", v)
+        return _DRIVE.sub("<local>/", v)
     if isinstance(value, list):
         return [_scrub(v) for v in value]
     if isinstance(value, dict):
@@ -41,6 +61,20 @@ def _record(entry: dict) -> None:
     LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
     with open(LOG_PATH, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(_scrub(entry), ensure_ascii=False) + "\n")
+
+
+def scrub_file(path=None) -> int:
+    """Rewrite an existing log in place; returns the number of records."""
+    target = Path(path) if path else LOG_PATH
+    if not target.exists():
+        return 0
+    rows = [json.loads(line) for line in
+            target.read_text(encoding="utf-8").splitlines() if line.strip()]
+    rows = [_scrub(r) for r in rows]
+    with open(target, "w", encoding="utf-8") as fh:
+        for r in rows:
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+    return len(rows)
 
 
 def logged_run(script: str, extra: dict | None = None):
@@ -70,7 +104,7 @@ def logged_run(script: str, extra: dict | None = None):
                 "extra": extra or {},
             }
             if exc_type is not None:
-                entry["error"] = f"{exc_type.__name__}: {exc}"
+                entry["error"] = f"{type(exc_type).__name__}: {exc}"
                 entry["traceback"] = "".join(
                     traceback.format_exception(exc_type, exc, tb))[-4000:]
             _record(entry)
