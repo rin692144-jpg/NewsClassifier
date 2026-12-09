@@ -200,56 +200,89 @@ def test_split_manifest_records_the_contract():
         assert d["final"] >= sum(sp["split_per_class"].values()), (c, d)
 
 
-def test_no_experiment_script_reads_transfer_labels():
-    """transfer_labels.json is M3c-only until the formal matrix runs.
+def test_only_the_accessor_knows_the_oracle_path():
+    """No pipeline file may open the oracle except via the guarded accessor.
 
-    Only CODE is inspected.  Comments and docstrings legitimately explain the
-    contract, so a plain text search would flag them; the AST walk ignores
-    them while still catching open()/read_text()/Path construction.
+    The previous version of this test grepped for the substring
+    "transfer_labels", which matched the NAME of the labelling script and its
+    own docstrings - a false positive that proved nothing about safety.  The
+    guarantee now lives in utils.dataio.load_transfer_oracle_labels, so this
+    test only has to prove nobody bypasses it.
     """
     import ast as _ast
-    offenders = []
-    targets = list((ROOT / "scripts").glob("*.py")) + \
-        list((ROOT / "training").glob("*.py")) + \
-        list((ROOT / "models").glob("*.py")) + \
-        list((ROOT / "llm").glob("*.py"))
-    for path in targets:
-        if path.name == "prepare_dataset.py":
-            continue                      # the only script allowed to write it
-        src = path.read_text(encoding="utf-8", errors="replace")
-        try:
-            tree = _ast.parse(src)
-        except SyntaxError:
-            offenders.append(f"{path.name}: unparseable")
-            continue
-        doc_nodes = set()
-        for node in _ast.walk(tree):
-            if isinstance(node, (_ast.FunctionDef, _ast.AsyncFunctionDef,
-                                 _ast.ClassDef, _ast.Module)):
-                doc = _ast.get_docstring(node)
-                if doc:
-                    for sub in _ast.walk(node):
-                        if isinstance(sub, _ast.Constant) and sub.value == doc:
-                            doc_nodes.add(id(sub))
-        used = [n for n in _ast.walk(tree)
-                if isinstance(n, _ast.Constant)
-                and isinstance(n.value, str)
-                and "transfer_labels" in n.value
-                and id(n) not in doc_nodes]
-        if used:
-            offenders.append(path.name)
-    assert not offenders, offenders
 
+    def code_strings(path):
+        """String literals that are code, excluding every docstring.
 
-def test_transfer_labels_is_not_readable_by_the_generation_pipeline():
-    """llm/ modules must not reach the isolated labels either."""
-    import ast as _ast
-    for path in (ROOT / "llm").glob("*.py"):
-        src = path.read_text(encoding="utf-8", errors="replace")
-        tree = _ast.parse(src)
+        Docstrings are matched by VALUE, not by node identity: an earlier
+        revision collected id(node) of the docstring Constant and then tested
+        membership while walking again, which silently kept the module
+        docstring in the candidate set and flagged the labelling script for
+        merely *describing* the oracle path it must not read.
+        """
+        tree = _ast.parse(path.read_text(encoding="utf-8", errors="replace"))
+        docs = set()
+        nodes = [tree] + [n for n in _ast.walk(tree)
+                          if isinstance(n, (_ast.FunctionDef,
+                                            _ast.AsyncFunctionDef,
+                                            _ast.ClassDef))]
+        for node in nodes:
+            d = _ast.get_docstring(node, clean=False)
+            if d:
+                docs.add(d)
+        out = []
         for n in _ast.walk(tree):
             if isinstance(n, _ast.Constant) and isinstance(n.value, str):
-                assert "transfer_labels" not in n.value, (path.name, n.value)
+                if n.value in docs:
+                    continue
+                out.append(n.value)
+        return out
+
+    bypass = []
+    for folder in ("scripts", "training", "models", "llm", "evaluation", "web"):
+        for path in (ROOT / folder).glob("*.py"):
+            if path.name in ("prepare_dataset.py",        # the writer
+                             "run_experiments.py"):        # sanctioned M3c site
+                continue
+            for lit in code_strings(path):
+                if "transfer_labels.json" in lit:
+                    bypass.append(f"{folder}/{path.name}: {lit[:60]}")
+    assert not bypass, bypass
+
+
+def test_oracle_accessor_refuses_every_group_but_M3c():
+    from utils.dataio import (ORACLE_ACCESS_LOG, OracleAccessError,
+                              load_transfer_oracle_labels)
+    for g in ("M0", "M1", "M2b", "M2c", "M3a", "M3b", "teacher", "", None):
+        try:
+            load_transfer_oracle_labels(ROOT, g)
+            raise AssertionError(f"accessor allowed group={g!r}")
+        except OracleAccessError:
+            pass
+    labels = load_transfer_oracle_labels(ROOT, "M3c", run_id="unit-test")
+    assert isinstance(labels, dict) and len(labels) == 1000, len(labels)
+    assert ORACLE_ACCESS_LOG[-1]["caller_group"] == "M3c"
+    assert ORACLE_ACCESS_LOG[-1]["run_id"] == "unit-test"
+
+def test_labelling_pipeline_never_imports_the_accessor():
+    """scripts/run_teacher_transfer_labels.py must not be able to read the
+    oracle at all, so the teacher labels cannot be contaminated by truth."""
+    import ast as _ast
+    path = ROOT / "scripts" / "run_teacher_transfer_labels.py"
+    tree = _ast.parse(path.read_text(encoding="utf-8"))
+    names = set()
+    for n in _ast.walk(tree):
+        if isinstance(n, _ast.ImportFrom):
+            names |= {a.name for a in n.names}
+        elif isinstance(n, _ast.Attribute):
+            names.add(n.attr)
+    assert "load_transfer_oracle_labels" not in names, sorted(names)
+    # and it must not build the oracle path out of components either
+    docs = {_ast.get_docstring(tree, clean=False)}
+    lit = [n.value for n in _ast.walk(tree)
+           if isinstance(n, _ast.Constant) and isinstance(n.value, str)
+           and n.value not in docs]
+    assert not any("transfer_labels.json" in x for x in lit), lit
 
 
 if __name__ == "__main__":

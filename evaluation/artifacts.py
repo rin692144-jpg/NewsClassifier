@@ -505,23 +505,71 @@ class Artifacts:
 
     # ---------------------------------------------------------- comparison
     def comparison(self) -> dict:
+        """Seven-group matrix, or the null-shaped "not measured" payload.
+
+        A smoke run writes the same files as a formal run.  Reading them
+        without checking would have put plumbing numbers on the experiment
+        page, so `summary.json.publishable` gates the whole panel.
+        """
+        summ = self._json("results/metrics/summary.json")
+        if summ and not summ.get("publishable", True):
+            return self._comparison_empty(
+                note="results/metrics/summary.json is marked publishable=false "
+                     "(smoke run); the panel stays at 待测")
         rows = self._csv("results/metrics/experiments.csv")
         if not rows:
-            return {"available": False, "meta": self.meta(),
-                    "results": [{"id": i, "n": n, "accuracy": None,
-                                 "macro_f1": None, "std": None, "params": None,
-                                 "runs": 0}
-                                for i, n in (("M0", 250), ("M1", 250),
-                                             ("M2b", 1250), ("M2c", 1250),
-                                             ("M3a", 2250), ("M3b", 2250),
-                                             ("M3c", 2250))],
-                    "curves": {}, "matrices": {}, "significance": [],
-                    "cases": [],
-                    "note": "phase-2 training not run yet; the seven groups and "
-                            "their sample counts are the frozen design, all "
-                            "metrics are null"}
-        # real aggregation happens once results/metrics/experiments.csv exists
-        return {"available": True, "meta": self.meta(), "rows": rows}
+            return self._comparison_empty(
+                note="phase-2 training not run yet; the seven groups and their "
+                     "sample counts are the frozen design, all metrics are null")
+        return self._comparison_from_rows(rows, summ or {})
+
+    def _comparison_empty(self, note: str) -> dict:
+        return {"available": False, "meta": self.meta(),
+                "results": [{"id": i, "n": n, "accuracy": None,
+                             "macro_f1": None, "std": None, "params": None,
+                             "runs": 0}
+                            for i, n in (("M0", 250), ("M1", 250),
+                                         ("M2b", 1250), ("M2c", 1250),
+                                         ("M3a", 2250), ("M3b", 2250),
+                                         ("M3c", 2250))],
+                "curves": {}, "matrices": {}, "significance": [],
+                "cases": [], "note": note}
+
+    def _comparison_from_rows(self, rows, summ: dict) -> dict:
+        """Aggregate experiments.csv by group, and pass the declared tests in."""
+        import collections as _C
+        by = _C.defaultdict(list)
+        for r in rows:
+            by[r["group"]].append(r)
+        out = []
+        for gid in ("M0", "M1", "M2b", "M2c", "M3a", "M3b", "M3c"):
+            rs = by.get(gid) or []
+            if not rs:
+                continue
+            f1 = [float(r["macro_f1"]) for r in rs if r.get("macro_f1")]
+            acc = [float(r["accuracy"]) for r in rs if r.get("accuracy")]
+            import statistics as _st
+            out.append({
+                "id": gid, "n": int(float(rs[0]["n_train"])),
+                "accuracy": _r(sum(acc) / len(acc)) if acc else None,
+                "macro_f1": _r(sum(f1) / len(f1)) if f1 else None,
+                "std": _r(_st.stdev(f1)) if len(f1) > 1 else 0.0,
+                "params": (int(float(rs[0]["params"]))
+                           if rs[0].get("params") not in (None, "", "None")
+                           else None),
+                "runs": len(rs),
+                "per_class_f1": {c: None for c in LABELS_EN},
+            })
+        return {"available": True, "meta": self.meta(), "results": out,
+                "seeds": summ.get("seeds"), "hyper": summ.get("hyper"),
+                "lambda_selection": summ.get("lambda_selection"),
+                "test_n": summ.get("test_n"),
+                "artefact_hashes": summ.get("artefact_hashes"),
+                "comparisons": summ.get("comparisons", []),
+                "curves": {}, "matrices": {},
+                "cases": summ.get("cases", []),
+                "note": "accuracy/Macro-F1 averaged over the recorded seeds; "
+                        "paired tests come from summary.json"}
 
     # ---------------------------------------------------------- deployment
     def deployment(self) -> dict:

@@ -21,14 +21,25 @@ from __future__ import annotations
 
 import warnings
 
+import numpy as np
+
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 _NGRAM_CACHE: dict[tuple[int, int, int], list[set[str]]] = {}
 
 
-def tokenise(text: str) -> str:
-    """jieba word segmentation, joined by single spaces (idempotent-ish)."""
+def tokenise(text) -> str:
+    """jieba word segmentation, joined by single spaces (idempotent-ish).
+
+    Raises TypeError on a sequence argument: passing a list of documents here
+    silently produced garbage features in an earlier revision, because jieba
+    received a list and the result was a string of joined tokens per document.
+    """
     import jieba
+    if isinstance(text, (list, tuple, np.ndarray)):
+        raise TypeError(
+            "tokenise() takes ONE string; use tokenise_many() for a sequence "
+            f"(got {type(text).__name__} of length {len(text)})")
     return " ".join(jieba.cut(text))
 
 

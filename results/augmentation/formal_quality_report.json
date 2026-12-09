@@ -1,0 +1,91 @@
+{
+ "generated_at": "2026-12-09T16:09:37",
+ "model": "qwen3.8-flash",
+ "seed": 42,
+ "target_per_class": 200,
+ "classes": [
+  "科技",
+  "财经",
+  "体育",
+  "教育",
+  "娱乐"
+ ],
+ "era_boundary_year": 2012,
+ "plan": {
+  "era": {
+   "accepted_target": 1000,
+   "measured_acceptance": 1.0,
+   "first_round_requests": 1100
+  }
+ },
+ "modes": {
+  "era": {
+   "n_accepted": 1000,
+   "per_class": {
+    "科技": 200,
+    "财经": 200,
+    "体育": 200,
+    "教育": 200,
+    "娱乐": 200
+   },
+   "n_screened_out": 78,
+   "n_leaked_excluded": 0,
+   "leak_threshold_chars": 60,
+   "reason_histogram": {
+    "over_class_quota": 46,
+    "template_collapse": 26,
+    "fingerprint": 5,
+    "anachronic": 1
+   },
+   "flag_histogram": {
+    "no_cue_for_declared_category": 148
+   },
+   "leak_examples": [],
+   "rounds": 3,
+   "provenance": {
+    "mode": "era",
+    "model": "qwen3.8-flash",
+    "prompt_file": "llm/prompts/augmentation_era.txt",
+    "prompt_sha256": "2e7f7a3e1acd87c6b234a6b90f966bca0f7e6e4d0eed477a0716f3bb9a7076cf",
+    "temperature": 0.9,
+    "max_tokens": 520,
+    "n_examples_per_prompt": 4,
+    "requested": 10,
+    "returned": 10,
+    "transport_errors": 0,
+    "era_boundary_year": 2012,
+    "elapsed_sec": 46.5,
+    "client_stats": {
+     "calls": 89,
+     "cache_hits": 989,
+     "retries": 0,
+     "prompt_tokens": 61000,
+     "completion_tokens": 95391,
+     "cost_usd": 0.0663846,
+     "errors": 0,
+     "model": "qwen3.8-flash",
+     "transport": "requests",
+     "mock_mode": false,
+     "guard_active": true,
+     "cache_dir": "data\\llm_cache"
+    }
+   },
+   "client_stats": {
+    "calls": 89,
+    "cache_hits": 989,
+    "retries": 0,
+    "prompt_tokens": 61000,
+    "completion_tokens": 95391,
+    "cost_usd": 0.0663846,
+    "errors": 0,
+    "model": "qwen3.8-flash",
+    "transport": "requests",
+    "mock_mode": false,
+    "guard_active": true,
+    "cache_dir": "data\\llm_cache"
+   }
+  }
+ },
+ "elapsed_sec": 359.8,
+ "note": "synthetic documents are labelled as synthetic and are never presented as historical fact; leaked candidates are excluded from training and reported, not silently dropped"
+}

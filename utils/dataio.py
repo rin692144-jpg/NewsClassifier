@@ -63,6 +63,39 @@ def read_doc(zf: zipfile.ZipFile, rec: dict) -> str:
     return raw.decode("utf-8", "ignore")
 
 
+ORACLE_ALLOWED_GROUPS = ("M3c",)
+ORACLE_ACCESS_LOG: list[dict] = []
+
+
+class OracleAccessError(RuntimeError):
+    """Raised when a run tries to read the reserved transfer ground truth."""
+
+
+def load_transfer_oracle_labels(root, caller_group: str,
+                                run_id: str = "") -> dict:
+    """The ONLY sanctioned way to read the M3c oracle labels.
+
+    V3.0 s3 reserves the transfer ground truth for experiment M3c: if the
+    teacher pipeline could see those labels, "teacher soft labels" and "true
+    labels" would no longer be comparable.  Enforcing this by grepping source
+    files was fragile (it matched the name of the labelling script itself), so
+    the guarantee now lives in the read path: any caller other than M3c raises,
+    and every successful read is recorded in ORACLE_ACCESS_LOG.
+    """
+    from pathlib import Path as _P
+    if caller_group not in ORACLE_ALLOWED_GROUPS:
+        raise OracleAccessError(
+            f"transfer ground truth is reserved for {ORACLE_ALLOWED_GROUPS}; "
+            f"refused read requested by caller_group={caller_group!r}")
+    path = _P(root) / "data" / "transfer" / "transfer_labels.json"
+    if not path.exists():
+        raise FileNotFoundError(str(path))
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    ORACLE_ACCESS_LOG.append({"caller_group": caller_group,
+                              "run_id": run_id,
+                              "n": len(payload.get("labels", {}))})
+    return payload["labels"]
+
 def iter_index(root: Path) -> Iterator[dict]:
     """Stream data/manifests/full_index.csv (836k rows, no full load)."""
     import csv

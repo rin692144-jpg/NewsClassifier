@@ -167,8 +167,11 @@ def run_textcnn(kind, classes, train, valid, ev, seed, hp, log):
     factory = char_mod if kind == "char" else word_mod
     cfg = dict(hp)
     cfg["max_len"] = int(PL["max_len"])
-    model, enc = factory.build(vocab, len(classes), cfg)
+    # seed before the network exists, otherwise weight init is unseeded and a
+    # given "seed" is not reproducible across runs
     torch.manual_seed(seed)
+    np.random.seed(seed)
+    model, enc = factory.build(vocab, len(classes), cfg)
     texts_tr = [view(r) for r in train]
     texts_va = [view(r) for r in valid]
     texts_ev = [view(r) for r in ev]

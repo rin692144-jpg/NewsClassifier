@@ -171,3 +171,23 @@ teacher:
   concurrency: 4
   entropy_warn_bits: 0.30      # near-one-hot soft labels => KD adds no information
   ece_warn: 0.05
+
+formal:
+  # V3.0 s5.2: five seeds, one shared structure, one shared budget.
+  seeds: [42, 43, 44, 45, 46]
+  smoke_seeds: [42]
+  model: char                 # the representation the pilot validated
+  # lambda is selected on the VALIDATION subset before any test evaluation,
+  # then frozen for all seeds so the test pass is a single unbiased estimate.
+  lambda_grid: [0.25, 0.5, 0.75, 1.0]
+  alpha: 0.5
+  temperature: 1.0            # no teacher logits => not temperature distillation
+  declared_pairs:             # pre-registered, not chosen after seeing p-values
+    - ["M1", "M2b"]
+    - ["M2b", "M2c"]
+    - ["M2b", "M3a"]
+    - ["M3a", "M3b"]
+    - ["M2b", "M3c"]
+    - ["M3b", "M3c"]
+  bootstrap_reps: 2000
+  bootstrap_seed: 42
