@@ -1,28 +1,33 @@
 {
  "model": "qwen3.8-flash",
- "n_requested": 5,
- "n_labelled": 5,
+ "n_requested": 1000,
+ "n_labelled": 1000,
  "n_errors": 0,
  "error_reasons": {},
  "self_consistency": 1.0,
  "label_distribution": {
-  "财经": 2,
-  "科技": 3
+  "财经": 254,
+  "科技": 140,
+  "体育": 200,
+  "娱乐": 206,
+  "教育": 200
  },
- "entropy_mean_bits": 0.8951,
- "entropy_p90_bits": 1.3849,
- "frac_near_onehot": 0.2,
- "mean_max_prob": 0.73,
- "prob_repair_counts": {},
+ "entropy_mean_bits": 0.309,
+ "entropy_p90_bits": 0.8456,
+ "frac_near_onehot": 0.604,
+ "mean_max_prob": 0.9356,
+ "prob_repair_counts": {
+  "renormalised_from": 1
+ },
  "serves": "M3a uses teacher_label; M3b uses teacher_probs; both from this single pass",
  "ground_truth_read": false,
  "client_stats": {
-  "calls": 5,
-  "cache_hits": 0,
-  "retries": 0,
-  "prompt_tokens": 1881,
-  "completion_tokens": 1994,
-  "cost_usd": 0.00147855,
+  "calls": 995,
+  "cache_hits": 5,
+  "retries": 1,
+  "prompt_tokens": 369071,
+  "completion_tokens": 264750,
+  "cost_usd": 0.21421065,
   "errors": 0,
   "model": "qwen3.8-flash",
   "transport": "requests",
@@ -30,5 +35,5 @@
   "guard_active": true,
   "cache_dir": "data\\llm_cache"
  },
- "elapsed_sec": 14.4
+ "elapsed_sec": 2080.6
 }

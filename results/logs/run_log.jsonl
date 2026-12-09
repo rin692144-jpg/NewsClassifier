@@ -156,3 +156,5 @@
 {"event": "note", "ts": "2026-12-09T16:09:37", "script": "scripts/run_formal_augmentation.py", "message": "formal augmentation complete", "accepted": {"era": 1000}, "leaked": {"era": 0}}
 {"event": "end", "ts": "2026-12-09T16:09:37", "script": "scripts/run_formal_augmentation.py", "elapsed_sec": 359.91, "status": "ok", "extra": {"modes": ["era"], "target": 200, "workers": 4, "max_rounds": 6, "leak_chars": 60, "dry_budget": false}}
 {"event": "start", "ts": "2026-12-09T16:10:10", "script": "scripts/run_teacher_transfer_labels.py", "argv": ["scripts\\run_teacher_transfer_labels.py", "--workers", "4"], "python": "3.12.10", "platform": "Windows-11-10.0.26200-SP0"}
+{"event": "note", "ts": "2026-12-09T16:44:51", "script": "scripts/run_teacher_transfer_labels.py", "message": "transfer labelling complete", "n": 1000, "errors": 0, "entropy": 0.309}
+{"event": "end", "ts": "2026-12-09T16:44:51", "script": "scripts/run_teacher_transfer_labels.py", "elapsed_sec": 2080.74, "status": "ok", "extra": {"model": "qwen3.8-flash", "workers": 4, "limit": 0}}
