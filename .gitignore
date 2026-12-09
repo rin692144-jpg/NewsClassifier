@@ -37,6 +37,12 @@ checkpoints/
 *.onnx
 *.quant
 
+# --- raw process captures (the curated evidence is results/logs/run_log.jsonl) ---
+results/logs/*.out
+results/logs/*.err
+_scratch/
+_*_report.txt
+
 # --- python ---
 __pycache__/
 *.py[cod]
