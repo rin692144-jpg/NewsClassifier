@@ -120,7 +120,7 @@ def load_teacher():
     return {r["sample_id"]: r for r in rows}
 
 
-def assemble(group: str, data, syn, teacher):
+def assemble(group: str, data, syn, teacher, seed: int = 0):
     """Return dict(texts, y, mask, probs, sources) for one group."""
     train = data["train"]
     texts = [view(r) for r in train]
@@ -211,6 +211,30 @@ def evaluate_test(net, enc, spec_test_texts, y_test, group, seed):
     return rep, pred
 
 
+def _persist_partial(mdir: Path, runs, preds_store, seeds, hp, lam_report,
+                     last_group, last_seed) -> None:
+    """Write whatever is finished so far; overwritten after every run."""
+    mdir.mkdir(parents=True, exist_ok=True)
+    pdir = mdir / "predictions"
+    pdir.mkdir(parents=True, exist_ok=True)
+    with open(mdir / "experiments_partial.csv", "w", encoding="utf-8",
+              newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["group", "seed", "n_train", "accuracy", "macro_f1",
+                    "params", "val_macro_f1", "best_epoch", "train_sec"])
+        for r in runs:
+            w.writerow([r["group"], r["seed"], r["n_train"], r["accuracy"],
+                        r["macro_f1"], r["params"], r["val_macro_f1"],
+                        r["best_epoch"], r["train_sec"]])
+    (mdir / "progress.json").write_text(json.dumps({
+        "completed_runs": len(runs), "last_group": last_group,
+        "last_seed": last_seed, "groups_done": sorted({r["group"] for r in runs}),
+        "lambda_selection": lam_report, "seeds": seeds,
+        "note": "intermediate checkpoint; the authoritative artefacts are "
+                "experiments.csv and summary.json, written at the end",
+    }, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--groups", nargs="*", default=GROUPS)
@@ -246,7 +270,7 @@ def main() -> int:
         if "M3b" in args.groups and not args.skip_lambda and not args.smoke:
             print("[2/5] selecting distillation lambda on the validation "
                   "subset (test still locked)", flush=True)
-            spec = assemble("M3b", data, syn, teacher)
+            spec = assemble("M3b", data, syn, teacher, seed=seeds[0])
             for lam in FM["lambda_grid"]:
                 h = dict(hp, distill_lambda=lam, distill_alpha=FM["alpha"],
                          distill_temperature=FM["temperature"])
@@ -270,11 +294,13 @@ def main() -> int:
         TEST_UNLOCKED = True          # selection is frozen from here on
         print("[3/5] training and evaluating on the frozen test set", flush=True)
 
+        mdir = out_path("results", "metrics", "experiments.csv").parent
+        mdir.mkdir(parents=True, exist_ok=True)
         y_test = np.array([CLASSES.index(r["category"]) for r in data["test"]])
         test_texts = [view(r) for r in data["test"]]
         runs, preds_store = [], {}
         for g in args.groups:
-            spec = assemble(g, data, syn, teacher)
+            spec = assemble(g, data, syn, teacher, seed=seeds[0])
             spec["vocab"] = vocab
             for seed in seeds:
                 st = time.time()
@@ -305,6 +331,10 @@ def main() -> int:
                     hist = res["history"]
                 runs.append(rep)
                 preds_store[f"{g}@{seed}"] = [int(v) for v in pred]
+                # Persist incrementally: an exception in a later group must not
+                # discard hours of completed training.
+                _persist_partial(mdir, runs, preds_store, seeds, hp,
+                                 lam_report, g, seed)
                 noise = selection_noise(hist) if hist else {}
                 print(f"      {g:<4s} seed={seed} n={rep['n_train']:>5d} "
                       f"acc={rep['accuracy']:.4f} macroF1={rep['macro_f1']:.4f} "
