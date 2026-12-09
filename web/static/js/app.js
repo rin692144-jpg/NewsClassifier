@@ -53,7 +53,7 @@ const pageMeta={
  index:["研究概览","Research overview","低资源中文新闻短文本分类研究的目标、任务设定、实验设计与后端就绪状态。","news"],
  classify:["实时新闻分类","Real-time classification","使用轻量化学生模型，对中文新闻短文本进行主题分类与概率预测。","bolt"],
  dataset:["数据探索与诊断","Exploratory data analysis","探索语料结构、任务难度与分布风险，追踪数据质量。","bars"],
- comparison:["实验结果对比","Controlled experiments","七组受控实验，比较数据增强、教师监督与真实标签参考。","flask"],
+ comparison:["实验结果对比","Controlled experiments","九组受控实验（含探索性等量对照），比较数据增强、教师监督与真实标签参考。","flask"],
  deployment:["轻量化部署评估","Edge deployment","面向普通个人计算机 CPU 的精度、存储、延迟与资源开销评估。","layers"]
 };
 let mode="demo";
@@ -83,7 +83,7 @@ function shell(){
  <aside class="sidebar"><a class="brand" href="index.html"><span class="logo">${ico("news")}</span><span><strong>NewsClassifier</strong><small>Research Studio</small></span></a><div class="nav-label">WORKSPACE</div><nav class="nav" aria-label="页面导航">${nav}</nav>${sideArt}<div class="side-foot"><span><i class="dot"></i>Frontend preview</span><span>V3.0</span></div></aside>
  <div class="workspace"><header class="topbar"><div class="top-title">Low-resource Chinese News Classification Research Platform</div><div class="top-actions"><div class="mode-switch" aria-label="数据模式"><button id="demo-mode" aria-pressed="${isDemo()}">演示模式</button><button id="live-mode" aria-pressed="${!isDemo()}">真实接口</button></div><span class="status ${isDemo()?"":"pending"}"><i></i>${isDemo()?"DEMO · 演示数据":"API · 真实模式"}</span></div></header>
  <main class="main" id="main"><div class="page-head"><div class="page-title"><div class="hero-icon">${ico(m[3])}</div><div><div class="eyebrow">${m[1]}</div><h1>${m[0]}</h1><p>${m[2]}</p></div></div><span class="page-num">0${Object.keys(pageMeta).indexOf(page)+1} / 04</span></div>
- <div class="banner" role="note">${ico("info")}<span>${isDemo()?'<strong>演示模式：</strong> 数据诊断页展示的是已实测的语料与定标统计；实验对比与部署评估尚无产物，全部显示待测；分类页的预测为界面规则模拟，不是模型输出。':'<strong>真实接口模式：</strong> 仅展示本地后端返回的数据；缺失或未连接时保持待测。'}</span><span class="right">${isDemo()?"DESIGN PREVIEW / NOT MEASURED":"LOCAL API / NO MOCK FALLBACK"}</span></div>
+ <div class="banner" role="note">${ico("info")}<span>${isDemo()?'<strong>演示模式：</strong> 各页面渲染的是本地后端实测产物快照（由 refresh_fixtures.py 从 results/ 生成）；分类页离线为规则模拟，接后端后为真实模型推理。':'<strong>真实接口模式：</strong> 仅展示本地后端返回的数据；缺失或未连接时保持待测。'}</span><span class="right">${isDemo()?"MEASURED SNAPSHOT · FROM results/":"LOCAL API / NO MOCK FALLBACK"}</span></div>
  <div id="content"></div><footer class="footer"><span>NewsClassifier © Research workspace · 课程综合实验</span><span>HTML + CSS + JavaScript · ${isDemo()?"Frontend demo":"Local API"}</span></footer></main></div></div><div class="toast" role="status" id="toast" hidden></div>`;
  $("#demo-mode").onclick=()=>setMode("demo");$("#live-mode").onclick=()=>setMode("live");
 }
@@ -310,7 +310,7 @@ function renderComparison(d,error=""){
  el.innerHTML=(error?busyMessage(error):"")+kpis([
  ["Best Macro-F1",fmt(bf?.macro_f1,3),bf?`${bf.id} · ${isDemo()?"演示":"正式结果"}`:"等待正式评价","trophy","violet"],
  ["Best Accuracy",percent(ba?.accuracy),ba?`${ba.id} · ${isDemo()?"演示":"正式结果"}`:"等待正式评价","target","blue"],
- ["Completed Runs",integer(runs),"计划 30 次学生训练 + M0","layers","teal"],
+ ["Completed Runs",integer(runs),"8 组 × 5 种子学生训练 + M0","layers","teal"],
  ["Seeds / TextCNN","5","正式实验计划 · 非完成数","seed","rose"]
  ])+`<div class="grid two">
  ${card("整体性能对比","bars",chartSVG(joined.map(m=>m.id),[{name:"Accuracy",values:joined.map(m=>m.accuracy)},{name:"Macro-F1",values:joined.map(m=>m.macro_f1)}],{kind:"bar",max:1,percent:true,ylabel:"Score (%)",xlabel:"Experiment ID",height:244})+`<p class="caption">七组实验共用独立测试集；柱状图从 0 起始，避免夸大差异。</p>`,`<span class="mini">Overall Performance</span>`)}
@@ -319,9 +319,9 @@ function renderComparison(d,error=""){
  ${card("训练曲线","line",`<div id="curve-area"></div>`,choose("curve-model",modelChoices.map(m=>[m.id,m.id]),curveModel),"Training Curves")}
  ${card("混淆矩阵","grid",`<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:13px"><span class="mini">True ↓ · Predicted →</span>${seg([["rate","按行比例"],["count","样本数"]],matrixMode,"matrix-mode")}</div><div id="matrix-area"></div><p class="caption">矩阵按真实类别为行、预测类别为列。比例视图按行归一化。</p>`,choose("matrix-model",D.models.map(m=>[m.id,m.id]),matrixModel),"Confusion Matrix")}
  </div><div class="grid wide-left">
- ${card("显著性检验","scale",table(["Pair","McNemar p","Δ Macro-F1","说明"],signs.map(s=>[esc(s.pair),num(s.p)?(s.p<.001?"< 0.001":fmt(s.p,3)):"—",num(s.delta_f1)?`${s.delta_f1>=0?"+":""}${fmt(s.delta_f1*100,2)} pp`:"—",{wrap:true,html:esc(s.note||"")}]))+`<p class="caption">McNemar 检验基于同一批测试样本的配对正确性；Macro-F1 差异需另行估计不确定性，不能由此 p 值直接推断。</p>`,`<span class="mini">Paired tests</span>`)}
+ ${card("显著性检验","scale",table(["Pair","McNemar p","Δ Macro-F1","说明"],signs.map(s=>[(s.kind==="exploratory"?"⟲ ":"")+esc(s.pair),num(s.p)?(s.p<.001?"< 0.001":fmt(s.p,3)):"—",num(s.delta_f1)?`${s.delta_f1>=0?"+":""}${fmt(s.delta_f1*100,2)} pp`:"—",{wrap:true,html:esc(s.note||"")}]))+`<p class="caption">McNemar 检验基于同一批测试样本的配对正确性；Macro-F1 差异需另行估计不确定性，不能由此 p 值直接推断。</p>`,`<span class="mini">Paired tests</span>`)}
  ${card("研究问题与对照","info",notes(["RQ1：M1 vs M2b 衡量合成增强；M2b vs M2c 比较等量真实数据。","RQ2：M2b vs M3a 比较自动标注；M3a vs M3b 比较软、硬教师监督。","M3c 是相同迁移文本的真实标签参考，不是理论性能上限。"]))}
- </div><div class="grid">
+ </div><div class="grid two" id="evidence-block"></div><div class="grid">
  ${card("典型预测案例","target",`<div id="case-table"></div><p class="caption">正式页面应展示来自已批准展示的数据样例；测试集样例仅在最终评估结束后用于误差分析。</p>`,seg([["all","全部"],["wrong","错误"],["correct","正确"]],caseFilter,"case-filter"))}
  </div>`;
  function updateTable(){
@@ -331,7 +331,7 @@ function renderComparison(d,error=""){
  function updateCurve(){
   const list=Array.isArray(curves[curveModel])?curves[curveModel]:[];
   const xs=list.map(r=>r.epoch);
-  $("#curve-area").innerHTML=chartSVG(xs,[{name:"Train Loss",values:list.map(r=>r.train_loss)},{name:"Validation Loss",values:list.map(r=>r.val_loss)}],{height:164,ylabel:"Loss",xlabel:"Epoch"})+`<div class="rule"></div>`+chartSVG(xs,[{name:"Validation F1",values:list.map(r=>r.val_f1)}],{max:1,percent:true,height:156,ylabel:"Macro-F1",xlabel:"Epoch"});
+  $("#curve-area").innerHTML=chartSVG(xs,[{name:"Train Loss",values:list.map(r=>r.train_loss)},],{height:164,ylabel:"Loss",xlabel:"Epoch"})+`<div class="rule"></div>`+chartSVG(xs,[{name:"Validation F1",values:list.map(r=>r.val_f1)}],{max:1,percent:true,height:156,ylabel:"Macro-F1",xlabel:"Epoch"});
  }
  function updateMatrix(){
   const counts=matrices[matrixModel];
@@ -347,6 +347,35 @@ function renderComparison(d,error=""){
  $("#matrix-mode").onclick=e=>{const b=e.target.closest("button");if(!b)return;matrixMode=b.dataset.value;$$("button",$("#matrix-mode")).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));updateMatrix()};
  $("#case-filter").onclick=e=>{const b=e.target.closest("button");if(!b)return;caseFilter=b.dataset.value;$$("button",$("#case-filter")).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));updateCases()};
  $("#export-results").onclick=()=>saveCSV(`experiments_${mode}.csv`,[["data_mode","model","samples","accuracy","macro_f1","std_f1","params","runs"],...rows.map(r=>[mode,r.id,r.n,r.accuracy,r.macro_f1,r.std,r.params,r.runs])]);
+ function augHtml(){
+   const aug=D.augmentation||{}, f=aug.formal||{}, era=f.era||{}, nm=f.normal||{};
+   if(!aug.available||!era.n_accepted)return empty("等待增强质量报告","results/augmentation/ 尚无正式产物。");
+   const top=h=>Object.entries(h||{}).sort((a,b)=>b[1]-a[1]);
+   const pc=o=>{const v=Object.values(o||{});return v.length?(Math.min(...v)===Math.max(...v)?`${Math.min(...v)}×${v.length}`:`${Math.min(...v)}–${Math.max(...v)}`):"—"};
+   const seen=[...new Set([...top(era.reason_histogram).slice(0,5).map(x=>x[0]),...top(nm.reason_histogram).slice(0,5).map(x=>x[0])])].slice(0,6);
+   return table(["指标","era 年代受控","normal 普通"],[
+     ["采纳样本",integer(era.n_accepted),integer(nm.n_accepted)],
+     ["每类条数",pc(era.per_class),pc(nm.per_class)],
+     ["质量筛查剔除",integer(era.n_screened_out),integer(nm.n_screened_out)],
+     ["测试集泄漏排除",integer(era.n_leaked_excluded),integer(nm.n_leaked_excluded)]])+
+    `<div class="rule"></div><div class="mini bold" style="margin:8px 0">拒绝原因（前 6）</div>`+
+    table(["原因","era","normal"],seen.map(r=>[r,integer((era.reason_histogram||{})[r]||0),integer((nm.reason_histogram||{})[r]||0)]))+
+    `<p class="caption">era 策略把时乱序词拒绝从 103 压到 1、模板坍缩从 122 降到 23；但下游 M2b 相对 M1 仅 +0.16pp（p=0.825）：质量门控生效不等于增益生效。</p>`;
+ }
+ function teacherHtml(){
+   const te=D.teacher||{}, tr=te.transfer_labels||{};
+   if(!te.available)return empty("等待教师评估","尚无教师在验证集上的评估产物。");
+   const models=te.models||[], sel=te.selected;
+   let h=table(["教师模型","Accuracy","Macro-F1","熵 (bits)","近one-hot","ECE","说明"],
+     models.map(m=>[m.model+(m.model===sel?" ✓":""),fmt(m.accuracy,3),fmt(m.macro_f1,3),fmt(m.entropy_mean_bits,3),percent(m.frac_near_onehot,1),fmt(m.ece,3),m.model===sel?"选定（更准且更便宜）":"备选"]));
+   if(tr.n_labelled)h+=`<div class="rule"></div><div class="mini bold" style="margin:8px 0">迁移集自动标注（${integer(tr.n_labelled)} 条 · ${tr.model||""}）</div>`+
+     hbars(Object.entries(tr.label_distribution||{}).map(([k,v])=>({label:k,value:v})),0,integer)+
+     `<p class="caption">平均熵 ${fmt(tr.entropy_mean_bits,3)} bits、近 one-hot ${percent(tr.frac_near_onehot,1)}、自一致性 ${fmt(tr.self_consistency,3)}。软标签与硬伪标签信息量接近，与 M3a≈M3b（p=0.752）相互印证。</p>`;
+   if(te.ceiling_note)h+=`<p class="caption">${te.ceiling_note}</p>`;
+   return h;
+ }
+ const eb=$("#evidence-block");
+ if(eb)eb.innerHTML=card("LLM 数据增强质量（正式生成 · 双策略对照）","seed",augHtml(),`<span class="mini">Augmentation QA</span>`)+card("教师能力与迁移集自动标注","gauge",teacherHtml(),`<span class="mini">Teacher</span>`);
  updateTable();updateCurve();updateMatrix();updateCases();
 }
 
@@ -387,6 +416,8 @@ async function renderHome(){
   "RQ3 如何在分类精度、模型体积与 CPU 推理开销之间取得合理权衡？"];
  const groups=[["M0","TF-IDF + LinearSVC","250 真实","真实硬标签","传统参考基线"],
   ["M1","字级 TextCNN","250 真实","真实硬标签","小样本学生基线"],
+  ["M2a","字级 TextCNN","250 真实 + 655 普通合成","硬标签","年代控制增益消融（探索）"],
+  ["M2b_eq","字级 TextCNN","250 真实 + 655 年代抽样","硬标签","等量年代抽样对照（探索）"],
   ["M2b","字级 TextCNN","250 真实 + 1,000 年代感知合成","硬标签","合成数据增强效果"],
   ["M2c","字级 TextCNN","250 真实 + 1,000 额外真实","真实硬标签","等量真实数据对照"],
   ["M3a","字级 TextCNN","M2b + 1,000 独立迁移样本","硬标签 + 教师硬伪标签","教师自动标注收益"],
@@ -396,7 +427,7 @@ async function renderHome(){
   ["任务","五分类","科技 / 财经 / 体育 / 教育 / 娱乐","news","violet"],
   ["输入","标题 + 首句","清洗后的短文本输入","layers","blue"],
   ["低资源设定","50 / 类","共 250 条真实训练样本","target","teal"],
-  ["受控实验","7 组","含等量真实与 Oracle 两组对照","flask","amber"]
+  ["受控实验","9 组","含等量真实、Oracle 与两组探索性对照","flask","amber"]
  ])+card("研究问题","info",notes(rqs))+
   card("任务与数据设定","bars",table(["项目","设定"],[
    ["类别集合","原五类（科技 / 财经 / 体育 / 教育 / 娱乐）"],
@@ -407,7 +438,7 @@ async function renderHome(){
    ["年代边界","由语料年份分布导出"],
    ["测试集隔离","与全部开发侧样本 id 不相交，并记录 SHA-256"]
   ]))+
-  card("七组受控实验","flask",table(["编号","模型","训练数据","监督信号","研究目的"],
+  card("九组受控实验","flask",table(["编号","模型","训练数据","监督信号","研究目的"],
    groups.map(r=>[tag(r[0]),r[1],r[2],r[3],r[4]])),
    `<span class="mini">任务书三组主线：M1 → M2b → M3b</span>`)+
   card("后端就绪状态","code",`<div id="health">${empty("正在检测本地后端…","")}</div>`);
@@ -437,6 +468,7 @@ async function render(){
  renderer(null,"正在读取本地实验数据接口…");
  try{
   const data=await request("/"+page);
+  if(page==="comparison"){try{const [a,t]=await Promise.all([request("/augmentation"),request("/teacher")]);D.augmentation=a;D.teacher=t}catch{}}
   if(token===generation&&!isDemo())renderer(data);
  }catch(e){
   if(token===generation&&!isDemo())renderer(null,`未取得真实数据：${e.message||"请检查后端"}。当前保留待测，不回退为演示数据。`);

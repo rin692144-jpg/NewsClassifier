@@ -191,3 +191,12 @@ formal:
     - ["M3b", "M3c"]
   bootstrap_reps: 2000
   bootstrap_seed: 42
+  # M3b lambda was validation-selected as 0.75 on 2026-12-09.  --skip-lambda
+  # must NOT fall back to the last grid entry (1.0) - this is the frozen value.
+  frozen_lambda: 0.75
+  # Added after the pre-registration to close the era-vs-normal gap.
+  # These are exploratory, labelled as such in summary.json and the report.
+  exploratory_pairs:
+    - ["M1", "M2a"]
+    - ["M2a", "M2b_eq"]
+    - ["M2b_eq", "M2b"]

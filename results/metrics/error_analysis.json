@@ -11,6 +11,16 @@
   "M1_seed44",
   "M1_seed45",
   "M1_seed46",
+  "M2a_seed42",
+  "M2a_seed43",
+  "M2a_seed44",
+  "M2a_seed45",
+  "M2a_seed46",
+  "M2b_eq_seed42",
+  "M2b_eq_seed43",
+  "M2b_eq_seed44",
+  "M2b_eq_seed45",
+  "M2b_eq_seed46",
   "M2b_seed42",
   "M2b_seed43",
   "M2b_seed44",
@@ -356,6 +366,326 @@
     "Sports": 0.886,
     "Education": 0.866,
     "Entertainment": 0.824
+   }
+  },
+  "M2a_seed42": {
+   "accuracy": 0.8652,
+   "macro_f1": 0.8649,
+   "per_class_f1": {
+    "Technology": 0.7925,
+    "Finance": 0.8686,
+    "Sports": 0.9057,
+    "Education": 0.9056,
+    "Entertainment": 0.8524
+   },
+   "recall_counts": {
+    "Technology": 378,
+    "Finance": 466,
+    "Sports": 437,
+    "Education": 446,
+    "Entertainment": 436
+   },
+   "class_support": {
+    "Technology": 500,
+    "Finance": 500,
+    "Sports": 500,
+    "Education": 500,
+    "Entertainment": 500
+   },
+   "recall": {
+    "Technology": 0.756,
+    "Finance": 0.932,
+    "Sports": 0.874,
+    "Education": 0.892,
+    "Entertainment": 0.872
+   }
+  },
+  "M2a_seed43": {
+   "accuracy": 0.8504,
+   "macro_f1": 0.8502,
+   "per_class_f1": {
+    "Technology": 0.7695,
+    "Finance": 0.8763,
+    "Sports": 0.8786,
+    "Education": 0.8905,
+    "Entertainment": 0.8361
+   },
+   "recall_counts": {
+    "Technology": 379,
+    "Finance": 457,
+    "Sports": 438,
+    "Education": 431,
+    "Entertainment": 421
+   },
+   "class_support": {
+    "Technology": 500,
+    "Finance": 500,
+    "Sports": 500,
+    "Education": 500,
+    "Entertainment": 500
+   },
+   "recall": {
+    "Technology": 0.758,
+    "Finance": 0.914,
+    "Sports": 0.876,
+    "Education": 0.862,
+    "Entertainment": 0.842
+   }
+  },
+  "M2a_seed44": {
+   "accuracy": 0.8548,
+   "macro_f1": 0.8538,
+   "per_class_f1": {
+    "Technology": 0.7706,
+    "Finance": 0.8642,
+    "Sports": 0.908,
+    "Education": 0.9,
+    "Entertainment": 0.8261
+   },
+   "recall_counts": {
+    "Technology": 346,
+    "Finance": 452,
+    "Sports": 449,
+    "Education": 441,
+    "Entertainment": 449
+   },
+   "class_support": {
+    "Technology": 500,
+    "Finance": 500,
+    "Sports": 500,
+    "Education": 500,
+    "Entertainment": 500
+   },
+   "recall": {
+    "Technology": 0.692,
+    "Finance": 0.904,
+    "Sports": 0.898,
+    "Education": 0.882,
+    "Entertainment": 0.898
+   }
+  },
+  "M2a_seed45": {
+   "accuracy": 0.8488,
+   "macro_f1": 0.8488,
+   "per_class_f1": {
+    "Technology": 0.776,
+    "Finance": 0.8633,
+    "Sports": 0.8829,
+    "Education": 0.901,
+    "Entertainment": 0.8208
+   },
+   "recall_counts": {
+    "Technology": 395,
+    "Finance": 458,
+    "Sports": 445,
+    "Education": 437,
+    "Entertainment": 387
+   },
+   "class_support": {
+    "Technology": 500,
+    "Finance": 500,
+    "Sports": 500,
+    "Education": 500,
+    "Entertainment": 500
+   },
+   "recall": {
+    "Technology": 0.79,
+    "Finance": 0.916,
+    "Sports": 0.89,
+    "Education": 0.874,
+    "Entertainment": 0.774
+   }
+  },
+  "M2a_seed46": {
+   "accuracy": 0.8552,
+   "macro_f1": 0.8545,
+   "per_class_f1": {
+    "Technology": 0.7747,
+    "Finance": 0.8612,
+    "Sports": 0.9032,
+    "Education": 0.8862,
+    "Entertainment": 0.8469
+   },
+   "recall_counts": {
+    "Technology": 368,
+    "Finance": 456,
+    "Sports": 448,
+    "Education": 440,
+    "Entertainment": 426
+   },
+   "class_support": {
+    "Technology": 500,
+    "Finance": 500,
+    "Sports": 500,
+    "Education": 500,
+    "Entertainment": 500
+   },
+   "recall": {
+    "Technology": 0.736,
+    "Finance": 0.912,
+    "Sports": 0.896,
+    "Education": 0.88,
+    "Entertainment": 0.852
+   }
+  },
+  "M2b_eq_seed42": {
+   "accuracy": 0.8632,
+   "macro_f1": 0.8631,
+   "per_class_f1": {
+    "Technology": 0.8069,
+    "Finance": 0.8876,
+    "Sports": 0.8837,
+    "Education": 0.8974,
+    "Entertainment": 0.84
+   },
+   "recall_counts": {
+    "Technology": 399,
+    "Finance": 450,
+    "Sports": 456,
+    "Education": 433,
+    "Entertainment": 420
+   },
+   "class_support": {
+    "Technology": 500,
+    "Finance": 500,
+    "Sports": 500,
+    "Education": 500,
+    "Entertainment": 500
+   },
+   "recall": {
+    "Technology": 0.798,
+    "Finance": 0.9,
+    "Sports": 0.912,
+    "Education": 0.866,
+    "Entertainment": 0.84
+   }
+  },
+  "M2b_eq_seed43": {
+   "accuracy": 0.87,
+   "macro_f1": 0.8702,
+   "per_class_f1": {
+    "Technology": 0.8253,
+    "Finance": 0.8871,
+    "Sports": 0.8937,
+    "Education": 0.898,
+    "Entertainment": 0.8471
+   },
+   "recall_counts": {
+    "Technology": 411,
+    "Finance": 452,
+    "Sports": 437,
+    "Education": 440,
+    "Entertainment": 435
+   },
+   "class_support": {
+    "Technology": 500,
+    "Finance": 500,
+    "Sports": 500,
+    "Education": 500,
+    "Entertainment": 500
+   },
+   "recall": {
+    "Technology": 0.822,
+    "Finance": 0.904,
+    "Sports": 0.874,
+    "Education": 0.88,
+    "Entertainment": 0.87
+   }
+  },
+  "M2b_eq_seed44": {
+   "accuracy": 0.8644,
+   "macro_f1": 0.8653,
+   "per_class_f1": {
+    "Technology": 0.803,
+    "Finance": 0.888,
+    "Sports": 0.8985,
+    "Education": 0.8992,
+    "Entertainment": 0.838
+   },
+   "recall_counts": {
+    "Technology": 422,
+    "Finance": 436,
+    "Sports": 447,
+    "Education": 437,
+    "Entertainment": 419
+   },
+   "class_support": {
+    "Technology": 500,
+    "Finance": 500,
+    "Sports": 500,
+    "Education": 500,
+    "Entertainment": 500
+   },
+   "recall": {
+    "Technology": 0.844,
+    "Finance": 0.872,
+    "Sports": 0.894,
+    "Education": 0.874,
+    "Entertainment": 0.838
+   }
+  },
+  "M2b_eq_seed45": {
+   "accuracy": 0.8632,
+   "macro_f1": 0.8636,
+   "per_class_f1": {
+    "Technology": 0.8138,
+    "Finance": 0.8889,
+    "Sports": 0.8887,
+    "Education": 0.8817,
+    "Entertainment": 0.8448
+   },
+   "recall_counts": {
+    "Technology": 424,
+    "Finance": 444,
+    "Sports": 443,
+    "Education": 436,
+    "Entertainment": 411
+   },
+   "class_support": {
+    "Technology": 500,
+    "Finance": 500,
+    "Sports": 500,
+    "Education": 500,
+    "Entertainment": 500
+   },
+   "recall": {
+    "Technology": 0.848,
+    "Finance": 0.888,
+    "Sports": 0.886,
+    "Education": 0.872,
+    "Entertainment": 0.822
+   }
+  },
+  "M2b_eq_seed46": {
+   "accuracy": 0.8652,
+   "macro_f1": 0.8643,
+   "per_class_f1": {
+    "Technology": 0.8114,
+    "Finance": 0.8847,
+    "Sports": 0.895,
+    "Education": 0.8957,
+    "Entertainment": 0.8349
+   },
+   "recall_counts": {
+    "Technology": 370,
+    "Finance": 464,
+    "Sports": 456,
+    "Education": 438,
+    "Entertainment": 435
+   },
+   "class_support": {
+    "Technology": 500,
+    "Finance": 500,
+    "Sports": 500,
+    "Education": 500,
+    "Entertainment": 500
+   },
+   "recall": {
+    "Technology": 0.74,
+    "Finance": 0.928,
+    "Sports": 0.912,
+    "Education": 0.876,
+    "Entertainment": 0.87
    }
   },
   "M2b_seed42": {
@@ -1161,13 +1491,6 @@
  },
  "cases": [
   {
-   "text": "性能全方位提升 佳能G12新低价3550元 在外形设计方面,无论是在三维体积还是整体设计上G12都和G11保持了高度的一致,同为112.1×76.2×48.3mm和401g。",
-   "truth": "Technology",
-   "predicted": "Technology",
-   "model": "M3c_seed44",
-   "note": "correct, high cross-model agreement (1.00)"
-  },
-  {
    "text": "电商频建仓 解决爆仓问题 其是临近春节,各大B2C网站都出现不同程度爆仓、顾客投诉不止的现象,很多消费者反映电商重销售轻服务。",
    "truth": "Technology",
    "predicted": "Technology",
@@ -1182,25 +1505,32 @@
    "note": "correct, high cross-model agreement (1.00)"
   },
   {
+   "text": "大同松下 24mm广角LX5GK优惠价仅3250元 如需获得更多专业信息,请加入大同电脑网网友交流QQ群:1840492",
+   "truth": "Technology",
+   "predicted": "Technology",
+   "model": "M3c_seed44",
+   "note": "correct, high cross-model agreement (1.00)"
+  },
+  {
    "text": "500万像素 三星i7500U通信展体验评测 亚洲最大的通信展——“2009年中国国际信息通信展览会”已于9月16至20日在中国国际展览中心(新馆)拉开帷幕。",
    "truth": "Technology",
    "predicted": "Entertainment",
    "model": "M3c_seed44",
-   "note": "wrong, Entertainment predicted; cross-model agreement 0.91 - models disagree, so this is a genuine generalisation error"
+   "note": "wrong, Entertainment predicted; cross-model agreement 0.93 - models disagree, so this is a genuine generalisation error"
   },
   {
    "text": "卓越亚马逊进军母婴和食品市场 下午消息,卓越亚马逊宣布正式上线母婴店和食品店,意味着卓越亚马逊正式在上述两个领域发力。",
    "truth": "Technology",
    "predicted": "Finance",
    "model": "M3c_seed44",
-   "note": "wrong, Finance predicted; cross-model agreement 0.80 - models disagree, so this is a genuine generalisation error"
+   "note": "wrong, Finance predicted; cross-model agreement 0.78 - models disagree, so this is a genuine generalisation error"
   },
   {
    "text": "奚国华指出发展信息通信业五大要素 APEC召开第43次电信工作组会议 布轩 本报讯 3月30日,亚太经济合作组织(APEC)第43次电信工作组会议在浙江杭州开幕。",
    "truth": "Technology",
    "predicted": "Entertainment",
    "model": "M3c_seed44",
-   "note": "wrong, Entertainment predicted; cross-model agreement 0.77 - models disagree, so this is a genuine generalisation error"
+   "note": "wrong, Entertainment predicted; cross-model agreement 0.78 - models disagree, so this is a genuine generalisation error"
   },
   {
    "text": "利空渐消化 商品市场多反弹 中国央行上调存款准备金率的利空正在被市场消化,1月14日国内商品期货普遍出现技术性反弹,其中化工和有色金属类品种涨幅居前。",
@@ -1228,21 +1558,21 @@
    "truth": "Finance",
    "predicted": "Sports",
    "model": "M3c_seed44",
-   "note": "wrong, Sports predicted; cross-model agreement 0.83 - models disagree, so this is a genuine generalisation error"
+   "note": "wrong, Sports predicted; cross-model agreement 0.87 - models disagree, so this is a genuine generalisation error"
   },
   {
    "text": "备战六板块激辩7月行情 基金乐观情绪有望延续 火红的7月,唱红歌,看红色电影成为一种流行趋势。",
    "truth": "Finance",
    "predicted": "Entertainment",
    "model": "M3c_seed44",
-   "note": "wrong, Entertainment predicted; cross-model agreement 0.71 - models disagree, so this is a genuine generalisation error"
+   "note": "wrong, Entertainment predicted; cross-model agreement 0.78 - models disagree, so this is a genuine generalisation error"
   },
   {
    "text": "私人银行新引擎:中国百万美元家庭跃全球第三 波士顿咨询公司最新报告:2008年全球百万美元资产家庭数量从1100万户降至900万户,幅度17.8% 波士顿咨询公司(BCG)11月19日发布了其第九份全球财富报告。",
    "truth": "Finance",
    "predicted": "Technology",
    "model": "M3c_seed44",
-   "note": "wrong, Technology predicted; cross-model agreement 0.57 - models disagree, so this is a genuine generalisation error"
+   "note": "wrong, Technology predicted; cross-model agreement 0.60 - models disagree, so this is a genuine generalisation error"
   },
   {
    "text": "意媒体称国米仍是赛季最佳球队 历史暗示蓝黑军可夺冠 联赛还剩5轮,三强争冠形势已定,罗马领先1分,一部分国际米兰球迷已经有点担心球队丢掉联赛冠军了,这让拉涅利的球队自然成了联赛冠军的首选。",
@@ -1270,21 +1600,21 @@
    "truth": "Sports",
    "predicted": "Entertainment",
    "model": "M3c_seed44",
-   "note": "wrong, Entertainment predicted; cross-model agreement 0.83 - models disagree, so this is a genuine generalisation error"
+   "note": "wrong, Entertainment predicted; cross-model agreement 0.78 - models disagree, so this is a genuine generalisation error"
   },
   {
    "text": "伍兹重登上海展亲民作风 对球迷满脸堆笑不吝签名 ”伍兹。",
    "truth": "Sports",
    "predicted": "Entertainment",
    "model": "M3c_seed44",
-   "note": "wrong, Entertainment predicted; cross-model agreement 0.74 - models disagree, so this is a genuine generalisation error"
+   "note": "wrong, Entertainment predicted; cross-model agreement 0.78 - models disagree, so this is a genuine generalisation error"
   },
   {
-   "text": "刘翔北京时间今晚动手术 难度不大约持续一个小时 刘翔在北京时间昨日晚间抵达美国之后,很快就赶往赫尔曼纪念医院进行了身体检查,结果检查结果一切正常,手术时间也敲定为休斯顿当地时间12月5日上午7点30分(北京时间12月5日21点30)。",
+   "text": "郝洪军:公布线索不担心个人安全 为何三年后出手 晚21时18分26秒,一篇名为《我们所掌握的涉嫌操纵比赛的重要线索》悄然登上资深体育记者郝洪军的博客,24日《辽沈晚报》以整版呼应这篇博文,全国体坛因此震颤。",
    "truth": "Sports",
    "predicted": "Entertainment",
    "model": "M3c_seed44",
-   "note": "wrong, Entertainment predicted; cross-model agreement 0.60 - models disagree, so this is a genuine generalisation error"
+   "note": "wrong, Entertainment predicted; cross-model agreement 0.69 - models disagree, so this is a genuine generalisation error"
   },
   {
    "text": "华北水利水电学院09考研初试成绩可查 新浪教育讯  华北水利水电学院09考研初试成绩可查。",
@@ -1312,21 +1642,21 @@
    "truth": "Education",
    "predicted": "Technology",
    "model": "M3c_seed44",
-   "note": "wrong, Technology predicted; cross-model agreement 0.69 - models disagree, so this is a genuine generalisation error"
+   "note": "wrong, Technology predicted; cross-model agreement 0.67 - models disagree, so this is a genuine generalisation error"
   },
   {
    "text": "2011新浪五星金牌留学顾问北京海选报名开始 2011年“第二届新浪五星金牌留学顾问评选”海选阶段比赛已陆续在五大城市举行。",
    "truth": "Education",
    "predicted": "Sports",
    "model": "M3c_seed44",
-   "note": "wrong, Sports predicted; cross-model agreement 0.63 - models disagree, so this is a genuine generalisation error"
+   "note": "wrong, Sports predicted; cross-model agreement 0.49 - models disagree, so this is a genuine generalisation error"
   },
   {
    "text": "海归科学家誓将“中国制造”变“中国创造” 据香港《文汇报》报道,科研能力乃国家发展之基本,良好科研则建基于庞大及优秀的科学家团队。",
    "truth": "Education",
    "predicted": "Entertainment",
    "model": "M3c_seed44",
-   "note": "wrong, Entertainment predicted; cross-model agreement 0.46 - models disagree, so this is a genuine generalisation error"
+   "note": "wrong, Entertainment predicted; cross-model agreement 0.42 - models disagree, so this is a genuine generalisation error"
   },
   {
    "text": "王心凌刮痧后穿露背装 拼曝光一姐不易做(图) 无线昔日当家花旦佘诗曼(微博)(微博)现在不当家了,“失宠”速度有多快?",
@@ -1350,110 +1680,110 @@
    "note": "correct, high cross-model agreement (1.00)"
   },
   {
-   "text": "章子怡否认和霍启山复合 被批耍大牌委屈喊冤 阻拦事件,令人觉得她甩大牌,章子怡大受委屈说:“什么都不知道,每次都把屎盆扣在我头上。",
+   "text": "王楠夫妻海上完婚 耗资百万现场播放《我和你》 竞报讯(记者苏珍珍) 对于已经拿到24个世界冠军头衔、4枚奥运金牌的王楠而言,离开乒乓球台也许是她最心痛的时刻,但是正是因为告别了乒乓球,才让她在昨天成为了一个幸福的新娘。",
    "truth": "Entertainment",
-   "predicted": "Education",
+   "predicted": "Sports",
    "model": "M3c_seed44",
-   "note": "wrong, Education predicted; cross-model agreement 0.66 - models disagree, so this is a genuine generalisation error"
+   "note": "wrong, Sports predicted; cross-model agreement 0.69 - models disagree, so this is a genuine generalisation error"
   },
   {
    "text": "传与张怡宁老公相恋12年 袁立:我不告诉你 奥运会冠军张怡宁日前在京举行婚礼,新郎是金融界人士徐威。",
    "truth": "Entertainment",
    "predicted": "Sports",
    "model": "M3c_seed44",
-   "note": "wrong, Sports predicted; cross-model agreement 0.63 - models disagree, so this is a genuine generalisation error"
+   "note": "wrong, Sports predicted; cross-model agreement 0.62 - models disagree, so this is a genuine generalisation error"
   },
   {
-   "text": "王楠夫妻海上完婚 耗资百万现场播放《我和你》 竞报讯(记者苏珍珍) 对于已经拿到24个世界冠军头衔、4枚奥运金牌的王楠而言,离开乒乓球台也许是她最心痛的时刻,但是正是因为告别了乒乓球,才让她在昨天成为了一个幸福的新娘。",
+   "text": "章子怡否认和霍启山复合 被批耍大牌委屈喊冤 阻拦事件,令人觉得她甩大牌,章子怡大受委屈说:“什么都不知道,每次都把屎盆扣在我头上。",
    "truth": "Entertainment",
-   "predicted": "Sports",
+   "predicted": "Education",
    "model": "M3c_seed44",
-   "note": "wrong, Sports predicted; cross-model agreement 0.63 - models disagree, so this is a genuine generalisation error"
+   "note": "wrong, Education predicted; cross-model agreement 0.62 - models disagree, so this is a genuine generalisation error"
   }
  ],
  "boundary": {
-  "aggregated_over": 35,
+  "aggregated_over": 45,
   "unit": "mean_count_per_model is the average number of test documents (out of 2,500) misclassified in that direction by one model; pct_of_class_per_model divides it by that class test support",
   "top_confusions": [
    {
     "pair": "科技->财经",
-    "total_count_over_models": 1445,
-    "mean_count_per_model": 41.3,
-    "pct_of_class_per_model": 8.26
+    "total_count_over_models": 1935,
+    "mean_count_per_model": 43.0,
+    "pct_of_class_per_model": 8.6
    },
    {
     "pair": "科技->娱乐",
-    "total_count_over_models": 1016,
-    "mean_count_per_model": 29.0,
-    "pct_of_class_per_model": 5.81
+    "total_count_over_models": 1331,
+    "mean_count_per_model": 29.6,
+    "pct_of_class_per_model": 5.92
    },
    {
     "pair": "教育->娱乐",
-    "total_count_over_models": 967,
-    "mean_count_per_model": 27.6,
-    "pct_of_class_per_model": 5.53
+    "total_count_over_models": 1180,
+    "mean_count_per_model": 26.2,
+    "pct_of_class_per_model": 5.24
    },
    {
     "pair": "体育->娱乐",
-    "total_count_over_models": 916,
-    "mean_count_per_model": 26.2,
-    "pct_of_class_per_model": 5.23
-   },
-   {
-    "pair": "科技->教育",
-    "total_count_over_models": 728,
-    "mean_count_per_model": 20.8,
-    "pct_of_class_per_model": 4.16
+    "total_count_over_models": 1139,
+    "mean_count_per_model": 25.3,
+    "pct_of_class_per_model": 5.06
    },
    {
     "pair": "娱乐->体育",
-    "total_count_over_models": 709,
-    "mean_count_per_model": 20.3,
-    "pct_of_class_per_model": 4.05
+    "total_count_over_models": 963,
+    "mean_count_per_model": 21.4,
+    "pct_of_class_per_model": 4.28
+   },
+   {
+    "pair": "科技->教育",
+    "total_count_over_models": 916,
+    "mean_count_per_model": 20.4,
+    "pct_of_class_per_model": 4.07
    },
    {
     "pair": "财经->科技",
-    "total_count_over_models": 649,
-    "mean_count_per_model": 18.5,
-    "pct_of_class_per_model": 3.71
+    "total_count_over_models": 900,
+    "mean_count_per_model": 20.0,
+    "pct_of_class_per_model": 4.0
    },
    {
     "pair": "娱乐->科技",
-    "total_count_over_models": 568,
-    "mean_count_per_model": 16.2,
-    "pct_of_class_per_model": 3.25
+    "total_count_over_models": 833,
+    "mean_count_per_model": 18.5,
+    "pct_of_class_per_model": 3.7
    },
    {
     "pair": "教育->科技",
-    "total_count_over_models": 536,
-    "mean_count_per_model": 15.3,
-    "pct_of_class_per_model": 3.06
+    "total_count_over_models": 736,
+    "mean_count_per_model": 16.4,
+    "pct_of_class_per_model": 3.27
    },
    {
     "pair": "体育->科技",
-    "total_count_over_models": 479,
-    "mean_count_per_model": 13.7,
-    "pct_of_class_per_model": 2.74
+    "total_count_over_models": 666,
+    "mean_count_per_model": 14.8,
+    "pct_of_class_per_model": 2.96
    },
    {
     "pair": "财经->娱乐",
-    "total_count_over_models": 425,
+    "total_count_over_models": 543,
     "mean_count_per_model": 12.1,
-    "pct_of_class_per_model": 2.43
+    "pct_of_class_per_model": 2.41
    },
    {
-    "pair": "科技->体育",
-    "total_count_over_models": 398,
-    "mean_count_per_model": 11.4,
-    "pct_of_class_per_model": 2.27
+    "pair": "娱乐->教育",
+    "total_count_over_models": 517,
+    "mean_count_per_model": 11.5,
+    "pct_of_class_per_model": 2.3
    }
   ],
   "errors_by_true_class_per_model": {
-   "科技": 102.5,
-   "财经": 41.1,
-   "体育": 50.8,
-   "教育": 59.9,
-   "娱乐": 56.3
+   "科技": 104.3,
+   "财经": 42.3,
+   "体育": 51.6,
+   "教育": 60.4,
+   "娱乐": 60.7
   }
  }
 }

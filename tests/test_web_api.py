@@ -265,7 +265,12 @@ def test_teacher_panel_states_the_ceiling(client):
         assert 0 < m["accuracy"] <= 1
         assert m["effective_rate"] == 1.0, m["failure_reasons"]
         assert m["cost_reliable"] is True
-    assert "ceiling_note" in t and "0.9107" in t["ceiling_note"]
+    # the note must be the dynamically computed statement, not a literal
+    assert "ceiling_note" in t and "M2c" in t["ceiling_note"]
+    tr = t.get("transfer_labels")
+    assert tr, "formal transfer labelling must be surfaced"
+    assert tr["n_labelled"] == 1000 and tr["n_errors"] == 0
+    assert 0.0 <= tr["frac_near_onehot"] <= 1.0
 
 
 if __name__ == "__main__":

@@ -55,6 +55,8 @@ LABELS = [
 MODELS = [
     {"id": "M0", "name": "TF-IDF + LinearSVC", "desc": "传统参考基线", "n": 250},
     {"id": "M1", "name": "TextCNN · Baseline", "desc": "真实数据基线", "n": 250},
+    {"id": "M2a", "name": "TextCNN · Plain Aug", "desc": "普通合成对照", "n": 905},
+    {"id": "M2b_eq", "name": "TextCNN · Era 655", "desc": "等量年代抽样", "n": 905},
     {"id": "M2b", "name": "TextCNN · Augmented", "desc": "年代感知增强", "n": 1250},
     {"id": "M2c", "name": "TextCNN · Real Data", "desc": "等量真实对照", "n": 1250},
     {"id": "M3a", "name": "TextCNN · Hard Labels", "desc": "教师硬伪标签", "n": 2250},

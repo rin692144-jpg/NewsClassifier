@@ -70,7 +70,7 @@ HP = dict(CFG["pilot"]["char"])
 HP["max_len"] = int(CFG["pilot"]["max_len"])
 TEST_UNLOCKED = False            # flipped only after lambda selection is done
 
-GROUPS = ["M0", "M1", "M2b", "M2c", "M3a", "M3b", "M3c"]
+GROUPS = ["M0", "M1", "M2a", "M2b_eq", "M2b", "M2c", "M3a", "M3b", "M3c"]
 
 
 def view(r) -> str:
@@ -110,6 +110,44 @@ def load_synthetic() -> list[dict]:
     return rows
 
 
+def load_normal() -> list[dict]:
+    """Uncontrolled ("normal") synthetic set used by M2a.
+
+    Generation accepted 1000 docs but the per-class counts came out
+    unbalanced (131-245).  The era-vs-normal ablation must be equal-volume,
+    so M2a and M2b_eq both train on the smallest class count (131/class),
+    subsampled deterministically with a fixed RNG before training.
+    """
+    files = sorted((p("data") / "augmented").glob("normal_*.jsonl"))
+    if not files:
+        raise SystemExit("[FATAL] no normal synthetic set for M2a - run "
+                         "scripts/run_formal_augmentation.py first")
+    rows = [json.loads(l) for l in
+            files[-1].read_text(encoding="utf-8").splitlines() if l.strip()]
+    per = Counter(r["label"] for r in rows)
+    if len(per) != len(CLASSES):
+        raise SystemExit(f"[FATAL] normal set missing classes: {dict(per)}")
+    print(f"      normal synthetic: {len(rows)} docs raw, "
+          f"min/class {min(per.values())} ({files[-1].name})", flush=True)
+    return rows
+
+
+def balance_equal(rows: list[dict], per: int, rng_seed: int = 0) -> list[dict]:
+    """Deterministically subsample `rows` to exactly `per` docs per class."""
+    by: dict[str, list[dict]] = {}
+    for r in rows:
+        by.setdefault(r["label"], []).append(r)
+    rng = np.random.RandomState(rng_seed)
+    out: list[dict] = []
+    for lab in CLASSES:
+        items = by[lab]
+        if len(items) < per:
+            raise SystemExit(f"[FATAL] class {lab} has {len(items)} < {per}")
+        idx = sorted(rng.choice(len(items), per, replace=False).tolist())
+        out += [items[i] for i in idx]
+    return out
+
+
 def load_teacher():
     f = p("data") / "transfer" / "teacher_labels.jsonl"
     if not f.exists():
@@ -120,7 +158,8 @@ def load_teacher():
     return {r["sample_id"]: r for r in rows}
 
 
-def assemble(group: str, data, syn, teacher, seed: int = 0):
+def assemble(group: str, data, syn, teacher, seed: int = 0,
+             syn_norm=None, syn_eq=None):
     """Return dict(texts, y, mask, probs, sources) for one group."""
     train = data["train"]
     texts = [view(r) for r in train]
@@ -140,6 +179,23 @@ def assemble(group: str, data, syn, teacher, seed: int = 0):
         y += [CLASSES.index(r["category"]) for r in ex]
         mask += [False] * len(ex)
         sources["real_extra"] = len(ex)
+
+    if group == "M2a":
+        rows = syn_norm or []
+        if not rows:
+            raise SystemExit("[FATAL] M2a requested but syn_norm is empty")
+        texts += [r["title"] + " " + r["lead"] for r in rows]
+        y += [CLASSES.index(r["label"]) for r in rows]
+        mask += [False] * len(rows)
+        sources["synthetic_normal"] = len(rows)
+    if group == "M2b_eq":
+        rows = syn_eq or []
+        if not rows:
+            raise SystemExit("[FATAL] M2b_eq requested but syn_eq is empty")
+        texts += [r["title"] + " " + r["lead"] for r in rows]
+        y += [CLASSES.index(r["label"]) for r in rows]
+        mask += [False] * len(rows)
+        sources["synthetic"] = len(rows)
 
     if group in ("M3a", "M3b", "M3c"):
         tf = load_subset(ROOT, "transfer")
@@ -256,13 +312,26 @@ def main() -> int:
         t0 = time.time()
         data = load_all()
         syn = load_synthetic() if any(
-            g in args.groups for g in ("M2b", "M3a", "M3b", "M3c")) else []
+            g in args.groups for g in
+            ("M2b", "M2b_eq", "M3a", "M3b", "M3c")) else []
+        syn_norm = (balance_equal(load_normal(),
+                                 min(Counter(
+                                     r["label"] for r in load_normal()).values())
+                                 ) if "M2a" in args.groups else [])
+        per_eq = Counter(r["label"] for r in syn_norm)
+        per_eq = min(per_eq.values()) if syn_norm else 0
+        syn_eq = (balance_equal(syn, per_eq)
+                  if ("M2b_eq" in args.groups and syn) else [])
+        if syn_norm:
+            print(f"      equal-quota: {per_eq}/class "
+                  f"(M2a normal vs M2b_eq era)", flush=True)
         teacher = load_teacher() if any(
             g in args.groups for g in ("M3a", "M3b", "M3c")) else {}
         vocab = json.loads((p("data") / "processed" / "vocab_char.json")
                            .read_text(encoding="utf-8"))["index"]
         print(f"[1/5] train={len(data['train'])} valid={len(data['valid'])} "
-              f"test={len(data['test'])} synthetic={len(syn)} "
+              f"test={len(data['test'])} syn_era={len(syn)} "
+              f"syn_norm={len(syn_norm)} syn_eq={len(syn_eq)} "
               f"teacher_rows={len(teacher)} vocab={len(vocab)}", flush=True)
 
         # ---------- lambda selection on VALIDATION only ----------
@@ -285,7 +354,8 @@ def main() -> int:
             hp["distill_lambda"] = float(best_lam)
             print(f"      frozen lambda = {best_lam}", flush=True)
         else:
-            hp["distill_lambda"] = float(FM["lambda_grid"][-1])
+            hp["distill_lambda"] = float(FM.get(
+                "frozen_lambda", FM["lambda_grid"][-1]))
             print("[2/5] lambda selection skipped "
                   f"(using {hp['distill_lambda']})", flush=True)
         hp["distill_alpha"] = FM["alpha"]
@@ -300,7 +370,8 @@ def main() -> int:
         test_texts = [view(r) for r in data["test"]]
         runs, preds_store = [], {}
         for g in args.groups:
-            spec = assemble(g, data, syn, teacher, seed=seeds[0])
+            spec = assemble(g, data, syn, teacher, seed=seeds[0],
+                            syn_norm=syn_norm, syn_eq=syn_eq)
             spec["vocab"] = vocab
             for seed in seeds:
                 st = time.time()
@@ -329,6 +400,7 @@ def main() -> int:
                                 "train_sec": res["train_sec"],
                                 "sources": spec["sources"]})
                     hist = res["history"]
+                    rep["history"] = hist
                 runs.append(rep)
                 preds_store[f"{g}@{seed}"] = [int(v) for v in pred]
                 # Persist incrementally: an exception in a later group must not
@@ -369,7 +441,10 @@ def main() -> int:
                 axis=0, arr=M)
 
         comparisons = []
-        for a, b in FM["declared_pairs"]:
+        pair_list = ([tuple(x) + ("declared",) for x in FM["declared_pairs"]]
+                     + [tuple(x) + ("exploratory",)
+                        for x in FM.get("exploratory_pairs", [])])
+        for a, b, kind in pair_list:
             if a not in args.groups or b not in args.groups:
                 continue
             pa, pb = consensus(a), consensus(b)
@@ -380,6 +455,7 @@ def main() -> int:
             fa, fb = by_group[a]["macro_f1"]["mean"], by_group[b]["macro_f1"]["mean"]
             comparisons.append({
                 "pair": f"{a} vs {b}",
+                "kind": kind,
                 "mcnemar": mc,
                 "bootstrap_macro_f1": bs,
                 "macro_f1_a": fa, "macro_f1_b": fb,
@@ -437,6 +513,9 @@ def main() -> int:
                 "synthetic": (_sha(sorted((p('data') / 'augmented')
                                           .glob('era_*.jsonl'))[-1])
                               if syn else None),
+                "synthetic_normal": (_sha(sorted((p('data') / 'augmented')
+                                                 .glob('normal_*.jsonl'))[-1])
+                                     if syn_norm else None),
                 "teacher_labels": _sha(p("data") / "transfer" /
                                        "teacher_labels.jsonl"),
                 "vocab_char": _sha(p("data") / "processed" / "vocab_char.json"),

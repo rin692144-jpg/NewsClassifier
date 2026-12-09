@@ -20,7 +20,8 @@ if str(ROOT) not in sys.path:
 
 from evaluation.artifacts import Artifacts          # noqa: E402
 
-GROUPS = ["M0", "M1", "M2b", "M2c", "M3a", "M3b", "M3c"]
+GROUPS = ["M0", "M1", "M2a", "M2b_eq", "M2b", "M2c", "M3a",
+          "M3b", "M3c"]
 
 
 def _tree(tmp: Path, publishable: bool) -> None:

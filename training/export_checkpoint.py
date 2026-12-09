@@ -67,7 +67,10 @@ def best_group_seed():
 
 def build_spec(group, seeds_for_group):
     sys.path.insert(0, str(ROOT))
-    from training.run_experiments import assemble, load_synthetic, load_teacher
+    from collections import Counter
+    from training.run_experiments import (assemble, balance_equal,
+                                          load_normal, load_synthetic,
+                                          load_teacher)
     data = {"train": load_subset(ROOT, "train"),
             "valid": load_subset(ROOT, "valid"),
             "test": load_subset(ROOT, "test")}
@@ -76,11 +79,21 @@ def build_spec(group, seeds_for_group):
     er = p("data") / "processed" / "extra_real.jsonl"
     data["extra_real"] = load_subset(ROOT, "extra_real") if er.exists() else []
     syn, teacher = [], {}
-    if group in ("M2b", "M3a", "M3b", "M3c"):
+    syn_norm = syn_eq = None
+    if group in ("M2b", "M2b_eq", "M3a", "M3b", "M3c"):
         syn = load_synthetic()
+    if group in ("M2a", "M2b_eq"):
+        # same equal-quota rule as run_experiments.py: 131/class
+        rows = load_normal()
+        per = min(Counter(r["label"] for r in rows).values())
+        if group == "M2a":
+            syn_norm = balance_equal(rows, per)
+        else:
+            syn_eq = balance_equal(syn, per)
     if group.startswith("M3"):
         teacher = load_teacher()
-    return assemble(group, data, syn, teacher, seed=seeds_for_group), data
+    return (assemble(group, data, syn, teacher, seed=seeds_for_group,
+                     syn_norm=syn_norm, syn_eq=syn_eq), data)
 
 
 def main() -> int:

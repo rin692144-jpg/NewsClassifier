@@ -123,5 +123,61 @@
   "note": "full test-set accuracy is in results/metrics/experiments.csv; this confirms the exported checkpoint reproduces the trained model"
  },
  "measured_at": "2026-12-09T19:16:28",
- "elapsed_sec": 12.7
+ "elapsed_sec": 12.7,
+ "full_test_accuracy": {
+  "test_n": 2500,
+  "checkpoint_seed": 42,
+  "runtimes": {
+   "torch_fp32": {
+    "accuracy": 0.8736,
+    "macro_f1": 0.8735,
+    "per_class_f1": {
+     "科技": 0.8227,
+     "财经": 0.8972,
+     "体育": 0.898,
+     "教育": 0.8981,
+     "娱乐": 0.8516
+    },
+    "agreement_vs_torch": 1.0,
+    "max_prob_abs_diff_vs_torch": 0.0
+   },
+   "onnx_fp32": {
+    "accuracy": 0.8736,
+    "macro_f1": 0.8735,
+    "per_class_f1": {
+     "科技": 0.8227,
+     "财经": 0.8972,
+     "体育": 0.898,
+     "教育": 0.8981,
+     "娱乐": 0.8516
+    },
+    "agreement_vs_torch": 1.0,
+    "max_prob_abs_diff_vs_torch": 1.07e-06
+   },
+   "int8_quint8": {
+    "accuracy": 0.8732,
+    "macro_f1": 0.8732,
+    "per_class_f1": {
+     "科技": 0.8203,
+     "财经": 0.8963,
+     "体育": 0.8987,
+     "教育": 0.8979,
+     "娱乐": 0.8528
+    },
+    "agreement_vs_torch": 0.998,
+    "max_prob_abs_diff_vs_torch": 0.01415861
+   }
+  },
+  "measured_at": "2026-12-09T21:14:25",
+  "torch_matches_experiments_csv": {
+   "group": "M2b",
+   "seed": 42,
+   "expected": 0.8736,
+   "got": 0.8736,
+   "matches": true,
+   "got_f1": 0.8735,
+   "expected_f1": 0.8735
+  },
+  "note": "benchmark.py's accuracy block stays as the 64-doc reproduction check; this block is the full test set"
+ }
 }

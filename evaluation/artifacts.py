@@ -54,6 +54,23 @@ def _r(x, nd=4):
     return None if x is None else round(float(x), nd)
 
 
+def _pc_f1_mean(rs):
+    """Average the pipe-separated per-class F1 column across seeds."""
+    cols = []
+    for r in rs:
+        v = r.get("per_class_f1")
+        if v:
+            try:
+                cols.append([float(x) for x in v.split("|")])
+            except ValueError:
+                pass
+    out = {}
+    for i, c in enumerate(LABELS_EN):
+        vals = [cc[i] for cc in cols if len(cc) > i]
+        out[c] = _r(sum(vals) / len(vals)) if vals else None
+    return out
+
+
 class Artifacts:
     def __init__(self, root: Path | str = ROOT):
         self.root = Path(root)
@@ -82,6 +99,30 @@ class Artifacts:
         s = self._summary()
         r = s.get(metric)
         return None if r is None else _num(r.get(field))
+
+    def _read_jsonl(self, rel):
+        f = self.root / rel
+        if not f.exists():
+            return []
+        out = []
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                try:
+                    out.append(json.loads(line))
+                except json.JSONDecodeError:
+                    pass
+        return out
+
+    def _matrix(self, gid, seed):
+        d = (self._read_jsonl(
+            f"results/metrics/predictions/{gid}_seed{seed}.json") or [{}])[0]
+        m = [[0] * 5 for _ in range(5)]
+        seen = False
+        for t, p in zip(d.get("y_true", []), d.get("y_pred", [])):
+            if 0 <= int(t) < 5 and 0 <= int(p) < 5:
+                m[int(t)][int(p)] += 1
+                seen = True
+        return m if seen else None
 
     def _sha(self, rel):
         p = self.root / rel
@@ -412,6 +453,41 @@ class Artifacts:
                     "provenance": rec.get("provenance"),
                     "client_stats": rec.get("client_stats"),
                 }
+        if formal and "normal" not in f:
+            # The formal quality report recorded only the era mode; the normal
+            # generation left its accepted file plus a rejected log.  Rebuild
+            # the same display shape from those recorded values only.
+            nfiles = sorted((self.root / "data" / "augmented")
+                            .glob("normal_*.jsonl"))
+            if nfiles:
+                from collections import Counter as _Cnt
+                rows = self._read_jsonl(
+                    "data/augmented/" + nfiles[-1].name)
+                rej = self._read_jsonl(
+                    "results/augmentation/normal_rejected.jsonl")
+                reasons = _Cnt()
+                for r in rej:
+                    for k in (r.get("reject_reasons") or []):
+                        reasons[k] += 1
+                flags = _Cnt()
+                for r in rows:
+                    for k in ((r.get("quality") or {})
+                              .get("quality_flags") or []):
+                        flags[k] += 1
+                f["normal"] = {
+                    "n_accepted": len(rows),
+                    "per_class": dict(_Cnt(r.get("label") for r in rows)),
+                    "n_screened_out": len(rej),
+                    "n_leaked_excluded": None,
+                    "leak_threshold_chars": None,
+                    "reason_histogram": dict(reasons.most_common()),
+                    "flag_histogram": dict(flags.most_common()),
+                    "provenance": ("derived from data/augmented/"
+                                   + nfiles[-1].name
+                                   + " + results/augmentation/"
+                                     "normal_rejected.jsonl"),
+                    "client_stats": None,
+                }
         return {
             "available": True,
             "meta": self.meta(),
@@ -458,6 +534,21 @@ class Artifacts:
                 "warnings": r.get("warnings"),
             })
         best = max(models, key=lambda m: m.get("macro_f1") or 0)
+        summ = self._summary() or {}
+        g = summ.get("groups") or {}
+        m1 = ((g.get("M1") or {}).get("accuracy") or {}).get("mean")
+        m2c = ((g.get("M2c") or {}).get("accuracy") or {}).get("mean")
+        tr = self._json("results/teacher/transfer_labeling_report.json")
+        tblock = None
+        if tr:
+            tblock = {k: tr.get(k) for k in (
+                "model", "n_requested", "n_labelled", "n_errors",
+                "self_consistency", "label_distribution",
+                "entropy_mean_bits", "entropy_p90_bits", "frac_near_onehot",
+                "mean_max_prob", "elapsed_sec")}
+            cs = tr.get("client_stats") or {}
+            tblock["calls"] = cs.get("calls")
+            tblock["cost_usd"] = cs.get("cost_usd")
         return {
             "available": True,
             "meta": self.meta(),
@@ -466,12 +557,12 @@ class Artifacts:
             "models": models,
             "selected": best["model"],
             "ceiling": best.get("accuracy"),
+            "transfer_labels": tblock,
             "ceiling_note": (
-                f"teacher ceiling {best.get('accuracy')} on title+lead; the "
-                f"student baseline is 0.8687, so the headroom available to "
-                f"knowledge transfer is about "
-                f"{round((best.get('accuracy') or 0) - 0.8687, 4)} - and "
-                f"1250 REAL documents already reach 0.9107"),
+                f"teacher accuracy {best.get('accuracy')} on the validation "
+                f"sample (title+lead, never the test set); the formal M1 "
+                f"student averages {m1} and M2c (equal real data) {m2c} on "
+                f"the frozen test set"),
             "dark_knowledge": (
                 "near-one-hot share is high, so soft labels carry little "
                 "information beyond the hard label; this is a pre-registered "
@@ -529,6 +620,7 @@ class Artifacts:
                              "macro_f1": None, "std": None, "params": None,
                              "runs": 0}
                             for i, n in (("M0", 250), ("M1", 250),
+                                         ("M2a", 905), ("M2b_eq", 905),
                                          ("M2b", 1250), ("M2c", 1250),
                                          ("M3a", 2250), ("M3b", 2250),
                                          ("M3c", 2250))],
@@ -542,7 +634,8 @@ class Artifacts:
         for r in rows:
             by[r["group"]].append(r)
         out = []
-        for gid in ("M0", "M1", "M2b", "M2c", "M3a", "M3b", "M3c"):
+        for gid in ("M0", "M1", "M2a", "M2b_eq", "M2b", "M2c",
+                    "M3a", "M3b", "M3c"):
             rs = by.get(gid) or []
             if not rs:
                 continue
@@ -558,18 +651,68 @@ class Artifacts:
                            if rs[0].get("params") not in (None, "", "None")
                            else None),
                 "runs": len(rs),
-                "per_class_f1": {c: None for c in LABELS_EN},
+                "per_class_f1": _pc_f1_mean(rs),
             })
+        # curves: per-group training history from runs.jsonl (seed 42 shown)
+        hist_by = {}
+        for r in self._read_jsonl("results/metrics/runs.jsonl"):
+            if r.get("history"):
+                hist_by.setdefault(r["group"], {})[r.get("seed")] = r["history"]
+        curves = {}
+        for gid, seeds in hist_by.items():
+            seed = (42 if 42 in seeds
+                    else sorted(s for s in seeds if s is not None)[0]
+                    if seeds else None)
+            if seed is None:
+                continue
+            curves[gid] = [{"epoch": h.get("epoch"),
+                            "train_loss": h.get("train_loss"),
+                            "val_f1": h.get("val_macro_f1")}
+                           for h in seeds[seed]]
+        # matrices: best-seed prediction files per group
+        matrices = {}
+        for gid in {r["id"] for r in out}:
+            rs = [x for x in rows if x["group"] == gid]
+            cand = [(_num(x.get("macro_f1")) or 0.0, x.get("seed"))
+                    for x in rs if x.get("seed")]
+            if not cand:
+                continue
+            m = self._matrix(gid, max(cand)[1])
+            if m:
+                matrices[gid] = m
+        # significance: flatten summary.comparisons into the table shape
+        sig = []
+        for c in summ.get("comparisons", []):
+            mc = c.get("mcnemar") or {}
+            bs = c.get("bootstrap_macro_f1") or {}
+            note = c.get("note", "")
+            if c.get("kind") == "exploratory":
+                note = "探索性对照（非预注册） · " + note
+            ci = ""
+            if bs.get("ci95_low") is not None:
+                ci = (f" 95%CI[{bs['ci95_low']:+.4f},"
+                      f"{bs['ci95_high']:+.4f}]")
+            sig.append({"pair": c.get("pair"),
+                        "kind": c.get("kind", "declared"),
+                        "p": mc.get("p_value"),
+                        "delta_f1": bs.get("delta_macro_f1"),
+                        "note": (f"dAcc {mc.get('delta_accuracy', 0):+.4f} · "
+                                 f"dF1 {bs.get('delta_macro_f1', 0):+.4f}"
+                                 f"{ci} · {note}").strip()})
+        ea = self._json("results/metrics/error_analysis.json") or {}
         return {"available": True, "meta": self.meta(), "results": out,
                 "seeds": summ.get("seeds"), "hyper": summ.get("hyper"),
                 "lambda_selection": summ.get("lambda_selection"),
                 "test_n": summ.get("test_n"),
                 "artefact_hashes": summ.get("artefact_hashes"),
                 "comparisons": summ.get("comparisons", []),
-                "curves": {}, "matrices": {},
-                "cases": summ.get("cases", []),
+                "curves": curves, "matrices": matrices,
+                "significance": sig,
+                "cases": ea.get("cases", []),
                 "note": "accuracy/Macro-F1 averaged over the recorded seeds; "
-                        "paired tests come from summary.json"}
+                        "paired tests come from summary.json; curves are the "
+                        "seed-42 history; matrices use each group's best "
+                        "seed"}
 
     # ---------------------------------------------------------- deployment
     def deployment(self) -> dict:
@@ -591,6 +734,42 @@ class Artifacts:
                     "note": "phase-4 deployment measurement not run yet"}
         d = self._json("results/deployment/deployment.json") or {}
         d.setdefault("meta", self.meta())
+        fa = d.get("full_test_accuracy") or {}
+        rt = fa.get("runtimes") or {}
+        t32, i8 = rt.get("torch_fp32") or {}, rt.get("int8_quint8") or {}
+        onx = rt.get("onnx_fp32") or {}
+        d["fp32"] = {**d.get("fp32", {}), "accuracy": t32.get("accuracy"),
+                     "macro_f1": t32.get("macro_f1"),
+                     "onnx_accuracy": onx.get("accuracy"),
+                     "onnx_agreement": onx.get("agreement_vs_torch")}
+        if i8:
+            d["int8"] = {**d.get("int8", {}), "accuracy": i8.get("accuracy"),
+                         "macro_f1": i8.get("macro_f1"),
+                         "agreement_vs_torch": i8.get("agreement_vs_torch")}
+        thr = d.get("throughput") or {}
+        bs = sorted(thr, key=lambda x: int(x))
+        if bs:
+            d["latency"] = {"batches": [int(x) for x in bs],
+                            "fp32": [thr[x].get("avg_ms") for x in bs],
+                            "int8": [None] * len(bs)}
+        gname = d.get("model") or "M2b"
+        assets = []
+        for item, rel in (("FP32 checkpoint (.pt)", f"checkpoints/{gname}.pt"),
+                          ("ONNX FP32", f"checkpoints/{gname}.onnx"),
+                          ("ONNX INT8 · QUInt8",
+                           f"checkpoints/{gname}_int8.onnx")):
+            fp = self.root / rel
+            assets.append({"item": item, "file": rel,
+                           "size": (f"{fp.stat().st_size / 1024 / 1024:.2f} MB"
+                                    if fp.exists() else None),
+                           "status": "已测量" if fp.exists() else "待测"})
+        d["assets"] = assets
+        if not d.get("resources"):
+            d["resources"] = {
+                "times": [], "fp32_memory": [], "int8_memory": [],
+                "fp32_cpu": [], "int8_cpu": [],
+                "note": "连续时序监控未启用；峰值内存为基准进程实测的单点 "
+                        "RSS，见上表 Peak Memory。"}
         d["available"] = True
         return d
 

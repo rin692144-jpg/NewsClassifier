@@ -1,11 +1,13 @@
 {
- "completed_runs": 35,
+ "completed_runs": 45,
  "last_group": "M3c",
  "last_seed": 46,
  "groups_done": [
   "M0",
   "M1",
+  "M2a",
   "M2b",
+  "M2b_eq",
   "M2c",
   "M3a",
   "M3b",
