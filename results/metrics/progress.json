@@ -1,0 +1,23 @@
+{
+ "completed_runs": 8,
+ "last_group": "M1",
+ "last_seed": 44,
+ "groups_done": [
+  "M0",
+  "M1"
+ ],
+ "lambda_selection": {
+  "0.25": 0.8754,
+  "0.5": 0.8873,
+  "0.75": 0.8948,
+  "1.0": 0.8825
+ },
+ "seeds": [
+  42,
+  43,
+  44,
+  45,
+  46
+ ],
+ "note": "intermediate checkpoint; the authoritative artefacts are experiments.csv and summary.json, written at the end"
+}
