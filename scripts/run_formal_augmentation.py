@@ -123,25 +123,41 @@ def main() -> int:
             res = None
             qf = QualityFilter(real_ref, CLASSES, era=get_era_filter())
             accepted, all_rejected, leaked = [], [], []
+            by_class: dict[str, int] = {c: 0 for c in CLASSES}
             n_leaked_prev = 0
             rnd = 0
             while len(accepted) < target_total and rnd < args.max_rounds:
                 rnd += 1
-                per_class = int(math.ceil(
-                    (target_total - len(accepted)) / len(CLASSES)
-                    / max(qf_last_rate(accepted, all_rejected) if accepted else
-                          plan[mode]["measured_acceptance"], 0.05)))
+                # QUOTA IS PER CLASS, not global.  A global target let classes
+                # drift to 131..245 because rejection rates differ by category
+                # (科技 hits anachronisms far more often), which would break the
+                # "equal volume as M2c" claim and confound per-class F1.
+                deficit = max(args.target - by_class[c] for c in CLASSES)
+                if deficit <= 0:
+                    break
+                rate = (qf_last_rate(accepted, all_rejected) if accepted
+                        else plan[mode]["measured_acceptance"])
+                per_class = int(math.ceil(deficit / max(rate, 0.05)))
                 res = aug.generate(per_class, max_workers=args.workers)
                 acc, rej = qf.run(res.samples)
                 all_rejected.extend(rej)
                 # ---- leakage check against the frozen test set ----
                 clean = []
                 for s in acc:
+                    lab = s.get("label")
+                    if lab not in by_class:
+                        s["reject_reasons_offquota"] = ["offquota_label"]
+                        all_rejected.append(s)
+                        continue
                     q = leak_idx.query(GEN_TEXT(s))
                     if q:
                         s["leak_overlap"] = q[0]
                         leaked.append(s)
+                    elif by_class[lab] >= args.target:
+                        s.setdefault("reject_reasons", [])
+                        all_rejected.append(dict(s, reject_reasons=["over_class_quota"]))
                     else:
+                        by_class[lab] += 1
                         clean.append(s)
                 accepted.extend(clean)
                 n_leaked_prev = len(leaked)
@@ -153,6 +169,12 @@ def main() -> int:
                     print(f"        transport errors this round: "
                           f"{len(res.rejected)}", flush=True)
             accepted = accepted[:target_total]
+            final_by = {}
+            for r in accepted:
+                final_by[r["label"]] = final_by.get(r["label"], 0) + 1
+            if len(accepted) >= target_total:
+                assert sorted(final_by.values()) == [args.target] * len(CLASSES), (
+                    f"{mode} is not class-balanced: {final_by}")
             outdir = p("data") / "augmented"
             outdir.mkdir(parents=True, exist_ok=True)
             fmain = outdir / f"{mode}_{len(accepted)}.jsonl"
@@ -166,9 +188,7 @@ def main() -> int:
                 (outdir / f"{mode}_leaked_excluded.jsonl").write_text(
                     "\n".join(json.dumps(s, ensure_ascii=False)
                               for s in leaked) + "\n", encoding="utf-8")
-            per_class_final = {}
-            for s in accepted:
-                per_class_final[s["label"]] = per_class_final.get(s["label"], 0) + 1
+            per_class_final = final_by
             report[mode] = {
                 "n_accepted": len(accepted),
                 "per_class": per_class_final,

@@ -31,6 +31,7 @@ dev_sample,title_chars_p25,17,chars,6400,42,
 dev_sample,title_chars_median,20,chars,6400,42,
 dev_sample,title_chars_p75,23,chars,6400,42,
 dev_sample,title_chars_p90,24,chars,6400,42,
+dev_sample,title_chars_p95,25,chars,6400,42,
 dev_sample,title_chars_p99,27,chars,6400,42,
 dev_sample,title_chars_max,36,chars,6400,42,
 dev_sample,body_chars_raw_n,6400,chars,6400,42,
@@ -41,6 +42,7 @@ dev_sample,body_chars_raw_p25,411,chars,6400,42,
 dev_sample,body_chars_raw_median,717,chars,6400,42,
 dev_sample,body_chars_raw_p75,1202,chars,6400,42,
 dev_sample,body_chars_raw_p90,1949,chars,6400,42,
+dev_sample,body_chars_raw_p95,2705,chars,6400,42,
 dev_sample,body_chars_raw_p99,4801,chars,6400,42,
 dev_sample,body_chars_raw_max,41756,chars,6400,42,
 dev_sample,body_chars_clean_n,6400,chars,6400,42,
@@ -51,6 +53,7 @@ dev_sample,body_chars_clean_p25,403,chars,6400,42,
 dev_sample,body_chars_clean_median,713,chars,6400,42,
 dev_sample,body_chars_clean_p75,1197,chars,6400,42,
 dev_sample,body_chars_clean_p90,1946,chars,6400,42,
+dev_sample,body_chars_clean_p95,2705,chars,6400,42,
 dev_sample,body_chars_clean_p99,4801,chars,6400,42,
 dev_sample,body_chars_clean_max,41756,chars,6400,42,
 dev_sample,docs_any_clean_rule_fired,2685,docs,6400,42,42.0%
@@ -141,6 +144,7 @@ dev_sample,body_clean_words_p25,228,jieba tokens,2000,42,jieba default dictionar
 dev_sample,body_clean_words_median,408,jieba tokens,2000,42,jieba default dictionary
 dev_sample,body_clean_words_p75,678,jieba tokens,2000,42,jieba default dictionary
 dev_sample,body_clean_words_p90,1114,jieba tokens,2000,42,jieba default dictionary
+dev_sample,body_clean_words_p95,1616,jieba tokens,2000,42,jieba default dictionary
 dev_sample,body_clean_words_p99,2742,jieba tokens,2000,42,jieba default dictionary
 dev_sample,body_clean_words_max,24380,jieba tokens,2000,42,jieba default dictionary
 dev_sample,lead_words_n,2000,jieba tokens,2000,42,jieba default dictionary
@@ -151,6 +155,7 @@ dev_sample,lead_words_p25,20,jieba tokens,2000,42,jieba default dictionary
 dev_sample,lead_words_median,31,jieba tokens,2000,42,jieba default dictionary
 dev_sample,lead_words_p75,44,jieba tokens,2000,42,jieba default dictionary
 dev_sample,lead_words_p90,59,jieba tokens,2000,42,jieba default dictionary
+dev_sample,lead_words_p95,67,jieba tokens,2000,42,jieba default dictionary
 dev_sample,lead_words_p99,74,jieba tokens,2000,42,jieba default dictionary
 dev_sample,lead_words_max,86,jieba tokens,2000,42,jieba default dictionary
 dev_sample,title_plus_lead_words_n,2000,jieba tokens,2000,42,jieba default dictionary
@@ -161,6 +166,7 @@ dev_sample,title_plus_lead_words_p25,32,jieba tokens,2000,42,jieba default dicti
 dev_sample,title_plus_lead_words_median,42,jieba tokens,2000,42,jieba default dictionary
 dev_sample,title_plus_lead_words_p75,56,jieba tokens,2000,42,jieba default dictionary
 dev_sample,title_plus_lead_words_p90,71,jieba tokens,2000,42,jieba default dictionary
+dev_sample,title_plus_lead_words_p95,79,jieba tokens,2000,42,jieba default dictionary
 dev_sample,title_plus_lead_words_p99,87,jieba tokens,2000,42,jieba default dictionary
 dev_sample,title_plus_lead_words_max,97,jieba tokens,2000,42,jieba default dictionary
 dev_sample,distinct_han_chars,4168,chars,2000,42,over title+body_clean[:3000]

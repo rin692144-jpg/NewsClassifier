@@ -105,7 +105,8 @@ def pct_stats(values):
         "std": round(float(a.std(ddof=1)), 2) if a.size > 1 else 0.0,
         "min": int(a.min()), "p25": int(np.percentile(a, 25)),
         "median": int(np.median(a)), "p75": int(np.percentile(a, 75)),
-        "p90": int(np.percentile(a, 90)), "p99": int(np.percentile(a, 99)),
+        "p90": int(np.percentile(a, 90)), "p95": int(np.percentile(a, 95)),
+        "p99": int(np.percentile(a, 99)),
         "max": int(a.max()),
     }
 
