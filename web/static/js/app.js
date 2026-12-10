@@ -360,7 +360,7 @@ function renderComparison(d,error=""){
      ["测试集泄漏排除",integer(era.n_leaked_excluded),integer(nm.n_leaked_excluded)]])+
     `<div class="rule"></div><div class="mini bold" style="margin:8px 0">拒绝原因（前 6）</div>`+
     table(["原因","era","normal"],seen.map(r=>[r,integer((era.reason_histogram||{})[r]||0),integer((nm.reason_histogram||{})[r]||0)]))+
-    `<p class="caption">era 策略把时乱序词拒绝从 103 压到 1、模板坍缩从 122 降到 23；但下游 M2b 相对 M1 仅 +0.16pp（p=0.825）：质量门控生效不等于增益生效。</p>`;
+    `<p class="caption">era 正式采纳 1,000 条（严格 200/类，质量闸门剔除 78、测试集逐字重叠排除 0）；normal 采纳 1,000 但每类 131–245 不均衡。下游 M2a/M2b_eq/M2b 三组互相不可分辨（p≥0.48，M1→M2b 仅 +0.16pp，p=0.825）：质量门控生效不等于增益生效。</p>`;
  }
  function teacherHtml(){
    const te=D.teacher||{}, tr=te.transfer_labels||{};

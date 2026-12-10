@@ -15,7 +15,7 @@ augmentation   trial/formal generation: acceptance, rejection reasons,
                era tiering, signature coverage, test-set leakage exclusion
 teacher        per-model accuracy / Macro-F1 / entropy / ECE / near-one-hot
                / cost, plus the ceiling statement for RQ2
-comparison     the seven-group matrix (available only after phase-2 training)
+comparison     the nine-group matrix (available only after phase-2 training)
 deployment     FP32/INT8 measurements (available only after phase 4)
 """
 from __future__ import annotations
@@ -596,7 +596,7 @@ class Artifacts:
 
     # ---------------------------------------------------------- comparison
     def comparison(self) -> dict:
-        """Seven-group matrix, or the null-shaped "not measured" payload.
+        """Nine-group matrix, or the null-shaped "not measured" payload.
 
         A smoke run writes the same files as a formal run.  Reading them
         without checking would have put plumbing numbers on the experiment
@@ -610,7 +610,7 @@ class Artifacts:
         rows = self._csv("results/metrics/experiments.csv")
         if not rows:
             return self._comparison_empty(
-                note="phase-2 training not run yet; the seven groups and their "
+                note="phase-2 training not run yet; the nine groups and their "
                      "sample counts are the frozen design, all metrics are null")
         return self._comparison_from_rows(rows, summ or {})
 

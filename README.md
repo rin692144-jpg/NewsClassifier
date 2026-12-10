@@ -19,10 +19,10 @@ PPT、实验报告与演示视频属于课程提交材料，统一放在本地 `
 | 学生模型 | 字级 TextCNN（参数量 ≤ 5000 万，CPU 离线推理） |
 | 传统基线 | TF-IDF（词 1-2gram）+ LinearSVC |
 | 大模型辅助 | 年代感知数据增强 + 独立真实迁移集的硬伪标签/软标签 |
-| 核心对照 | M1 原始 → M2b 增强 → M2c 等量真实 → M3a 教师标注 → M3b 蒸馏 → M3c 真实标签 Oracle |
+| 核心对照 | M1 原始 → M2a/M2b_eq/M2b 合成（含探索性等量消融）→ M2c 等量真实 → M3a 教师硬伪标签 → M3b 教师软标签 → M3c 真实标签 Oracle |
 | 研究问题 | RQ1 合成数据能否改善低资源短文本分类，与等量真实标注差多少；RQ2 教师软标签相对硬伪标签与真实标签的增益；RQ3 精度—模型体积—CPU 开销的权衡 |
 
-## 当前进度（2026-12-03，第一阶段首批）
+## 当前进度（2026-12-10）
 
 | 阶段 | 状态 |
 | --- | --- |
@@ -31,10 +31,13 @@ PPT、实验报告与演示视频属于课程提交材料，统一放在本地 `
 | 24 格难度定标（TF-IDF + LinearSVC） | 已完成 |
 | 捷径特征诊断 | 已完成 |
 | 正式数据划分 + SHA-256 隔离证明 | 已完成 |
-| 共享词表与 OOV 审计 | 已完成（字级 4,385 项，测试集 OOV 0.04%） |
-| 字级/词级学生模型预实验 | 已完成（3 种子：字级 86.15% ≥ SVM 85.75%，门槛通过） |
-| 教师试生成 / Domain Gap / 教师选型正式评估 | 未开始（代码与测试就绪，安排 12/10–12/13） |
-| 七组正式实验 / 蒸馏 / 量化 / 网页 | 未开始 |
+| 共享词表与 OOV 审计 | 已完成（字级 4,346 项，测试集标题+首句 OOV 0.042%） |
+| 字级/词级学生模型预实验 | 已完成（3 种子：字级 86.87%±1.12 ≥ SVM 82.86%，门槛通过） |
+| 正式生成（era/normal 各 1,000）/ Domain Gap / 教师选型与迁移标注 | 已完成（12/9，累计 API 支出约 $1.6） |
+| 九组实验矩阵 × 5 种子 + 配对检验 | 已完成（重跑逐行零漂移，见 `results/metrics/`） |
+| 误差分析 / ONNX+INT8 部署测量（含全测试集精度） | 已完成（INT8 −0.04pp、4.0× 压缩、2.2× 加速） |
+| Flask 后端 + 五页前端（真实数据快照与实时推理） | 已完成（`/api/health` 五面板全 True） |
+| 最终报告 / PPT / 演示视频 / 自评表 | 进行中（交付物制作，无实验缺口） |
 
 ## 环境
 
@@ -90,12 +93,8 @@ python -X utf8 -W ignore scripts\build_category_cues.py
 # 11. 推送前隐私/体积自检（公开仓库每次 push 前必须通过）
 python -X utf8 scripts\pre_push_check.py
 
-# 12. 自动化测试（78 项）
-python -X utf8 -W ignore tests\test_tfidf_ngrams.py
-python -X utf8 -W ignore tests\test_textclean.py
-python -X utf8 -W ignore tests\test_data_isolation.py
-python -X utf8 -W ignore tests\test_llm_client.py
-python -X utf8 -W ignore tests\test_llm_pipeline.py
+# 12. 自动化测试（115 项通过、1 项按设计跳过）
+python -X utf8 -W ignore -m pytest tests -q
 ```
 
 每一步都会向 `results/logs/run_log.jsonl` 追加记录（命令、耗时、异常），机器绝对路径写入前统一改写为项目相对路径。
@@ -120,6 +119,11 @@ python -X utf8 -W ignore tests\test_llm_pipeline.py
 | `results/eda/vocab_oov_stats.csv` | 字级/词级词表在 5 个子集 × 4 种视图上的 OOV 与长度分布 |
 | `results/pilot/pilot_student_model.csv` | 学生模型预实验逐种子结果（参数量、OOV、截断率、最优 epoch） |
 | `results/pilot/fig08_pilot_student.png` | 字级 vs 词级 vs SVM 对比、验证曲线、混淆矩阵 |
+| `results/augmentation/formal_quality_report.json` | 正式生成质量：采纳/剔除/泄漏排除与原因直方图 |
+| `results/teacher/transfer_labeling_report.json` | 迁移集 1,000 条教师标注：熵、one-hot 占比、自一致性、成本 |
+| `results/metrics/experiments.csv` + `summary.json` + `runs.jsonl` | 九组 × 5 种子的正式结果、配对检验、逐 epoch 训练历史 |
+| `results/metrics/error_analysis.json` | 逐类误差、成对混淆与 30 个典型错例 |
+| `results/deployment/deployment.json` | FP32/ONNX/INT8 体积、延迟、吞吐与全测试集精度 |
 
 ## 数据与隔离约定（V3.0 s3）
 
@@ -192,10 +196,14 @@ git config --local --unset https.proxy
 
 ```
 configs/          base.yaml：路径、种子、类别、采样与定标参数的唯一来源
-scripts/          第一阶段管线（提取 / EDA / 定标 / 捷径诊断 / 推送自检）
+scripts/          数据与 LLM 管线（提取 / EDA / 定标 / 捷径诊断 / 生成 / 教师标注 / 推送自检）
+llm/              LLM 客户端（缓存/重试/限流/计费/测试集隔离双闸）与提示词
+models/  training/  字级/词级 TextCNN 与训练循环、蒸馏损失、实验矩阵
+evaluation/        指标与配对检验、产物→API 载荷、部署基准与全量精度
+web/               Flask 后端 + 原生前端（离线快照与实时推理）
 utils/            配置加载、运行日志、文本清洗、绘图字体
 data/{raw,dev,manifests,processed,augmented,transfer}   全部忽略，可重建
 results/{eda,calibration,metrics,deployment,logs}       实际产物，入库
 ```
 
-目录按阶段创建，不预建空壳；未开始的阶段对应目录不存在属正常现象。
+目录按阶段创建，不预建空壳；第一至四阶段产物均已入库，剩余工作仅为交付物制作（报告 / 视频 / 自评表）。

@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""run_experiments.py -- the seven-group controlled matrix (V3.0 s5.2).
+"""run_experiments.py -- the nine-group controlled matrix (V3.0 s5.2).
 
   M0  TF-IDF + LinearSVC   250 real                hard           reference
   M1  char TextCNN         250 real                hard           low-resource baseline
