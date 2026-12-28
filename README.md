@@ -109,6 +109,20 @@ pip install -r requirements.txt
 
 模型 id 可用免费元数据接口校验：`python -X utf8 scripts/probe_models.py --check qwen3.8-flash qwen3.8-max`。
 
+## 运行时权重与数据
+
+- 运行时模型权重已随仓库提交到 `checkpoints/`：9 个 `.pt` 与 6 个 `.onnx`，合计约 39 MB。
+  新克隆可直接用于网页推理、ONNX/INT8 部署和演示校验。
+- 训练与评估数据不写入 Git 历史，统一由数据发布附件提供：
+  [data-v1](https://github.com/rin692144-jpg/NewsClassifier/releases/tag/data-v1)。
+  - `THUCNews.zip`（1.56 GB）：原始语料，放到仓库的 `data/raw/THUCNews.zip`。
+  - `NewsClassifier_data_nonraw_v1.zip`（44.6 MiB）：`data/` 下除 `raw/` 外的辅助数据
+    （`dev/`、`manifests/`、`processed/`、`augmented/`、`transfer/`、`llm_cache/`），
+    解压到仓库根目录即可与现有 `data/` 合并。
+  - 两个文件的 SHA-256：
+    - `THUCNews.zip`: `8d6aef71c4431ba27c217a00adb2be7a78f8aa44f3c0bcb99d57a9026bcf163c`
+    - `NewsClassifier_data_nonraw_v1.zip`: `01a57ee10b22fded0e4d4b3674b75d7958f67bd9ca17b4c4c95aad0d6b53066b`
+
 ## 第一阶段复现命令（按顺序）
 
 ```powershell
@@ -202,9 +216,11 @@ python -X utf8 -W ignore -m pytest tests -q
 | `*.docx` / `*.pptx` | 由用户级 `core.excludesfile` 全局忽略 |
 | THUCNews ZIP（1.5 GB）与解压文本 | 忽略；索引与统计可由脚本从 ZIP 重建 |
 | `full_index.csv`(76 MB) / `dev_pool.jsonl`(66 MB) / `probe_archive/` | 忽略；均为可再生产物，且接近 GitHub 100 MB 单文件上限 |
+| `checkpoints/*.pt`、`checkpoints/*.onnx` | 运行时模型权重，随仓库提交（约 39 MB）；其余权重格式继续忽略 |
 | 运行日志中的机器绝对路径 | `utils/runlog.py` 写入前统一改写为项目相对路径 |
 
-提交产物只保留**可复现的统计结果**（CSV/JSON/PNG）与源码，原始语料一律不入库。
+提交产物保留**可复现的统计结果**（CSV/JSON/PNG）、运行时模型权重与源码；原始语料和训练数据
+通过数据 Release 附件单独提供，不写入 Git 历史。
 
 > 注意：本机的 `~/.gitignore_global` 含一条 `.gitignore` 规则，会连带忽略仓库自身的
 > `.gitignore` 文件。因此本仓库的 `.gitignore` 是用 `git add -f .gitignore` 强制纳入版本

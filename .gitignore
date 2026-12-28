@@ -31,10 +31,11 @@ data/processed/
 **/mock_dryrun/
 
 # --- model artefacts ---
-checkpoints/
-*.pt
+# Runtime weights are versioned so a fresh clone can run inference.
+checkpoints/*
+!checkpoints/*.pt
+!checkpoints/*.onnx
 *.pth
-*.onnx
 *.quant
 
 # --- raw process captures (the curated evidence is results/logs/run_log.jsonl) ---

@@ -35,7 +35,6 @@ MUST_BE_IGNORED = [
     re.compile(r"^data/dev/dev_pool\.jsonl$"),
     re.compile(r"^data/manifests/full_index\.csv$"),
     re.compile(r"^data/(augmented|transfer|processed)/"),
-    re.compile(r"^checkpoints/"),
     re.compile(r"__pycache__"),
 ]
 
