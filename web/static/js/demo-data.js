@@ -94,14 +94,20 @@ window.NC_DEMO = (() => {
   "name": "TextCNN · Oracle",
   "desc": "真实标签参考",
   "n": 2250
+ },
+ {
+  "id": "D1",
+  "name": "TextCNN · All-data Deploy",
+  "desc": "全数据部署扩展（非低资源对照）",
+  "n": 3250
  }
 ];
   const examples = [
     {label:"Technology", text:"国产数字电视芯片通过技术鉴定\n科研人员近日完成新一代数字信号处理芯片的测试，新方案有望降低终端设备的功耗并提高运算效率。"},
-    {label:"Finance", text:"银行公布上半年经营情况\n多家商业银行近日披露财务报告，贷款业务和存款规模稳步增长，市场人士关注后续利率变化。"},
-    {label:"Sports", text:"联赛决赛落幕\n主队在下半场凭借一次快速反击打入制胜球，最终以二比一赢得比赛，顺利夺得冠军。"},
-    {label:"Education", text:"高校公布招生新方案\n学校近日发布本科招生计划，将调整专业设置并增加实践教学课程，进一步完善人才培养机制。"},
-    {label:"Entertainment", text:"新片亮相电影节\n青年导演携主演出席电影展映活动，影片将于近期上映，主创团队介绍了拍摄过程。"}
+    {label:"Finance", text:"央行上调存款准备金率\n中国人民银行宣布上调金融机构存款准备金率0.5个百分点，预计冻结银行体系资金约1500亿元。"},
+    {label:"Sports", text:"姚明率队客场取胜\n休斯敦火箭队客场挑战对手，姚明全场砍下28分10个篮板，帮助球队以98比90赢得比赛。"},
+    {label:"Education", text:"教育部部署招生工作\n教育部下发通知要求各地规范高校招生秩序，严格招生计划管理，确保录取工作公平公正。"},
+    {label:"Entertainment", text:"周杰伦新专辑销量破百万\n歌手周杰伦的最新专辑上市以来销量突破百万张，唱片公司举办庆功宴，众多艺人到场祝贺。"}
   ];
   const dataset = {
  "available": true,
@@ -126,7 +132,7 @@ window.NC_DEMO = (() => {
    "data/transfer/transfer_labels.json": "d072b3e14022a913",
    "data/processed/test.jsonl": "7331cb82592bbd59"
   },
-  "generated_at": "2026-12-09T22:32:44",
+  "generated_at": "2026-12-16T20:00:24",
   "provenance_note": "every number on this endpoint is read from a file under results/ or data/manifests/; absent artefacts are reported as null, never filled in"
  },
  "total_documents": 836075,
@@ -551,7 +557,7 @@ window.NC_DEMO = (() => {
    "data/transfer/transfer_labels.json": "d072b3e14022a913",
    "data/processed/test.jsonl": "7331cb82592bbd59"
   },
-  "generated_at": "2026-12-09T22:32:44",
+  "generated_at": "2026-12-16T20:00:24",
   "provenance_note": "every number on this endpoint is read from a file under results/ or data/manifests/; absent artefacts are reported as null, never filled in"
  },
  "results": [
@@ -3478,41 +3484,41 @@ window.NC_DEMO = (() => {
   ]
  },
  "matrices": {
-  "M3b": [
+  "M2a": [
    [
-    412,
-    43,
-    9,
-    13,
-    23
-   ],
-   [
-    14,
-    471,
-    4,
-    2,
-    9
-   ],
-   [
-    10,
-    0,
-    472,
-    1,
-    17
-   ],
-   [
+    378,
+    63,
+    7,
     21,
-    5,
-    9,
-    450,
-    15
+    31
    ],
    [
     17,
+    466,
+    3,
     2,
+    12
+   ],
+   [
+    24,
     15,
-    9,
-    457
+    437,
+    3,
+    21
+   ],
+   [
+    11,
+    14,
+    6,
+    446,
+    23
+   ],
+   [
+    24,
+    15,
+    12,
+    13,
+    436
    ]
   ],
   "M3c": [
@@ -3550,43 +3556,6 @@ window.NC_DEMO = (() => {
     13,
     9,
     464
-   ]
-  ],
-  "M2c": [
-   [
-    442,
-    22,
-    4,
-    15,
-    17
-   ],
-   [
-    19,
-    465,
-    2,
-    4,
-    10
-   ],
-   [
-    22,
-    3,
-    449,
-    5,
-    21
-   ],
-   [
-    11,
-    6,
-    3,
-    466,
-    14
-   ],
-   [
-    14,
-    8,
-    15,
-    11,
-    452
    ]
   ],
   "M2b": [
@@ -3700,78 +3669,41 @@ window.NC_DEMO = (() => {
     452
    ]
   ],
-  "M2b_eq": [
+  "M3b": [
    [
-    411,
-    39,
-    6,
-    16,
-    28
-   ],
-   [
-    24,
-    452,
-    3,
-    8,
-    13
-   ],
-   [
-    22,
-    7,
-    437,
-    6,
-    28
-   ],
-   [
-    19,
+    412,
+    43,
     9,
-    9,
-    440,
+    13,
     23
    ],
    [
-    20,
-    12,
-    23,
-    10,
-    435
-   ]
-  ],
-  "M2a": [
+    14,
+    471,
+    4,
+    2,
+    9
+   ],
    [
-    378,
-    63,
-    7,
+    10,
+    0,
+    472,
+    1,
+    17
+   ],
+   [
     21,
-    31
+    5,
+    9,
+    450,
+    15
    ],
    [
     17,
-    466,
-    3,
     2,
-    12
-   ],
-   [
-    24,
     15,
-    437,
-    3,
-    21
-   ],
-   [
-    11,
-    14,
-    6,
-    446,
-    23
-   ],
-   [
-    24,
-    15,
-    12,
-    13,
-    436
+    9,
+    457
    ]
   ],
   "M1": [
@@ -3809,6 +3741,80 @@ window.NC_DEMO = (() => {
     23,
     9,
     440
+   ]
+  ],
+  "M2b_eq": [
+   [
+    411,
+    39,
+    6,
+    16,
+    28
+   ],
+   [
+    24,
+    452,
+    3,
+    8,
+    13
+   ],
+   [
+    22,
+    7,
+    437,
+    6,
+    28
+   ],
+   [
+    19,
+    9,
+    9,
+    440,
+    23
+   ],
+   [
+    20,
+    12,
+    23,
+    10,
+    435
+   ]
+  ],
+  "M2c": [
+   [
+    442,
+    22,
+    4,
+    15,
+    17
+   ],
+   [
+    19,
+    465,
+    2,
+    4,
+    10
+   ],
+   [
+    22,
+    3,
+    449,
+    5,
+    21
+   ],
+   [
+    11,
+    6,
+    3,
+    466,
+    14
+   ],
+   [
+    14,
+    8,
+    15,
+    11,
+    452
    ]
   ]
  },
@@ -4301,7 +4307,7 @@ window.NC_DEMO = (() => {
    "data/transfer/transfer_labels.json": "d072b3e14022a913",
    "data/processed/test.jsonl": "7331cb82592bbd59"
   },
-  "generated_at": "2026-12-09T22:32:44",
+  "generated_at": "2026-12-16T20:00:24",
   "provenance_note": "every number on this endpoint is read from a file under results/ or data/manifests/; absent artefacts are reported as null, never filled in"
  },
  "latency": {
@@ -4382,7 +4388,7 @@ window.NC_DEMO = (() => {
    "data/transfer/transfer_labels.json": "d072b3e14022a913",
    "data/processed/test.jsonl": "7331cb82592bbd59"
   },
-  "generated_at": "2026-12-09T22:32:44",
+  "generated_at": "2026-12-16T20:00:24",
   "provenance_note": "every number on this endpoint is read from a file under results/ or data/manifests/; absent artefacts are reported as null, never filled in"
  },
  "run_mode": "live",
@@ -4814,7 +4820,7 @@ window.NC_DEMO = (() => {
    "data/transfer/transfer_labels.json": "d072b3e14022a913",
    "data/processed/test.jsonl": "7331cb82592bbd59"
   },
-  "generated_at": "2026-12-09T22:32:45",
+  "generated_at": "2026-12-16T20:00:24",
   "provenance_note": "every number on this endpoint is read from a file under results/ or data/manifests/; absent artefacts are reported as null, never filled in"
  },
  "eval_n": 250,

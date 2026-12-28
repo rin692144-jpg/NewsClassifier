@@ -1,0 +1,183 @@
+{
+ "model": "M3b",
+ "params": 788741,
+ "input_form": "title_lead",
+ "max_len": 128,
+ "environment": {
+  "python": "3.12.10",
+  "torch": "2.14.1+cpu",
+  "os": "windows",
+  "cpu_count_logical": 16,
+  "torch_threads": 1,
+  "device": "cpu",
+  "note": "single-thread torch.set_num_threads(1) is used for the latency rows so the numbers describe one request stream"
+ },
+ "fp32": {
+  "avg_ms": 1.7577,
+  "p50_ms": 1.7177,
+  "p95_ms": 2.387,
+  "p99_ms": 2.67,
+  "min_ms": 1.2422,
+  "max_ms": 3.306,
+  "n": 200,
+  "warmup": 25,
+  "size_mb": 3.079,
+  "memory_mb": 216.3,
+  "runtime": "PyTorch CPU"
+ },
+ "throughput": {
+  "1": {
+   "avg_ms": 1.2377,
+   "p50_ms": 1.1794,
+   "p95_ms": 1.5154,
+   "p99_ms": 1.6485,
+   "min_ms": 1.1208,
+   "max_ms": 1.7003,
+   "n": 60,
+   "warmup": 10,
+   "docs_per_sec": 808.0
+  },
+  "4": {
+   "avg_ms": 3.7284,
+   "p50_ms": 3.6085,
+   "p95_ms": 4.4005,
+   "p99_ms": 4.6431,
+   "min_ms": 3.3331,
+   "max_ms": 4.7403,
+   "n": 60,
+   "warmup": 10,
+   "docs_per_sec": 1072.8
+  },
+  "8": {
+   "avg_ms": 6.9106,
+   "p50_ms": 6.8061,
+   "p95_ms": 8.1651,
+   "p99_ms": 8.624,
+   "min_ms": 6.0815,
+   "max_ms": 8.6641,
+   "n": 60,
+   "warmup": 10,
+   "docs_per_sec": 1157.6
+  },
+  "16": {
+   "avg_ms": 13.3437,
+   "p50_ms": 12.978,
+   "p95_ms": 15.3974,
+   "p99_ms": 15.7654,
+   "min_ms": 11.7189,
+   "max_ms": 16.0555,
+   "n": 60,
+   "warmup": 10,
+   "docs_per_sec": 1199.1
+  },
+  "32": {
+   "avg_ms": 26.3895,
+   "p50_ms": 26.1984,
+   "p95_ms": 30.2774,
+   "p99_ms": 31.5517,
+   "min_ms": 23.1345,
+   "max_ms": 32.3316,
+   "n": 60,
+   "warmup": 10,
+   "docs_per_sec": 1212.6
+  }
+ },
+ "onnx": {
+  "status": "ok",
+  "size_mb": 3.011,
+  "max_prob_abs_diff_vs_torch": 0.0,
+  "agrees": true,
+  "providers": [
+   "CPUExecutionProvider"
+  ],
+  "onnxruntime_version": "1.31.0",
+  "avg_ms": 0.8146,
+  "p50_ms": 0.7647,
+  "p95_ms": 1.2385,
+  "p99_ms": 1.4972,
+  "min_ms": 0.6225,
+  "max_ms": 3.2902,
+  "n": 200,
+  "warmup": 25
+ },
+ "int8": {
+  "status": "ok",
+  "scheme": "onnxruntime quantize_dynamic, QUInt8 weights",
+  "size_mb": 0.761,
+  "compression_vs_fp32": 4.04,
+  "max_prob_abs_diff_vs_torch": 0.001275,
+  "argmax_matches": true,
+  "avg_ms": 0.5656,
+  "p50_ms": 0.5289,
+  "p95_ms": 0.7334,
+  "p99_ms": 0.9106,
+  "min_ms": 0.507,
+  "max_ms": 1.0944,
+  "n": 200,
+  "warmup": 25
+ },
+ "accuracy": {
+  "subset": "first 64 test documents",
+  "accuracy": 0.8438,
+  "macro_f1": 0.2288,
+  "note": "full test-set accuracy is in results/metrics/experiments.csv; this confirms the exported checkpoint reproduces the trained model"
+ },
+ "measured_at": "2026-12-16T19:56:54",
+ "elapsed_sec": 9.2,
+ "full_test_accuracy": {
+  "test_n": 2500,
+  "checkpoint_seed": 42,
+  "runtimes": {
+   "torch_fp32": {
+    "accuracy": 0.9048,
+    "macro_f1": 0.9045,
+    "per_class_f1": {
+     "科技": 0.846,
+     "财经": 0.9226,
+     "体育": 0.9356,
+     "教育": 0.9231,
+     "娱乐": 0.8952
+    },
+    "agreement_vs_torch": 1.0,
+    "max_prob_abs_diff_vs_torch": 0.0
+   },
+   "onnx_fp32": {
+    "accuracy": 0.9048,
+    "macro_f1": 0.9045,
+    "per_class_f1": {
+     "科技": 0.846,
+     "财经": 0.9226,
+     "体育": 0.9356,
+     "教育": 0.9231,
+     "娱乐": 0.8952
+    },
+    "agreement_vs_torch": 1.0,
+    "max_prob_abs_diff_vs_torch": 9.5e-07
+   },
+   "int8_quint8": {
+    "accuracy": 0.9024,
+    "macro_f1": 0.902,
+    "per_class_f1": {
+     "科技": 0.8412,
+     "财经": 0.9189,
+     "体育": 0.9347,
+     "教育": 0.922,
+     "娱乐": 0.8935
+    },
+    "agreement_vs_torch": 0.9976,
+    "max_prob_abs_diff_vs_torch": 0.0210833
+   }
+  },
+  "measured_at": "2026-12-16T19:57:15",
+  "torch_matches_experiments_csv": {
+   "group": "M3b",
+   "seed": 42,
+   "expected": 0.9048,
+   "got": 0.9048,
+   "matches": true,
+   "got_f1": 0.9045,
+   "expected_f1": 0.9045
+  },
+  "note": "benchmark.py's accuracy block stays as the 64-doc reproduction check; this block is the full test set"
+ }
+}

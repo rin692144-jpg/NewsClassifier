@@ -1,4 +1,3 @@
-
 @echo off
 chcp 65001 >nul
 title NewsClassifier
@@ -34,16 +33,20 @@ if errorlevel 1 (
     )
 )
 
+rem 自动选择一个空闲端口（从 8080 起），避免与其它占用 8080 的程序冲突
+for /f %%p in ('"%PY%" -X utf8 web\free_port.py 8080') do set "PORT=%%p"
+if not defined PORT set "PORT=8080"
+
 set NC_ENABLE_INFERENCE=1
 
 echo 正在启动本地网页服务...
-echo 浏览器地址：http://127.0.0.1:8080/
+echo 浏览器地址：http://127.0.0.1:%PORT%/
 echo 使用期间请勿关闭此窗口。
 echo.
 
-start "" powershell -NoProfile -Command "for ($i=0; $i -lt 60; $i++) { try { $r=Invoke-WebRequest -UseBasicParsing 'http://127.0.0.1:8080/' -TimeoutSec 1; if ($r.StatusCode -eq 200) { Start-Process 'http://127.0.0.1:8080/'; break } } catch {}; Start-Sleep -Seconds 1 }"
+start "" powershell -NoProfile -Command "for ($i=0; $i -lt 60; $i++) { try { $r=Invoke-WebRequest -UseBasicParsing 'http://127.0.0.1:%PORT%/' -TimeoutSec 1; if ($r.StatusCode -eq 200) { Start-Process 'http://127.0.0.1:%PORT%/'; break } } catch {}; Start-Sleep -Seconds 1 }"
 
-"%PY%" -X utf8 web/app.py --port 8080
+"%PY%" -X utf8 web/app.py --port %PORT%
 
 echo.
 echo 网页服务已停止。

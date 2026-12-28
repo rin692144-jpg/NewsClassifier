@@ -187,3 +187,15 @@
 {"event": "start", "ts": "2026-12-09T21:56:34", "script": "training/export_checkpoint.py", "argv": ["training\\export_checkpoint.py", "--all-best"], "python": "3.12.10", "platform": "Windows-11-10.0.26200-SP0"}
 {"event": "note", "ts": "2026-12-09T22:24:54", "script": "training/export_checkpoint.py", "message": "export complete", "targets": [["M1", 43], ["M2a", 42], ["M2b_eq", 43], ["M2b", 42], ["M2c", 42], ["M3a", 46], ["M3b", 42], ["M3c", 44]]}
 {"event": "end", "ts": "2026-12-09T22:24:54", "script": "training/export_checkpoint.py", "elapsed_sec": 1700.59, "status": "ok", "extra": {"targets": [["M1", 43], ["M2a", 42], ["M2b_eq", 43], ["M2b", 42], ["M2c", 42], ["M3a", 46], ["M3b", 42], ["M3c", 44]]}}
+{"event": "start", "ts": "2026-12-16T19:29:54", "script": "training/train_deployment_extension.py", "argv": ["training\\train_deployment_extension.py"], "python": "3.12.10", "platform": "Windows-11-10.0.26300-SP0"}
+{"event": "start", "ts": "2026-12-16T19:30:10", "script": "evaluation/benchmark.py", "argv": ["evaluation\\benchmark.py", "--group", "M3b"], "python": "3.12.10", "platform": "Windows-11-10.0.26300-SP0"}
+{"event": "note", "ts": "2026-12-16T19:30:28", "script": "evaluation/benchmark.py", "message": "benchmark complete", "group": "M3b", "onnx": "ok", "int8": "ok"}
+{"event": "end", "ts": "2026-12-16T19:30:28", "script": "evaluation/benchmark.py", "elapsed_sec": 17.88, "status": "ok", "extra": {"group": "M3b", "texts": 64}}
+{"event": "note", "ts": "2026-12-16T19:45:45", "script": "training/train_deployment_extension.py", "message": "D1 deployment extension complete", "seeds": [42, 43, 44, 45, 46], "best_seed": 45, "mean_acc": 0.9102, "vote_acc": 0.9256, "ens_acc": 0.9236}
+{"event": "end", "ts": "2026-12-16T19:45:45", "script": "training/train_deployment_extension.py", "elapsed_sec": 951.4, "status": "ok", "extra": {"seeds": [42, 43, 44, 45, 46]}}
+{"event": "start", "ts": "2026-12-16T19:56:06", "script": "evaluation/benchmark.py", "argv": ["evaluation\\benchmark.py", "--group", "D1"], "python": "3.12.10", "platform": "Windows-11-10.0.26300-SP0"}
+{"event": "note", "ts": "2026-12-16T19:56:16", "script": "evaluation/benchmark.py", "message": "benchmark complete", "group": "D1", "onnx": "ok", "int8": "ok"}
+{"event": "end", "ts": "2026-12-16T19:56:16", "script": "evaluation/benchmark.py", "elapsed_sec": 9.94, "status": "ok", "extra": {"group": "D1", "texts": 64}}
+{"event": "start", "ts": "2026-12-16T19:56:54", "script": "evaluation/benchmark.py", "argv": ["evaluation\\benchmark.py", "--group", "M3b"], "python": "3.12.10", "platform": "Windows-11-10.0.26300-SP0"}
+{"event": "note", "ts": "2026-12-16T19:57:03", "script": "evaluation/benchmark.py", "message": "benchmark complete", "group": "M3b", "onnx": "ok", "int8": "ok"}
+{"event": "end", "ts": "2026-12-16T19:57:03", "script": "evaluation/benchmark.py", "elapsed_sec": 9.31, "status": "ok", "extra": {"group": "M3b", "texts": 64}}

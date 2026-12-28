@@ -62,6 +62,7 @@ MODELS = [
     {"id": "M3a", "name": "TextCNN · Hard Labels", "desc": "教师硬伪标签", "n": 2250},
     {"id": "M3b", "name": "TextCNN · Soft Labels", "desc": "教师软标签", "n": 2250},
     {"id": "M3c", "name": "TextCNN · Oracle", "desc": "真实标签参考", "n": 2250},
+    {"id": "D1", "name": "TextCNN · All-data Deploy", "desc": "全数据部署扩展（非低资源对照）", "n": 3250},
 ]
 
 

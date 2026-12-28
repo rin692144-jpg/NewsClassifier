@@ -1,0 +1,68 @@
+{
+ "generated_at": "2026-12-16T19:57:35",
+ "note": "Deployment candidates measured on the SAME frozen 2500-doc test set, same CPU, single-thread torch, 25 warmup + 200 latency reps. deployment.json (the live /deployment page) stays M2b to match the phase-1 PPT slide 11; M3b is the recommended mainline deploy default and D1 the all-data extension. Latency rows are architecture-identical (788,741 params) so size/speed are equal; the difference is accuracy.",
+ "candidates": [
+  {
+   "model": "M2b",
+   "checkpoint_seed": 42,
+   "params": 788741,
+   "test_accuracy_fp32": 0.8736,
+   "test_macro_f1_fp32": 0.8735,
+   "test_accuracy_int8": 0.8732,
+   "int8_agreement_vs_torch": 0.998,
+   "size_mb_fp32_pt": 3.079,
+   "size_mb_onnx": 3.011,
+   "size_mb_int8": 0.761,
+   "latency_ms_fp32": 1.2844,
+   "latency_ms_onnx": 0.6922,
+   "latency_ms_int8": 0.5637,
+   "latency_p95_int8": 0.7595
+  },
+  {
+   "model": "M3b",
+   "checkpoint_seed": 42,
+   "params": 788741,
+   "test_accuracy_fp32": 0.9048,
+   "test_macro_f1_fp32": 0.9045,
+   "test_accuracy_int8": 0.9024,
+   "int8_agreement_vs_torch": 0.9976,
+   "size_mb_fp32_pt": 3.079,
+   "size_mb_onnx": 3.011,
+   "size_mb_int8": 0.761,
+   "latency_ms_fp32": 1.7577,
+   "latency_ms_onnx": 0.8146,
+   "latency_ms_int8": 0.5656,
+   "latency_p95_int8": 0.7334
+  },
+  {
+   "model": "D1",
+   "checkpoint_seed": 45,
+   "params": 788741,
+   "test_accuracy_fp32": 0.908,
+   "test_macro_f1_fp32": 0.9077,
+   "test_accuracy_int8": 0.9076,
+   "int8_agreement_vs_torch": 0.9996,
+   "size_mb_fp32_pt": 3.079,
+   "size_mb_onnx": 3.011,
+   "size_mb_int8": 0.761,
+   "latency_ms_fp32": 1.3399,
+   "latency_ms_onnx": 0.9513,
+   "latency_ms_int8": 0.6769,
+   "latency_p95_int8": 0.8785
+  }
+ ],
+ "d1_ensemble": {
+  "single_checkpoint_seed": 45,
+  "single_checkpoint_test_accuracy": 0.908,
+  "five_seed_mean_accuracy": 0.9102,
+  "five_seed_vote_accuracy": 0.9256,
+  "five_seed_prob_avg_accuracy": 0.9236,
+  "note": "D1.pt is the validation-selected best seed (selected on val, NOT test). The 92.56% vote / 92.36% prob-avg numbers are 5-seed ensembles reported as deployment metrics; the live single-checkpoint demo uses one seed."
+ },
+ "recommendation": {
+  "demo_default": "M3b",
+  "max_accuracy_single": "D1",
+  "max_accuracy_ensemble": "D1-5seed-vote (92.56%, 3.94M params, not wired into live single-model demo)",
+  "research_mainline_endpoint": "M3b"
+ }
+}

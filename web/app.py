@@ -40,7 +40,7 @@ PAGES = {"index", "classify", "dataset", "comparison", "deployment"}
 CLASSES_EN = ["Technology", "Finance", "Sports", "Education", "Entertainment"]
 # models the web UI may ask for; M0 is the offline SVM reference and is not
 # served for interactive inference
-MODEL_WHITELIST = {"M1", "M2a", "M2b", "M2c", "M3a", "M3b", "M3c"}
+MODEL_WHITELIST = {"M1", "M2a", "M2b", "M2c", "M3a", "M3b", "M3c", "D1"}
 MAX_CHARS = int(CFG["pilot"]["max_len"]) * 8
 START = time.time()
 

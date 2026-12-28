@@ -1,0 +1,114 @@
+{
+ "group": "D1",
+ "kind": "deployment_extension",
+ "not_in_formal_matrix": true,
+ "oracle_free": true,
+ "uses_extra_real_control_set": true,
+ "description": "M3b mainline recipe + the 1,000 extra-real control documents; same architecture/vocab/budget/frozen lambda; teacher soft labels for the transfer set; no oracle labels, no test data in training.",
+ "input_form": "title_lead",
+ "classes": [
+  "科技",
+  "财经",
+  "体育",
+  "教育",
+  "娱乐"
+ ],
+ "n_train": 3250,
+ "sources": {
+  "real_train": 250,
+  "synthetic": 1000,
+  "transfer_teacher": 1000,
+  "real_extra": 1000
+ },
+ "hyper": {
+  "embed_dim": 128,
+  "kernel_sizes": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "num_filters": 128,
+  "dropout": 0.3,
+  "lr": 0.002,
+  "weight_decay": 0.0,
+  "batch_size": 32,
+  "max_epochs": 200,
+  "patience": 20,
+  "max_len": 128,
+  "distill_lambda": 0.75,
+  "distill_alpha": 0.5,
+  "distill_temperature": 1.0
+ },
+ "seeds": [
+  42,
+  43,
+  44,
+  45,
+  46
+ ],
+ "test_n": 2500,
+ "per_seed": [
+  {
+   "seed": 42,
+   "accuracy": 0.9164,
+   "macro_f1": 0.9163,
+   "val_macro_f1": 0.9148,
+   "best_epoch": 25,
+   "train_sec": 209.2
+  },
+  {
+   "seed": 43,
+   "accuracy": 0.9068,
+   "macro_f1": 0.9065,
+   "val_macro_f1": 0.9004,
+   "best_epoch": 3,
+   "train_sec": 110.0
+  },
+  {
+   "seed": 44,
+   "accuracy": 0.9096,
+   "macro_f1": 0.9095,
+   "val_macro_f1": 0.9073,
+   "best_epoch": 13,
+   "train_sec": 150.2
+  },
+  {
+   "seed": 45,
+   "accuracy": 0.908,
+   "macro_f1": 0.9077,
+   "val_macro_f1": 0.9164,
+   "best_epoch": 37,
+   "train_sec": 287.7
+  },
+  {
+   "seed": 46,
+   "accuracy": 0.91,
+   "macro_f1": 0.9096,
+   "val_macro_f1": 0.91,
+   "best_epoch": 20,
+   "train_sec": 193.8
+  }
+ ],
+ "accuracy": {
+  "mean": 0.9102,
+  "std": 0.0033
+ },
+ "macro_f1": {
+  "mean": 0.9099,
+  "std": 0.0034
+ },
+ "vote_ensemble_accuracy": 0.9256,
+ "prob_avg_ensemble_accuracy": 0.9236,
+ "best_seed": 45,
+ "best_val_macro_f1": 0.9164,
+ "params": 788741,
+ "artefact_hashes": {
+  "train": "03106230b114a8b0",
+  "extra_real": "c9fc517a148fd5d8",
+  "test": "7331cb82592bbd59",
+  "vocab_char": "1a895777eccb8b5b"
+ },
+ "measured_at": "2026-12-16T19:45:45",
+ "elapsed_sec": 951.3
+}

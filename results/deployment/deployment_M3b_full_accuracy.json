@@ -1,0 +1,60 @@
+{
+ "group": "M3b",
+ "checkpoint_seed": 42,
+ "test_n": 2500,
+ "input_form": "title_lead",
+ "max_len": 128,
+ "runtimes": {
+  "torch_fp32": {
+   "accuracy": 0.9048,
+   "macro_f1": 0.9045,
+   "per_class_f1": {
+    "科技": 0.846,
+    "财经": 0.9226,
+    "体育": 0.9356,
+    "教育": 0.9231,
+    "娱乐": 0.8952
+   },
+   "agreement_vs_torch": 1.0,
+   "max_prob_abs_diff_vs_torch": 0.0
+  },
+  "onnx_fp32": {
+   "accuracy": 0.9048,
+   "macro_f1": 0.9045,
+   "per_class_f1": {
+    "科技": 0.846,
+    "财经": 0.9226,
+    "体育": 0.9356,
+    "教育": 0.9231,
+    "娱乐": 0.8952
+   },
+   "agreement_vs_torch": 1.0,
+   "max_prob_abs_diff_vs_torch": 9.5e-07
+  },
+  "int8_quint8": {
+   "accuracy": 0.9024,
+   "macro_f1": 0.902,
+   "per_class_f1": {
+    "科技": 0.8412,
+    "财经": 0.9189,
+    "体育": 0.9347,
+    "教育": 0.922,
+    "娱乐": 0.8935
+   },
+   "agreement_vs_torch": 0.9976,
+   "max_prob_abs_diff_vs_torch": 0.0210833
+  }
+ },
+ "torch_matches_experiments_csv": {
+  "group": "M3b",
+  "seed": 42,
+  "expected": 0.9048,
+  "got": 0.9048,
+  "matches": true,
+  "got_f1": 0.9045,
+  "expected_f1": 0.9045
+ },
+ "measured_at": "2026-12-16T19:57:15",
+ "elapsed_sec": 6.6,
+ "note": "all three rows are the SAME weights run in three runtimes over the complete frozen test set; agreement and max probability difference are against the torch logits computed in this process"
+}

@@ -205,17 +205,17 @@ function probabilityResult(p,k){
 }
 function renderClassify(){
  const el=$("#content");
- let text=isDemo()?D.examples[0].text:"", selected="M2b", k=5, result=isDemo()?mockPredict(text,selected):null, comparison=isDemo()?["M1","M2b","M3b"].map(m=>mockPredict(text,m)):[], running=false, op=0;
+ let text=isDemo()?D.examples[0].text:"", selected="M3b", k=5, result=isDemo()?mockPredict(text,selected):null, comparison=isDemo()?["M1","M2b","M3b"].map(m=>mockPredict(text,m)):[], running=false, op=0;
  const token=generation;
  el.innerHTML=`<div id="class-kpis"></div><div class="grid two">
  ${card("新闻文本输入","file",`<div class="field"><label for="news-input">News title + lead / 新闻标题与导语</label><div class="text-wrap"><textarea id="news-input" maxlength="500" placeholder="请输入一段中文新闻（标题及首句导语）…">${esc(text)}</textarea><div class="count"><span>中文短文本 · 最多 500 字符</span><span id="char-count">0 / 500</span></div></div></div>
  <div class="form-row"><div class="field grow"><label for="model-select">选择模型</label>${choose("model-select",modelChoices.map(m=>[m.id,`${m.id} · ${m.desc}`]),selected)}</div><div class="field"><label for="top-k">Top-K</label>${choose("top-k",["1","3","5"].map(v=>[v,v]),String(k))}</div></div>
  <div class="actions"><button class="btn primary" id="predict">${ico("play")}开始分类</button><button class="btn" id="clear">${ico("reset")}清空</button><button class="btn" id="compare-input">${ico("layers")}比较三组模型</button></div><div id="class-message" class="caption" aria-live="polite"></div><div class="rule"></div>
- <div class="example-row"><span>${ico("spark")} 模拟新闻</span>${D.examples.map((e,i)=>`<button class="chip ${["blue","","teal","blue","rose"][i]}" data-example="${i}">${zh(e.label)}</button>`).join("")}</div>`,`<span class="mini">INPUT / UTF-8</span>`)}
+ <div class="example-row"><span>${ico("spark")} 模拟新闻</span>${D.examples.map((e,i)=>`<button class="chip ${["blue","","teal","blue","rose"][i%5]}" data-example="${i}">${zh(e.label)}</button>`).join("")}</div>`,`<span class="mini">INPUT / UTF-8</span>`)}
  ${card("分类结果","bars",`<div id="result-output" aria-live="polite"></div>`,`<span class="mini" id="result-state">—</span>`)}
  </div><div class="grid wide-left">
  ${card("模型预测对比","layers",`<div id="comparison-output"></div><p class="caption">对同一文本比较 M1、M2b、M3b；M0 不提供未校准的 SVM 伪概率。</p>`,`<span class="mini">M1 / M2b / M3b</span>`)}
- ${card("系统说明","info",notes(["输入标题和首句导语，后端负责与训练一致的文本清洗、字符编码及截断。","最终仅调用本地 TextCNN；训练阶段的大模型教师不参与线上推理。","当前示例均为模拟新闻。切换真实接口后，不会用演示预测填补接口错误。"]))}
+ ${card("系统说明","info",notes(["默认模型 M3b（教师软标签，任务书主线 M1→M2b→M3b 的终点）；D1 是加入全部非测试真实数据的部署扩展，精度更高但不再属于低资源对照。","输入标题和首句导语，后端负责与训练一致的文本清洗、字符编码及截断。","最终仅调用本地 TextCNN；训练阶段的大模型教师不参与线上推理。","当前示例均为模拟新闻。切换真实接口后，不会用演示预测填补接口错误。"]))}
  </div>`;
  function sync(){
   $("#char-count").textContent=`${$("#news-input").value.length} / 500`;
