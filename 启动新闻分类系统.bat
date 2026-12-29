@@ -40,11 +40,11 @@ if not defined PORT set "PORT=8080"
 set NC_ENABLE_INFERENCE=1
 
 echo 正在启动本地网页服务...
-echo 浏览器地址：http://127.0.0.1:%PORT%/
+echo 浏览器地址：http://127.0.0.1:%PORT%/demo.html
 echo 使用期间请勿关闭此窗口。
 echo.
 
-start "" powershell -NoProfile -Command "for ($i=0; $i -lt 60; $i++) { try { $r=Invoke-WebRequest -UseBasicParsing 'http://127.0.0.1:%PORT%/' -TimeoutSec 1; if ($r.StatusCode -eq 200) { Start-Process 'http://127.0.0.1:%PORT%/'; break } } catch {}; Start-Sleep -Seconds 1 }"
+start "" powershell -NoProfile -Command "for ($i=0; $i -lt 60; $i++) { try { $r=Invoke-WebRequest -UseBasicParsing 'http://127.0.0.1:%PORT%/' -TimeoutSec 1; if ($r.StatusCode -eq 200) { Start-Process 'http://127.0.0.1:%PORT%/demo.html'; break } } catch {}; Start-Sleep -Seconds 1 }"
 
 "%PY%" -X utf8 web/app.py --port %PORT%
 
