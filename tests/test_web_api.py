@@ -57,8 +57,10 @@ def _get(c, path):
 
 
 def test_pages_and_assets_served(client):
-    for p in ("/", "/index.html", "/demo.html", "/classify.html",
-              "/dataset.html", "/comparison.html", "/deployment.html"):
+    assert b'data-page="demo"' in client.get("/").data
+    for p in ("/", "/index.html", "/demo.html", "/experiment.html",
+              "/deploy.html", "/classify.html", "/dataset.html",
+              "/comparison.html", "/deployment.html"):
         assert client.get(p).status_code == 200, p
     for a in ("/static/js/app.js", "/static/js/demo-data.js",
               "/static/css/style.css", "/static/js/config.js"):

@@ -56,25 +56,13 @@ const pageMeta={
  comparison:["实验结果对比","Controlled experiments","九组受控实验（含探索性等量对照），比较数据增强、教师监督与真实标签参考。","flask"],
  deployment:["轻量化部署评估","Edge deployment","面向普通个人计算机 CPU 的精度、存储、延迟与资源开销评估。","layers"]
 };
+const corePages=[["demo","实时分类","bolt"],["experiment","实验对比","flask"],["deploy","部署评估","layers"]];
+const appendixPages=["index","classify","dataset","comparison","deployment"];
 let mode="demo";
 const isDemo=()=>mode==="demo";
 const apiBase=String(window.NC_API_BASE||"/api").replace(/\/+$/,"");
 let generation=0;
 let currentRequest=null;
-const sideArt=`<svg class="side-art" viewBox="0 0 225 300" aria-hidden="true">
- <defs><linearGradient id="sbg" x2="1" y2="1"><stop stop-color="#e4dfff"/><stop offset="1" stop-color="#cbc7fc"/></linearGradient><linearGradient id="paper" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#eae7ff"/></linearGradient><filter id="sShadow"><feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#887adf" flood-opacity=".25"/></filter></defs>
- <path d="M0 48C46 7 86 72 124 76S200 20 225 26V300H0Z" fill="#e7e3ff"/>
- <path d="M0 94C82 34 113 114 166 99S205 56 225 62V300H0Z" fill="url(#sbg)" opacity=".65"/>
- <path d="M0 213C71 164 127 259 225 189V300H0Z" fill="#ddd9ff" opacity=".6"/>
- <g transform="translate(38 90) rotate(8 70 70)" filter="url(#sShadow)">
- <rect x="8" y="20" width="139" height="151" rx="18" fill="#a59af2" opacity=".55"/>
- <rect x="24" y="0" width="114" height="151" rx="13" fill="url(#paper)" stroke="#fff" stroke-width="2"/>
- <text x="37" y="31" fill="#8c7ce9" font-size="22" font-family="Arial,sans-serif" font-weight="800" font-style="italic">NEWS</text>
- <path d="M38 43h83M38 56h83M38 69h48M38 82h43M38 117h83M38 130h65" stroke="#b9aff1" stroke-width="6" stroke-linecap="round"/>
- <rect x="91" y="66" width="31" height="39" rx="5" fill="#b5a7f1"/><path d="m96 97 8-12 6 7 5-11 4 16" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
- </g><g fill="#9b8de8"><circle cx="25" cy="106" r="3"/><circle cx="186" cy="153" r="3"/><path d="M174 94v14m-7-7h14" stroke="#a99aec" stroke-width="2"/></g>
- <text x="112.5" y="282" text-anchor="middle" font-size="9" font-family="Arial,sans-serif" letter-spacing="2.1" fill="#8b83ba">TEXT · DATA · MODEL</text>
- </svg>`;
 function modeControls(){
  return `<div class="mode-switch" aria-label="运行模式"><button id="demo-mode" title="关键词规则模拟，不运行模型" aria-pressed="${isDemo()}">离线预览</button><button id="live-mode" title="调用本地训练好的 TextCNN" aria-pressed="${!isDemo()}">真实模型</button></div><span class="status ${isDemo()?"pending":""}"><i></i>${isDemo()?"OFFLINE · 规则模拟":"API · 真实模型"}</span>`;
 }
@@ -85,21 +73,28 @@ function bindModeControls(){
 }
 function shell(){
  const m=pageMeta[page]||pageMeta.classify;
- const nav=`<a class="nav-demo" href="demo.html">${ico("play")}<span>开始演示</span><span class="nav-index">00</span></a>`+Object.keys(pageMeta).map((id,i)=>`<a href="${id}.html" ${id===page?'class="active" aria-current="page"':''}>${ico(pageMeta[id][3])}<span>${["研究概览","实时分类","数据诊断","实验对比","部署评估"][i]}</span><span class="nav-index">0${i+1}</span></a>`).join("");
+ const core=corePages.map(([id,label,icon])=>`<a href="${id}.html">${ico(icon)}<span>${label}</span></a>`).join("");
+ const appendix=appendixPages.map((id,i)=>`<a href="${id}.html" ${id===page?'class="active" aria-current="page"':''}>${ico(pageMeta[id][3])}<span>${["研究概览","完整分类","数据诊断","完整实验","完整部署"][i]}</span><span class="nav-index">0${i+1}</span></a>`).join("");
  $("#app").innerHTML=`<div class="shell">
- <aside class="sidebar"><a class="brand" href="index.html"><span class="logo">${ico("news")}</span><span><strong>NewsClassifier</strong><small>Research Studio</small></span></a><div class="nav-label">WORKSPACE</div><nav class="nav" aria-label="页面导航">${nav}</nav>${sideArt}<div class="side-foot"><span><i class="dot"></i>Research workspace</span><span>V3.0</span></div></aside>
+ <aside class="sidebar"><a class="brand" href="demo.html"><span class="logo">${ico("news")}</span><span><strong>NewsClassifier</strong><small>Research Studio</small></span></a><div class="nav-label">核心功能</div><nav class="nav" aria-label="核心功能">${core}</nav><div class="nav-label second">研究附录</div><nav class="nav" aria-label="研究附录">${appendix}</nav><div class="side-foot"><span><i class="dot"></i>Research workspace</span><span>V3.0</span></div></aside>
  <div class="workspace"><header class="topbar"><div class="top-title">Low-resource Chinese News Classification Research Platform</div><div class="top-actions">${modeControls()}</div></header>
- <main class="main" id="main"><div class="page-head"><div class="page-title"><div class="hero-icon">${ico(m[3])}</div><div><div class="eyebrow">${m[1]}</div><h1>${m[0]}</h1><p>${m[2]}</p></div></div><span class="page-num">0${Object.keys(pageMeta).indexOf(page)+1} / 05</span></div>
+ <main class="main" id="main"><div class="page-head"><div class="page-title"><div class="hero-icon">${ico(m[3])}</div><div><div class="eyebrow">${m[1]}</div><h1>${m[0]}</h1><p>${m[2]}</p></div></div><span class="page-num">0${appendixPages.indexOf(page)+1} / 05</span></div>
  <div class="banner" role="note">${ico("info")}<span>${isDemo()?'<strong>离线预览：</strong> 分类使用关键词规则模拟，不是模型输出；其余页面显示已记录的本地实验结果。':'<strong>真实模型：</strong> 分类调用本机已部署的 TextCNN；页面数据只读本地实验结果。'}</span><span class="right">${isDemo()?"NO MODEL · OFFLINE PREVIEW":"LOCAL MODEL · CPU INFERENCE"}</span></div>
  <div id="content"></div><footer class="footer"><span>NewsClassifier © Research workspace · 课程综合实验</span><span>HTML + CSS + JavaScript · ${isDemo()?"Offline preview":"Local model"}</span></footer></main></div></div><div class="toast" role="status" id="toast" hidden></div>`;
  bindModeControls();
 }
-function demoShell(){
+function coreNav(active){
+ return `<nav class="core-nav" aria-label="核心功能">${corePages.map(([id,label,icon])=>`<a href="${id}.html" ${id===active?'class="active" aria-current="page"':''}>${ico(icon)}<span>${label}</span></a>`).join("")}</nav>`;
+}
+function coreShell(title,desc,footLeft,footRight){
  $("#app").innerHTML=`<div class="demo-app">
- <header class="demo-bar"><a class="brand demo-brand" href="demo.html"><span class="logo">${ico("news")}</span><span><strong>NewsClassifier</strong><small>News topic demo</small></span></a><div class="top-actions">${modeControls()}<a class="demo-research-link" href="index.html">研究看板${ico("arrow")}</a></div></header>
- <main class="demo-main" id="main"><div class="demo-intro"><div class="eyebrow">LIVE DEMO · NEWS CLASSIFIER</div><h1>新闻主题分类演示</h1><p>输入一条历史新闻的标题和首句导语，查看模型判断的新闻主题与把握程度。</p></div><div id="content"></div>
- <footer class="demo-foot"><span>本地 TextCNN · 默认 M3b · 不调用大模型 API</span><span>报告图表与完整实验见“研究看板”</span></footer></main></div><div class="toast" role="status" id="toast" hidden></div>`;
+ <header class="demo-bar"><a class="brand demo-brand" href="demo.html"><span class="logo">${ico("news")}</span><span><strong>NewsClassifier</strong><small>News topic demo</small></span></a>${coreNav(page)}<div class="top-actions">${modeControls()}<a class="demo-research-link" href="index.html">研究附录${ico("arrow")}</a></div></header>
+ <main class="demo-main" id="main"><div class="demo-intro"><div class="eyebrow">NEWSCLASSIFIER · CORE DEMO</div><h1>${esc(title)}</h1><p>${esc(desc)}</p></div><div id="content"></div>
+ <footer class="demo-foot"><span>${esc(footLeft)}</span><span>${esc(footRight)}</span></footer></main></div><div class="toast" role="status" id="toast" hidden></div>`;
  bindModeControls();
+}
+function demoShell(){
+ coreShell("实时分类","输入一段新闻，查看所属类别及预测概率。","本地 TextCNN · 默认 M3b · 不调用大模型 API","三个核心功能：实时分类 · 实验对比 · 部署评估");
 }
 async function initialMode(){
  let saved=null;
@@ -228,7 +223,7 @@ function probabilityResult(p,k,lean=false){
  const banner=`<div class="result-banner"><div><div class="mini">Predicted Class</div><div class="value">${esc(zh(top.label))}<small>${esc(top.label)}</small></div></div><div><div class="mini">Confidence</div><div class="value">${percent(top.probability,1)}</div></div></div>`;
  const bars=ranked.slice(0,k).map(a=>`<div class="prob-row"><span class="label">${esc(a.label)}</span><div class="track"><div class="fill" style="width:${a.probability*100}%;background:${label(a.label).color}"></div></div><span class="num">${percent(a.probability,1)}</span></div>`).join("");
  const details=`<div class="details"><div><small>Inference latency</small><strong>${unit(p.latency_ms,"ms")}</strong></div><div><small>Model size</small><strong>${unit(p.model_size_mb,"MB")}</strong></div><div><small>Runtime</small><strong>${esc(p.runtime||"—")}</strong></div></div>`;
- if(lean)return `${banner}<div class="lean-probs"><div class="mini bold">Top-${k} Class Probabilities</div><div class="prob-list">${bars}</div></div>${details}`;
+ if(lean)return `${banner}<div class="lean-probs"><div class="mini bold">Top-${k} Class Probabilities</div><div class="prob-list">${bars}</div></div>`;
  return `${banner}
  <div class="result-layout"><div><div class="mini bold" style="margin-bottom:12px">Top-${k} Class Probabilities</div><div class="prob-list">${bars}</div></div><div><div class="donut" role="img" aria-label="All five class probabilities" style="background:conic-gradient(${stops})"><div class="donut-center"><strong>${percent(top.probability,1)}</strong><span>${esc(top.label)}</span></div></div><div class="mini" style="text-align:center;margin-top:9px">All 5 classes</div></div></div>
  ${details}`;
@@ -240,35 +235,39 @@ function renderClassify(){
  if(!simple&&isDemo()){result=mockPredict(text,selected);comparison=["M1","M2b","M3b"].map(m=>mockPredict(text,m));}
  const token=generation;
  const selectors=`<div class="form-row"><div class="field grow"><label for="model-select">选择模型</label>${choose("model-select",modelChoices.map(m=>[m.id,`${m.id} · ${m.desc}`]),selected)}</div><div class="field"><label for="top-k">Top-K</label>${choose("top-k",["1","3","5"].map(v=>[v,v]),String(k))}</div></div>`;
- const actions=`<div class="actions"><button class="btn primary" id="predict">${ico("play")}开始分类</button><button class="btn" id="compare-input">${ico("layers")}比较三组模型</button><button class="btn" id="clear">${ico("reset")}清空</button></div><div id="class-message" class="caption" aria-live="polite"></div>`;
+ const actions=`<div class="actions"><button class="btn primary" id="predict">${ico("play")}开始分类</button>${simple?"":`<button class="btn" id="compare-input">${ico("layers")}比较三组模型</button>`}<button class="btn" id="clear">${ico("reset")}清空</button></div><div id="class-message" class="caption" aria-live="polite"></div>`;
  const examples=`<div class="example-row"><span>${ico("spark")} ${simple?"示例新闻（点击填入）":"示例新闻"}</span>${D.examples.map((e,i)=>`<button class="chip ${["blue","","teal","blue","rose"][i%5]}" data-example="${i}" title="点击填入，再点开始分类">${zh(e.label)}</button>`).join("")}</div>`;
  const input=`<div class="field"><label for="news-input">News title + lead / 新闻标题与导语</label><div class="text-wrap"><textarea id="news-input" maxlength="500" placeholder="请输入一条中文新闻（标题及首句导语）…">${esc(text)}</textarea><div class="count"><span>中文短文本 · 最多 500 字符</span><span id="char-count">0 / 500</span></div></div></div>`;
- const inputBody=input+(simple?`${actions}<div class="rule"></div>${examples}<details class="advanced"><summary>高级设置</summary>${selectors}<p class="caption">默认 M3b 是研究主线终点；D1 是额外真实数据的部署扩展，不属于低资源对照。</p></details>`:`${selectors}${actions}<div class="rule"></div>${examples}`);
+ const inputBody=input+(simple?`${actions}<div class="rule"></div>${examples}`:`${selectors}${actions}<div class="rule"></div>${examples}`);
  const resultCard=card("分类结果","bars",`<div id="result-output" aria-live="polite"></div>`,`<span class="mini" id="result-state">—</span>`);
  if(simple){
-  el.innerHTML=`<div class="demo-grid">${card("新闻文本输入","file",inputBody,`<span class="mini">INPUT / UTF-8</span>`)}${resultCard}</div><div id="comparison-block" class="demo-compare" hidden>${card("三组模型对比","layers",`<div id="comparison-output"></div><p class="caption">同一输入：M1 原始小样本 → M2b 合成增强 → M3b 教师软标签。</p>`)}</div>`;
+  el.innerHTML=`<div class="demo-grid">${card("新闻文本输入","file",inputBody,`<span class="mini">INPUT / UTF-8</span>`)}${resultCard}</div>`;
  }else{
   el.innerHTML=`<div id="class-kpis"></div><div class="grid two">${card("新闻文本输入","file",inputBody,`<span class="mini">INPUT / UTF-8</span>`)}${resultCard}</div><div class="grid wide-left">${card("模型预测对比","layers",`<div id="comparison-output"></div><p class="caption">对同一文本比较 M1、M2b、M3b；M0 不提供未校准的 SVM 伪概率。</p>`,`<span class="mini">M1 / M2b / M3b</span>`)}${card("系统说明","info",notes(["默认模型 M3b（教师软标签，任务书主线 M1→M2b→M3b 的终点）；D1 是加入全部非测试真实数据的部署扩展，精度更高但不再属于低资源对照。","输入标题和首句导语，后端负责与训练一致的文本清洗、字符编码及截断。","最终仅调用本地 TextCNN；训练阶段的大模型教师不参与线上推理。","离线预览使用规则模拟，真实模型模式不会用模拟结果填补接口错误。"]))}</div>`;
  }
  function sync(){
   $("#char-count").textContent=`${$("#news-input").value.length} / 500`;
-  $("#predict").disabled=running||!text.trim();$("#compare-input").disabled=running||!text.trim();
-  $("#model-select").disabled=running;$("#news-input").readOnly=running;
-  if(!simple)$("#class-kpis").innerHTML=kpis([
-   ["Active Model",esc(selected),"学生模型 · TextCNN","cube","violet"],
-   ["Input Mode","短文本","Title + Lead","layers","blue"],
-   ["Last Latency",unit(result?.latency_ms,"ms"),isDemo()?"离线预览无实测":(result?"本次请求实测":"等待推理"),"gauge","teal"],
-   ["Local Inference",isDemo()?"未运行":(result?"已返回":"待连接"),isDemo()?"规则模拟":"本地模型","monitor","violet"]
-  ]);
+  $("#predict").disabled=running||!text.trim();$("#news-input").readOnly=running;
+  if(!simple){
+   $("#compare-input").disabled=running||!text.trim();
+   $("#model-select").disabled=running;
+   $("#class-kpis").innerHTML=kpis([
+    ["Active Model",esc(selected),"学生模型 · TextCNN","cube","violet"],
+    ["Input Mode","短文本","Title + Lead","layers","blue"],
+    ["Last Latency",unit(result?.latency_ms,"ms"),isDemo()?"离线预览无实测":(result?"本次请求实测":"等待推理"),"gauge","teal"],
+    ["Local Inference",isDemo()?"未运行":(result?"已返回":"待连接"),isDemo()?"规则模拟":"本地模型","monitor","violet"]
+   ]);
+  }
   $("#result-output").innerHTML=probabilityResult(result,k,simple);
   $("#result-state").textContent=running?"请求中…":result?(isDemo()?"OFFLINE · 规则模拟":"API · 已返回"):"等待输入";
-  $("#comparison-output").innerHTML=table(["Model","Predicted Class","Confidence","Top-3"],comparison.map(p=>{const a=rank(p);return [tag(p.model),esc(zh(a[0].label)),percent(a[0].probability),{wrap:true,html:a.slice(0,3).map(v=>`${esc(zh(v.label))} ${percent(v.probability,1)}`).join(" · ")}]}));
-  if(simple)$("#comparison-block").hidden=!comparison.length;
+  if(!simple)$("#comparison-output").innerHTML=table(["Model","Predicted Class","Confidence","Top-3"],comparison.map(p=>{const a=rank(p);return [tag(p.model),esc(zh(a[0].label)),percent(a[0].probability),{wrap:true,html:a.slice(0,3).map(v=>`${esc(zh(v.label))} ${percent(v.probability,1)}`).join(" · ")}]}));
  }
  function invalidate(){result=null;comparison=[];$("#class-message").textContent="";sync()}
  $("#news-input").addEventListener("input",e=>{text=e.target.value;invalidate()});
- $("#model-select").onchange=e=>{selected=e.target.value;result=null;sync()};
- $("#top-k").onchange=e=>{k=Number(e.target.value);sync()};
+ if(!simple){
+  $("#model-select").onchange=e=>{selected=e.target.value;result=null;sync()};
+  $("#top-k").onchange=e=>{k=Number(e.target.value);sync()};
+ }
  $("#clear").onclick=()=>{if(running){op++;currentRequest?.abort();running=false}text="";$("#news-input").value="";invalidate()};
  $$("[data-example]",el).forEach(b=>b.onclick=()=>{if(running){op++;currentRequest?.abort();running=false}text=D.examples[Number(b.dataset.example)].text;$("#news-input").value=text;invalidate();$("#news-input").focus()});
  async function predict(model,txt){
@@ -297,7 +296,8 @@ function renderClassify(){
    result=null;comparison=[];$("#class-message").textContent=`请求失败：${e.message||"请检查本地服务"}`;
   }finally{if(token===generation&&id===op){running=false;sync()}}
  }
- $("#predict").onclick=()=>run(false);$("#compare-input").onclick=()=>run(true);
+ $("#predict").onclick=()=>run(false);
+ if(!simple)$("#compare-input").onclick=()=>run(true);
  sync();
 }
 
@@ -441,6 +441,41 @@ function renderDeployment(d,error=""){
  update();
 }
 
+// Core experiment view: one before/after story, full evidence stays in the appendix.
+function renderExperiment(d,error=""){
+ const el=$("#content"), rows=Array.isArray(d?.results)?d.results:[];
+ const get=id=>rows.find(r=>r.id===id)||{};
+ const m1=get("M1"),m2b=get("M2b"),m3b=get("M3b");
+ const key=[m1,m2b,m3b];
+ const pp=(from,to)=>{if(!num(from)||!num(to))return "—";const delta=(to-from)*100;return `${delta>=0?"+":""}${fmt(delta,2)} pp`};
+ const gain=num(m1.accuracy)&&num(m3b.accuracy)?(m3b.accuracy-m1.accuracy)*100:null;
+ el.innerHTML=(error?busyMessage(error):"")+`<div class="core-summary">
+  <div class="summary-tile"><span>原始基线 · M1</span><div class="value">${percent(m1.accuracy)}</div><small>仅 250 条真实训练样本 · Accuracy</small></div>
+  <div class="summary-tile positive"><span>大模型辅助后 · M3b</span><div class="value">${percent(m3b.accuracy)}</div><small>Accuracy · 相比 M1 ${num(gain)?`${gain>=0?"+":""}${fmt(gain,2)} pp`:"—"}</small></div>
+  <div class="summary-tile"><span>Macro-F1</span><div class="value">${fmt(m1.macro_f1,3)}<em>→</em>${fmt(m3b.macro_f1,3)}</div><small>M1 → M3b · 五类均衡指标</small></div>
+ </div><div class="grid two">
+  ${card("训练前后效果","bars",chartSVG(["M1","M2b","M3b"],[{name:"Accuracy",values:key.map(r=>r.accuracy)},{name:"Macro-F1",values:key.map(r=>r.macro_f1)}],{kind:"bar",max:1,percent:true,ylabel:"Score (%)",xlabel:"Model",height:235})+`<p class="caption">M1 原始小样本 → M2b 加入大模型合成数据 → M3b 加入教师软标签。</p>`)}
+  ${card("三个阶段","layers",table(["模型","训练数据","Accuracy","Macro-F1","相对 M1"],[
+   [tag("M1"),"250 条真实（基线）",percent(m1.accuracy),fmt(m1.macro_f1,3),"—"],
+   [tag("M2b"),"M1 + 1,000 条大模型合成数据",percent(m2b.accuracy),fmt(m2b.macro_f1,3),pp(m1.accuracy,m2b.accuracy)],
+   [tag("M3b"),"M2b + 1,000 条迁移集教师软标签",percent(m3b.accuracy),fmt(m3b.macro_f1,3),pp(m1.accuracy,m3b.accuracy)]
+  ])+`<p class="caption">Accuracy / Macro-F1 为 5 个训练种子的均值；九组完整对照、曲线、混淆矩阵和显著性检验见研究附录。</p>`)}
+ </div><div class="core-more"><span class="caption">核心结论：大模型合成的数据与教师软标签逐步提高了小样本模型的效果。</span><a class="btn" href="comparison.html">查看完整实验附录${ico("arrow")}</a></div>`;
+}
+
+// Core deployment view: only accuracy, size and average latency before/after quantization.
+function renderDeployCore(d,error=""){
+ const el=$("#content"), a=d||{}, fp=a.fp32||{}, qt=a.int8||{};
+ const deltaAcc=num(fp.accuracy)&&num(qt.accuracy)?(qt.accuracy-fp.accuracy)*100:null;
+ const sizeFactor=num(fp.size_mb)&&num(qt.size_mb)&&qt.size_mb>0?fp.size_mb/qt.size_mb:null;
+ const speedup=num(fp.avg_ms)&&num(qt.avg_ms)&&qt.avg_ms>0?fp.avg_ms/qt.avg_ms:null;
+ el.innerHTML=(error?busyMessage(error):"")+`<div class="core-summary">
+  <div class="summary-tile"><span>Accuracy · 完整测试集</span><div class="value">${percent(fp.accuracy,2)}<em>→</em>${percent(qt.accuracy,2)}</div><small>FP32 → INT8 · ${num(deltaAcc)?`${deltaAcc>=0?"+":""}${fmt(deltaAcc,2)} pp`:"—"}</small></div>
+  <div class="summary-tile positive"><span>Model Size</span><div class="value">${unit(fp.size_mb,"MB",3)}<em>→</em>${unit(qt.size_mb,"MB",3)}</div><small>FP32 → INT8 · 缩小约 ${num(sizeFactor)?fmt(sizeFactor,1)+"×":"—"}</small></div>
+  <div class="summary-tile"><span>Avg Latency</span><div class="value">${unit(fp.avg_ms,"ms",2)}<em>→</em>${unit(qt.avg_ms,"ms",2)}</div><small>本地 CPU · Batch 1 · 约 ${num(speedup)?fmt(speedup,1)+"× 更快":"—"}</small></div>
+ </div><div class="core-more"><span class="caption">${esc(a.model||"模型")}：INT8 量化后准确率基本不变，模型更小，CPU 推理更快。完整 P95 延迟、资源占用和导出细节见研究附录。</span><a class="btn" href="deployment.html">查看完整部署附录${ico("arrow")}</a></div>`;
+}
+
 // Home / overview view.  Shows only design facts and live panel
 // availability - never an experimental number, so it is honest in demo mode.
 async function renderHome(){
@@ -491,8 +526,27 @@ async function renderHome(){
  }
 }
 
+async function renderCoreData(path,renderer,snapshot){
+ const token=generation;
+ if(isDemo()){renderer(snapshot);return}
+ renderer(null,"正在读取本地实验结果…");
+ try{
+  const data=await request(path);
+  if(token===generation&&!isDemo())renderer(data);
+ }catch(e){
+  if(token===generation&&!isDemo())renderer(null,`未取得真实数据：${e.message||"请检查后端"}。当前保留待测，不回退为离线快照。`);
+ }
+}
 async function render(){
  if(page==="demo"){demoShell();renderClassify();return}
+ if(page==="experiment"){
+  coreShell("实验对比","展示使用大模型辅助训练前后的模型效果。","M1 → M2b → M3b · 5 个训练种子均值","完整九组实验与统计检验见研究附录");
+  await renderCoreData("/comparison",renderExperiment,D.comparison);return;
+ }
+ if(page==="deploy"){
+  coreShell("部署评估","展示模型量化前后的大小、推理速度及准确率。","FP32 → INT8 · 本地 CPU 测量","完整延迟、资源占用与导出细节见研究附录");
+  await renderCoreData("/deployment",renderDeployCore,D.deployment);return;
+ }
  shell();
  if(page==="classify"){renderClassify();return}
  if(page==="index"){await renderHome();return}

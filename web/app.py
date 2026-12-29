@@ -2,7 +2,8 @@
 
 Two kinds of route:
 
-  pages   /  /demo.html  /classify.html  /dataset.html  /comparison.html /deployment.html
+  pages   /  /demo.html /experiment.html /deploy.html
+          /classify.html  /dataset.html  /comparison.html /deployment.html
   api     /api/dataset  /api/augmentation  /api/teacher
           /api/comparison  /api/deployment  /api/predict  /api/health
 
@@ -36,7 +37,8 @@ from flask import Flask, jsonify, render_template, request          # noqa: E402
 from evaluation.artifacts import Artifacts                          # noqa: E402
 from utils.config import CFG                                        # noqa: E402
 
-PAGES = {"index", "demo", "classify", "dataset", "comparison", "deployment"}
+PAGES = {"index", "demo", "experiment", "deploy", "classify", "dataset",
+         "comparison", "deployment"}
 CLASSES_EN = ["Technology", "Finance", "Sports", "Education", "Entertainment"]
 # models the web UI may ask for; M0 is the offline SVM reference and is not
 # served for interactive inference
@@ -56,7 +58,7 @@ def _json(payload, status=200):
 # ------------------------------------------------------------------- pages
 @app.get("/")
 def page_index():
-    return render_template("index.html")
+    return render_template("demo.html")
 
 
 @app.get("/<page>.html")
